@@ -151,7 +151,7 @@ enum
     TJC_DISPLAY_WAVEFORM_COMPONENT_ID = 1U,
     TJC_DISPLAY_MAG_SPEC_COMPONENT_ID = 6U,
     TJC_DISPLAY_CHANGE_CONFIRM_COUNT = 3U,
-    TJC_DISPLAY_COMPONENT_ROW_COUNT = 3U
+    TJC_DISPLAY_COMPONENT_ROW_COUNT = 5U
 };
 
 enum
@@ -937,48 +937,20 @@ static void tjc_send_component_values(void)
     char tag_control[16];
     char frequency_control[16];
     char amplitude_control[16];
+    char phase_control[16];
     char tag_text[8];
     char command[24];
-    uint16_t selected_peak[TJC_DISPLAY_COMPONENT_ROW_COUNT];
-    uint16_t harmonic_order;
     uint16_t row;
     uint16_t peak;
-    uint16_t next_row = 1U;
 
     if (!FFT_SpecAnalyzer_Result.valid) return;
 
     for (row = 0U; row < TJC_DISPLAY_COMPONENT_ROW_COUNT; row++)
-        selected_peak[row] = FFT_SpecAnalyzer_Result.peak_count;
-
-    for (peak = 0U; peak < FFT_SpecAnalyzer_Result.peak_count; peak++)
     {
-        if (FFT_SpecAnalyzer_Result.every_peak_harmonic_order[peak] == 1U)
-        {
-            selected_peak[0] = peak;
-            break;
-        }
-    }
-
-    for (harmonic_order = 2U;
-         harmonic_order <= FFT_HARMONIC_ORDER_MAX &&
-         next_row < TJC_DISPLAY_COMPONENT_ROW_COUNT;
-         harmonic_order++)
-    {
-        for (peak = 0U; peak < FFT_SpecAnalyzer_Result.peak_count; peak++)
-        {
-            if (FFT_SpecAnalyzer_Result.every_peak_harmonic_order[peak] ==
-                harmonic_order)
-            {
-                selected_peak[next_row++] = peak;
-                break;
-            }
-        }
-    }
-
-    for (row = 0U; row < TJC_DISPLAY_COMPONENT_ROW_COUNT; row++)
-    {
+        uint16_t harmonic_order = row + 1U;
         float32_t frequency_khz = 0.0f;
         float32_t amplitude_mv = 0.0f;
+        float32_t phase_deg = 0.0f;
 
         (void)snprintf(tag_control, sizeof(tag_control),
                        "t_tag%u", (unsigned int)row);
@@ -986,23 +958,26 @@ static void tjc_send_component_values(void)
                        "x_freq%u", (unsigned int)row);
         (void)snprintf(amplitude_control, sizeof(amplitude_control),
                        "x_amp%u", (unsigned int)row);
+        (void)snprintf(phase_control, sizeof(phase_control),
+                       "x_phase%u", (unsigned int)row);
+        (void)snprintf(tag_text, sizeof(tag_text),
+                       "H%u", (unsigned int)harmonic_order);
 
-        peak = selected_peak[row];
-        if (peak < FFT_SpecAnalyzer_Result.peak_count)
+        for (peak = 0U; peak < FFT_SpecAnalyzer_Result.peak_count; peak++)
         {
-            harmonic_order =
-                FFT_SpecAnalyzer_Result.every_peak_harmonic_order[peak];
-            frequency_khz =
-                FFT_SpecAnalyzer_Result.every_peak_freq_point[peak] *
-                FFT_SpecAnalyzer_Result.resolution_hz / 1000.0f;
-            amplitude_mv =
-                FFT_SpecAnalyzer_Result.every_peak_mag_mv[peak];
-            (void)snprintf(tag_text, sizeof(tag_text),
-                           "H%u", (unsigned int)harmonic_order);
-        }
-        else
-        {
-            tag_text[0] = '\0';
+            if (FFT_SpecAnalyzer_Result.every_peak_harmonic_order[peak] ==
+                harmonic_order)
+            {
+                frequency_khz =
+                    FFT_SpecAnalyzer_Result.every_peak_freq_point[peak] *
+                    FFT_SpecAnalyzer_Result.resolution_hz / 1000.0f;
+                amplitude_mv =
+                    FFT_SpecAnalyzer_Result.every_peak_mag_mv[peak];
+                phase_deg =
+                    FFT_SpecAnalyzer_Result.every_peak_phase_deg[peak];
+                if (phase_deg >= 359.995f) phase_deg = 0.0f;
+                break;
+            }
         }
 
         tjc_send_txt(tag_control, tag_text);
@@ -1012,8 +987,12 @@ static void tjc_send_component_values(void)
         (void)snprintf(command, sizeof(command),
                        "%s.vvs1=3", amplitude_control);
         tjc_send_cmd(command);
+        (void)snprintf(command, sizeof(command),
+                       "%s.vvs1=2", phase_control);
+        tjc_send_cmd(command);
         tjc_send_float(frequency_control, frequency_khz, 3U);
         tjc_send_float(amplitude_control, amplitude_mv, 3U);
+        tjc_send_float(phase_control, phase_deg, 2U);
     }
 }
 

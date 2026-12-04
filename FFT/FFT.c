@@ -922,6 +922,17 @@ static bool FFT_RefitSelectedHarmonicComponents(const float32_t *samples,
                 FFT_GetConventionalPhaseCalibrationRad(frequency_hz);
         }
     }
+    for(peak = 0U; peak < FFT_SpecAnalyzer_Result.peak_count; peak++)
+    {
+        float32_t phase_deg = fmodf(
+            FFT_SpecAnalyzer_Result.every_peak_phase_rad[peak] *
+                (180.0f / FFT_PI),
+            360.0f);
+
+        if(phase_deg < 0.0f) phase_deg += 360.0f;
+        if(phase_deg >= 360.0f) phase_deg = 0.0f;
+        FFT_SpecAnalyzer_Result.every_peak_phase_deg[peak] = phase_deg;
+    }
     *dc_mv = fitted_dc;
 
     for(sort_index = 0U;
@@ -959,6 +970,10 @@ static bool FFT_RefitSelectedHarmonicComponents(const float32_t *samples,
             FFT_SpecAnalyzer_Result.every_peak_phase_rad[sort_index] =
                 FFT_SpecAnalyzer_Result.every_peak_phase_rad[max_index];
             FFT_SpecAnalyzer_Result.every_peak_phase_rad[max_index] = swap_value;
+            swap_value = FFT_SpecAnalyzer_Result.every_peak_phase_deg[sort_index];
+            FFT_SpecAnalyzer_Result.every_peak_phase_deg[sort_index] =
+                FFT_SpecAnalyzer_Result.every_peak_phase_deg[max_index];
+            FFT_SpecAnalyzer_Result.every_peak_phase_deg[max_index] = swap_value;
             swap_order = FFT_SpecAnalyzer_Result.every_peak_harmonic_order[sort_index];
             FFT_SpecAnalyzer_Result.every_peak_harmonic_order[sort_index] =
                 FFT_SpecAnalyzer_Result.every_peak_harmonic_order[max_index];
@@ -1552,6 +1567,7 @@ bool FFT_FreqSpec_Process(const float32_t *input_data, uint32_t sample_rate_hz)
     memset(FFT_SpecAnalyzer_Result.every_peak_freq_point, 0, sizeof(FFT_SpecAnalyzer_Result.every_peak_freq_point));
     memset(FFT_SpecAnalyzer_Result.every_peak_mag_mv, 0, sizeof(FFT_SpecAnalyzer_Result.every_peak_mag_mv));
     memset(FFT_SpecAnalyzer_Result.every_peak_phase_rad, 0, sizeof(FFT_SpecAnalyzer_Result.every_peak_phase_rad));
+    memset(FFT_SpecAnalyzer_Result.every_peak_phase_deg, 0, sizeof(FFT_SpecAnalyzer_Result.every_peak_phase_deg));
     memset(FFT_SpecAnalyzer_Result.every_peak_harmonic_order, 0, sizeof(FFT_SpecAnalyzer_Result.every_peak_harmonic_order));
     FFT_SpecAnalyzer_Result.harmonic_count = 0U;
     exclusion_radius = FFT_GetPeakExclusionRadius();
