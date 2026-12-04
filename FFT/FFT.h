@@ -58,7 +58,7 @@
 #define FFT_SIGNAL_FREQ_MAX_HZ                (500000.0f)               // 被测信号最高频率
 #define FFT_PEAK_SEARCH_FREQ_MIN_HZ           (7000.0f)                 // 峰值搜索下限保留窗函数主瓣余量
 #define FFT_PEAK_SEARCH_FREQ_MAX_HZ           (550000.0f)               // 峰值搜索上限保留窗函数主瓣余量
-#define FFT_SIGNAL_COMPONENT_COUNT            (5U)                      // 被测信号最多包含的频率分量数
+#define FFT_SIGNAL_COMPONENT_COUNT            (3U)                      // 被测信号最多包含的频率分量数
 #define FFT_SIGNAL_MAG_MIN_MV                  (2.5f)                    // 参与测量的最小谱线峰值幅度
 #define FFT_SIGNAL_MAG_RELATIVE_MIN            (0.02f)                   // 参与测量的谱线相对主分量门限
 #define FFT_SIGNAL_RECONSTRUCTION_POINTS       (2048U)                   // 重建一个基频周期时使用的点数
@@ -73,7 +73,7 @@
 #define FFT_RESULT_MEDIAN_COUNT                  (5U)                      // 均值滤波前抑制异常帧的中值滤波帧数
 #define FFT_RESULT_FREQUENCY_RESET_RATIO         (0.05f)                   // 基频变化超过此比例时重置滑动均值
 #define FFT_CALIBRATION_PRINT_DECIMATION          (16U)                    // 常规模式校准数据每隔多少帧打印一次
-#define FFT_CALIBRATION_TEXT_SIZE                 (640U)                   // 单行校准数据发送缓冲区大小
+#define FFT_CALIBRATION_TEXT_SIZE                 (384U)                   // 单行校准数据发送缓冲区大小
 
 /* —— 优化 FFT 运算结果相关参数 —— */
 #define FFT_FREQUENCY_REFINE_ITERATIONS      (6U)                       // 每个频谱峰的黄金分割搜索次数
@@ -133,7 +133,6 @@ typedef struct
     float32_t   every_peak_freq_point[FFT_PEAK_COUNT];  // 按幅值从大到小保存各频谱峰的非整数频点
     float32_t   every_peak_mag_mv[FFT_PEAK_COUNT];      // 按幅值从大到小保存各频谱峰的峰值幅值
     float32_t   every_peak_phase_rad[FFT_PEAK_COUNT];   // 按幅值从大到小保存各频谱峰的正弦初相位
-    float32_t   every_peak_phase_deg[FFT_PEAK_COUNT];   // 当前采样帧起点为参考的正弦初相位(0~360度)
 } fft_result_t;
 
 extern float32_t FFT_FreqSpec_Buf  [FFT_LEN];            // 频谱(Hz)
