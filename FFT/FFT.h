@@ -133,7 +133,7 @@ typedef struct
     float32_t   every_peak_freq_point[FFT_PEAK_COUNT];  // 按幅值从大到小保存各频谱峰的非整数频点
     float32_t   every_peak_mag_mv[FFT_PEAK_COUNT];      // 按幅值从大到小保存各频谱峰的峰值幅值
     float32_t   every_peak_phase_rad[FFT_PEAK_COUNT];   // 按幅值从大到小保存各频谱峰的正弦初相位
-    float32_t   every_peak_phase_deg[FFT_PEAK_COUNT];   // 当前采样帧起点为参考的正弦初相位(0~360度)
+    float32_t   every_peak_phase_deg[FFT_PEAK_COUNT];   // 以基波归零的相对谐波相位(0~360度)
 } fft_result_t;
 
 extern float32_t FFT_FreqSpec_Buf  [FFT_LEN];            // 频谱(Hz)

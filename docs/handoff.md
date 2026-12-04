@@ -1,16 +1,15 @@
 # 接手说明
 
-- 本次新增：FFT_SIGNAL_COMPONENT_COUNT=5，支持基波加四个谐波。every_peak_phase_rad 保留校正后的正弦初相位；新增 every_peak_phase_deg 为 [0,360) 度，随分量排序同步交换。基波不归零，相位参考为当前 ADC 帧首点。
-- 串口屏 p_comp 五行固定对应 H1～H5：t_tag0～4、x_freq0～4、x_amp0～4、x_phase0～4；频率 kHz/幅值 mV 三位小数，相位度两位小数。缺失阶次清零，不能再恢复为紧凑排列已有谐波。页面/重测请求机制保留。
-- 最新用户范围：NDG2030 仅被测信号接 PC2、未接同步线；本次先交付采样帧初相位，与信号源设置值对齐待后续接线和同步方案实现。禁止把当前相位描述成信号源绝对相位，未新增 PA1 外设配置。
-- HMI 原文件仅检查未修改；活动 p_comp 仅三组频率/幅值控件，无相位控件，背景图 6 也需改为五行四列。控件/事件审计及建议布局见 EIDE/build/BoardTesting/harmonics5_20261203_224841/hmi_control_audit.json。本次合成信号验证 921 项通过（本机数学/RFFT 替代，不等同实板校准）。
-- 最新用户要求已实现：上电常规模式、已阻抗匹配，PB7/PD8 亮、PB6 灭。运行期间模式仅由串口屏 cg/kgr 数据控制；PA0 仅切换阻抗匹配状态，不能恢复成 PA0 切模式。
-- 测量模式与阻抗状态独立。main.c 中 MeasurementMode_Set 更新 CurrentMeasurementMode 与 PB6/PB7；静态 InputLoad_SetMatched 更新 InputLoad_Matched、FFT_50OhmCalibrationFactor 和 PD8。匹配倍率 1.0、未匹配 0.5 已经用户确认，切换模式不得覆盖该倍率。
-- PA0 低电平按下、30 ms 非阻塞消抖，按住不重复、松开不切换；匹配状态由用户按键手动选择。串口屏模式命令与接收代码未改变；模式或匹配状态变化都会清空 FFT 平均结果。
-- 硬件已有外部上拉，保留 GPIO_NOPULL。PB6/PB7/PD8 均低电平点亮；gpio.c 与 .ioc 上电电平分别为高/低/低。FFT.c 倍率初值为 1.0。
-- 当前时钟按用户 CubeMX 配置：外部 HSE 8 MHz，M/N/P/Q=4/168/2/4，SYSCLK 168 MHz，Q 支路 84 MHz。不要自动改回 Q=7；HSE_VALUE 保留 8000000。USART1 921600，USART2/6 115200；保留 USART2 DMA、三 ADC 与 TIM8 配置。
-- EIDE/MDK 使用 MDK-ARM/BoardTesting.sct 共享分区，35 个编译单元与 DSP 库。CCM 64 KiB 与 SRAM2 16 KiB 已用满；ADC DMA 缓冲区在普通 SRAM，不能迁入 CCM。
-- 本次验证产物：EIDE/build/BoardTesting/harmonics5_20261203_224841/。ARMCC 5 编译 35 个源文件、链接和 HEX 校验通过，0 条警告；SRAM1 93976/114688、备份 SRAM 748/4096 字节，CCM 与 SRAM2 仍用满。尚未烧录或验证串口屏及实板测量。历史阻抗状态版本产物保留。
-- 后续需在授权后实测：HSE 起振，默认 PB7/PD8 点亮，cg/kgr 切模式不改 PD8/倍率，PA0 切匹配不改模式及 PB6/PB7，以及当前板卡的频率/幅值/相位校准。保留既有 HSE 未就绪记录，不将编译通过视为硬件已恢复。
-- 源 .ioc 仍与其源码有波特率、TIM8 初始周期及 Q 支路漂移，不要直接覆盖当前配置。FIR 未被主流程使用；DDS 两个底层接口保持当前 static，DDS 初始化仍注释。
-- 最新修改前备份见 docs/backups/harmonics5_20261203_224841/，历史阻抗状态版本备份保留。本目录不是 Git 仓库；未安装、下载、修改全局设置或烧录，源工程未改写。
+- 最新小调整：未使用行的 t_tagN.txt 发送空字符串，序号留空，三个数值保持清零；源码仅 SerialScreen/tjc_usart_hmi.c 一行。最新增量编译、链接与 HEX 校验通过，0 警告，产物 EIDE/build/BoardTesting/blank_harmonic_labels_20261204_173039/，备份 docs/backups/blank_harmonic_labels_20261204_173039/，未烧录或提交。
+- 本次截图参数理想 Upp=187.917982 mV、Urms=45 mV；图片 H1/H3/H5 测量值可重建约178.948 mV/44.221 mV，接近屏幕178.927 mV/44.215 mV，提示漏 H9。未取得 ADC 原始帧，实板残余误差与频率标定仍需复测，不能直接承诺新固件达到理想值。
+- 最新用户要求：五行显示“基波＋四个实际测得的谐波”，基波第一行，其余按真实阶次升序；不要求谐波连续。例如本次输入 H1/H3/H5/H9 后显示 H1、H3、H5、H9、空白，空行标签留空，所有数值清零。基波相位仍固定 0.00°，公式 θn=wrap[0,360)(φn−nφ1)，不新增参考线或 PA1/TIM2。
+- FFT.c 在分量校准后按谐波阶次找到基波，再计算 every_peak_phase_deg；基波不一定是数组下标 0。every_peak_phase_rad 保留帧初相位用于原有波形重建，不能把它也直接归零后再重复扣除基波。
+- fft_result_t 的角度字段沿用 every_peak_phase_deg，语义已更新为以基波归零的相对相位。CAL/ACAL 的相位字段仍为帧初相位 rad，调试时不要混淆。常规模式沿用原相位校准，抗干扰模式相位校准仍待实测。
+- 串口屏控件名仍为 t_tag0～4、x_freq0～4、x_amp0～4、x_phase0～4，但后缀是显示行号，不再固定代表谐波阶次。发送函数按实际阶次排列已测分量，动态设置 t_tag；空行序号留空并清零数值。频率 kHz、峰值幅值 mV 三位小数，相对相位两位小数；页面和重测机制保持。
+- 上一轮高次谐波修复的源码增量仅 FFT/FFT.c 与 SerialScreen/tjc_usart_hmi.c，改前备份 docs/backups/higher_harmonics_20261204_172051/（包含此前未提交的相位归零版本）。已修复 FFT_SelectHarmonicComponents 中提前网格取整造成 H9 被误排除；阶次匹配用未取整的校准频率，不是扩大容差或修改标定系数。
+- 上一轮高次谐波固件及完整回归记录在 EIDE/build/BoardTesting/higher_harmonics_20261204_172051/；ARMCC 5 编译 35 个源文件、链接与 HEX 校验通过，0 警告，合成检查 3115 项通过。Code=49156、RO-data=131348、RW-data=200、ZI-data=176444；SRAM1 93976/114688、备份 SRAM 748/4096 字节，CCM 64 KiB 与 SRAM2 16 KiB 仍用满。ADC DMA 缓冲区不能迁入 CCM。
+- 当前目录已是 Git 仓库，分支 main，保留用户原有撤销提交 ab9cf81；相位归零更新和本次高次谐波修复均未提交或推送。GitHub main 的原版发布任务此前已完成，不要顺带上传当前工作区。
+- HMI 背景图 6 的五行四列 SVG/PNG 在 docs/image/6_h1_h5_phase.svg/.png，标题“相位/°”。本次不改 HMI 文件；需确保 t_tag0～4 能覆盖背景原标签，实板检查动态 H9 和空行序号留空无旧文字残留。
+- 保留模式/阻抗独立控制：上电常规模式且已匹配，PB7/PD8 亮、PB6 灭。模式仅由串口屏 cg/kgr 控制；PA0 仅切阻抗匹配，30 ms 非阻塞消抖、按住不重复。已匹配倍率 1.0、未匹配 0.5；切模式不能覆盖该倍率。
+- 硬件 PA0/PC4/PC5 有外部上拉及电容，保持 GPIO_NOPULL。PB6/PB7/PD8 低电平亮。时钟为 HSE 8 MHz、M/N/P/Q=4/168/2/4、SYSCLK 168 MHz，不要自动改 Q=7。USART1 921600、USART2/6 115200，保留 DMA 和 TIM8 配置。
+- 未烧录或实板运行。频率/幅值/相位标定、HSE 起振、运行速度及屏幕显示待实测；既有 HSE 至少约 1.1 秒未就绪记录保留。源 .ioc 与部分源码参数仍有漂移，不要直接覆盖当前配置。FIR 未被主流程使用，DDS 初始化仍注释。

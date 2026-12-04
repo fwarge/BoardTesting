@@ -720,9 +720,9 @@ static uint16_t FFT_SelectHarmonicComponents(uint16_t detected_count)
         uint16_t candidate_count = 1U;
 
         if(!eligible[base_index]) continue;
-        base_frequency_hz = FFT_SnapFrequencyToGrid(
+        base_frequency_hz =
             FFT_SpecAnalyzer_Result.every_peak_freq_point[base_index] *
-            FFT_SpecAnalyzer_Result.resolution_hz);
+            FFT_SpecAnalyzer_Result.resolution_hz;
         candidate_indices[0] = base_index;
         candidate_orders[0] = 1U;
         candidate_score = FFT_SpecAnalyzer_Result.every_peak_mag_mv[base_index];
@@ -738,9 +738,9 @@ static uint16_t FFT_SelectHarmonicComponents(uint16_t detected_count)
             bool duplicate_order = false;
 
             if(i == base_index || !eligible[i]) continue;
-            frequency_hz = FFT_SnapFrequencyToGrid(
+            frequency_hz =
                 FFT_SpecAnalyzer_Result.every_peak_freq_point[i] *
-                FFT_SpecAnalyzer_Result.resolution_hz);
+                FFT_SpecAnalyzer_Result.resolution_hz;
             harmonic_order = (uint16_t)(frequency_hz / base_frequency_hz + 0.5f);
             if(harmonic_order < 2U || harmonic_order > FFT_HARMONIC_ORDER_MAX) continue;
 
@@ -850,6 +850,7 @@ static bool FFT_RefitSelectedHarmonicComponents(const float32_t *samples,
     float32_t fitted_magnitudes[FFT_SIGNAL_COMPONENT_COUNT];
     float32_t fitted_phases[FFT_SIGNAL_COMPONENT_COUNT];
     float32_t fitted_dc;
+    float32_t fundamental_phase;
     uint16_t peak;
     uint16_t sort_index;
 
@@ -924,9 +925,18 @@ static bool FFT_RefitSelectedHarmonicComponents(const float32_t *samples,
     }
     for(peak = 0U; peak < FFT_SpecAnalyzer_Result.peak_count; peak++)
     {
+        if(FFT_SpecAnalyzer_Result.every_peak_harmonic_order[peak] == 1U)
+            break;
+    }
+    if(peak >= FFT_SpecAnalyzer_Result.peak_count) return false;
+    fundamental_phase = FFT_SpecAnalyzer_Result.every_peak_phase_rad[peak];
+
+    for(peak = 0U; peak < FFT_SpecAnalyzer_Result.peak_count; peak++)
+    {
         float32_t phase_deg = fmodf(
-            FFT_SpecAnalyzer_Result.every_peak_phase_rad[peak] *
-                (180.0f / FFT_PI),
+            (FFT_SpecAnalyzer_Result.every_peak_phase_rad[peak] -
+             (float32_t)FFT_SpecAnalyzer_Result.every_peak_harmonic_order[peak] *
+                 fundamental_phase) * (180.0f / FFT_PI),
             360.0f);
 
         if(phase_deg < 0.0f) phase_deg += 360.0f;
