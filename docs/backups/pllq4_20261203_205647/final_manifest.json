@@ -1,0 +1,29 @@
+{
+  "backup": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\backups\\pllq4_20261203_205647",
+  "build_folder": "EIDE/build/BoardTesting/pllq4_20261203_205647",
+  "before_hashes": {
+    "Core/Src/main.c": "7c31333c73b6c25e7be6f4aea495c75a00f437f1eec4efc4cef001b5752fc827",
+    "BoardTesting.ioc": "9b2018e2dee251ba1bb509569e6359c6546e805ef8361ab13e10a439b5b1f647",
+    "docs/task.md": "f5b4215ff92d1a5e5cd907dbbcfe61002f4de1a7b908af6c9c56325910bfa6f7",
+    "docs/progress.md": "bf37b1623e5408e864cb12bc501e02ec58e18694059b00ed15ed57affb82abf2",
+    "docs/handoff.md": "5375b1ab32fa70c9de51c9600ef384a8d4c7b6e76e50a6e76d9ae6add012a351"
+  },
+  "after_hashes": {
+    "Core/Src/main.c": "8ed98bfbd913036298e3578595a98b6ea15fc011d3bee9d12fc1aebcf7a8611a",
+    "BoardTesting.ioc": "2da64dc5c096b06e6625c5162c82fefbdaf377b64ed86a2e62be5ebeaa2f93b3",
+    "docs/task.md": "eab9744c180fb16a6a9f9197bff0dfaa4e5fca2e7c01dd4884c090197629ffea",
+    "docs/progress.md": "883b14a714eaef5f2aff1a57610204eb80276c2bca5358d3c9f1bb04c4c0f70a",
+    "docs/handoff.md": "ea3cad94f96c8f545d0aa83d2ee3be15a15a6d46ae2af42d1ca544e92626db3d"
+  },
+  "scope": "PLL Q=4, 84 MHz branch, SYSCLK remains 168 MHz",
+  "hex": {
+    "data_bytes": 179800,
+    "start": "0x8000000",
+    "end": "0x802be57",
+    "msp": "0x20016df0",
+    "reset": "0x8000395"
+  },
+  "warnings": 0,
+  "source_count": 35,
+  "hardware_tested": false
+}

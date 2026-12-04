@@ -1,0 +1,16 @@
+{
+  "backup_directory": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\backups\\mode_switch_20261203_204337",
+  "before_hashes": {
+    "Core/Src/main.c": "9621f52b2647ad19f019b5bafaa6d55d5eab9ab7ace3b7156b54995fa41aaeaf",
+    "docs/task.md": "b0b822b97fe5b13f6236b6799a8a855daa8a2494fad7fc40f5b92978e1bb3dc4",
+    "docs/progress.md": "d0ca326c667682aff3e45ca355093922e545db8a3876e10426d4a9c8a9f3531f",
+    "docs/handoff.md": "834adf73f3cad1ffc5bbf9d07769acb6223dae7f655feb4565dd824a83c78440"
+  },
+  "main_after_sha256": "7c31333c73b6c25e7be6f4aea495c75a00f437f1eec4efc4cef001b5752fc827",
+  "protected_config_hashes": {
+    "BoardTesting.ioc": "9b2018e2dee251ba1bb509569e6359c6546e805ef8361ab13e10a439b5b1f647",
+    "Core/Src/gpio.c": "ecdc84c83d7b5b668732952f4bb23e601c03e16280a7789758b6145b8ff56a21",
+    "Core/Inc/main.h": "f0c1f237c006c3ff880a3b1a02cb1780bc6f931e26b8d2f8bf5c63b2b091855a",
+    "MDK-ARM/BoardTesting.sct": "d5f774e3d0689149efbf5fe8b01682fd6191ca39b6410a97b90cedff1e8a2175"
+  }
+}

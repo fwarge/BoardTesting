@@ -1,0 +1,1541 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>谐波发生器输出快速计算器</title>
+<style>
+:root{
+  --bg:#f4f7fb;--card:#fff;--text:#172033;--muted:#667085;--line:#d8dee9;
+  --accent:#2563eb;--accent2:#0f766e;--danger:#b42318;--warning:#b54708;
+  --shadow:0 8px 28px rgba(15,23,42,.08)
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:1220px;margin:24px auto;padding:0 16px 40px}
+h1{font-size:28px;margin:0 0 8px}
+.sub{color:var(--muted);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.card h2{font-size:18px;margin:0 0 14px}
+.controls{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
+.display-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.wave-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.wave-custom[hidden]{display:none}
+label{font-size:13px;color:var(--muted);display:block}
+input,select,button{font:inherit}
+input,select{width:100%;margin-top:6px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
+input[readonly]{background:#f8fafc;color:#475467}
+button{border:0;border-radius:8px;padding:9px 13px;cursor:pointer}
+.primary{background:var(--accent);color:#fff}
+.secondary{background:#eaf0ff;color:#1746a2}
+.ghost{background:#f2f4f7;color:#344054}
+.danger{background:#fff1f0;color:var(--danger)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.preset-panel{
+  margin-top:14px;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fbfcfe
+}
+.preset-panel h3{margin:0 0 10px;font-size:15px}
+.preset-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.preset-buttons button{background:#eaf0ff;color:#1746a2}
+.preset-buttons button:hover{filter:brightness(.98)}
+.scan-config{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--line)
+}
+.scan-config[hidden]{display:none}
+.preset-config{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--line)
+}
+.preset-description{
+  margin-top:10px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6
+}
+.parameter-table tr.interference-row td{
+  background:#fff8eb;
+  color:#7a5b24
+}
+.parameter-table tr.interference-row input,
+.parameter-table tr.interference-row select{
+  background:#fffaf2
+}
+.parameter-table tr.interference-row .keep{
+  color:#7a5b24
+}
+.input-unit{display:grid;grid-template-columns:minmax(90px,1fr) 92px;gap:6px;align-items:center}
+.input-unit input,.input-unit select{margin-top:6px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:1040px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th{background:#f8fafc;color:#475467;font-size:13px;position:sticky;top:0}
+.parameter-table th{text-align:center}
+.parameter-table tr.excluded-row td{background:#fafafa;color:#98a2b3}
+.parameter-table tr.excluded-row input,
+.parameter-table tr.excluded-row select:not(.keep){background:#f2f4f7;color:#98a2b3}
+.parameter-table .keep{text-align:center;min-width:72px}
+td:first-child,th:first-child{text-align:center}
+td input,td select{margin:0;padding:7px 8px;text-align:right;min-width:76px}
+td .cell-unit{display:grid;grid-template-columns:minmax(80px,1fr) 105px;gap:5px}
+td .freq-cell{display:grid;grid-template-columns:minmax(90px,1fr) 78px;gap:5px}
+tr:last-child td{border-bottom:0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.metric{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfcfe}
+.metric .k{color:var(--muted);font-size:12px}
+.metric .v{
+  font-size:clamp(15px,1.45vw,20px);
+  font-weight:700;
+  margin-top:5px;
+  white-space:nowrap;
+  word-break:normal;
+  overflow-wrap:normal;
+  font-variant-numeric:tabular-nums
+}
+svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.note{font-size:13px;color:var(--muted);line-height:1.65;margin-top:12px}
+.rms-note{
+  margin-top:10px;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#f8fafc;
+  color:#475467;
+  font-size:13px;
+  line-height:1.7
+}
+.rms-note strong{color:var(--text)}
+.rms-note .equation{
+  margin-top:4px;
+  font-family:"Cambria Math","Times New Roman",serif;
+  color:var(--text)
+}
+.formula{font-family:"Cambria Math","Times New Roman",serif;background:#f8fafc;border-radius:8px;padding:10px 12px;margin-top:10px;overflow:auto}
+.full{grid-column:1/-1}
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;background:#eaf8f5;color:var(--accent2);font-size:12px;margin-left:8px}
+.warning{display:none;margin:12px 0;padding:10px 12px;border:1px solid #f7c78b;border-radius:8px;background:#fff8eb;color:var(--warning);font-size:13px;line-height:1.6}
+.hint{color:var(--muted);font-size:12px}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr}
+  .display-controls,.metrics{grid-template-columns:1fr 1fr}
+  .full{grid-column:auto}
+}
+@media(max-width:540px){
+  .display-controls,.wave-controls,.preset-config,.scan-config,.metrics{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>谐波发生器输出快速计算器</h1>
+  <div class="sub">在同一张表中设置第 1～n 次谐波。第一次谐波即基波，二次及以上频率自动按谐波次数计算。</div>
+
+  <section class="card">
+    <h2>参数设置 <span class="badge">电压单位已包含 Vpk / Vpp / Vrms</span></h2>
+
+    <div class="controls">
+      <label>直流偏置
+        <span class="input-unit">
+          <input id="dc" type="number" step="any" value="0">
+          <select id="dcUnit" data-prev="V">
+            <option value="nV">nV</option>
+            <option value="uV">μV</option>
+            <option value="mV">mV</option>
+            <option value="V" selected>V</option>
+          </select>
+        </span>
+      </label>
+    </div>
+
+    <div class="table-wrap">
+      <table class="parameter-table">
+        <thead>
+          <tr>
+            <th>谐波次数 n</th>
+            <th>频率</th>
+            <th>输入电压</th>
+            <th>相位</th>
+            <th>是否保留</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div id="harmonicWarning" class="warning"></div>
+
+    <div class="preset-panel">
+      <h3>载入实例</h3>
+
+      <div class="preset-buttons">
+        <button type="button" data-preset="normal">常规测量实例</button>
+        <button type="button" data-preset="min-ub">ub 最小峰峰值</button>
+        <button type="button" data-preset="min-ua">ua 最小峰峰值</button>
+        <button type="button" data-preset="max-upp-weak">最大 Upp＋最弱谐波</button>
+        <button type="button" data-preset="max-thd">极大 THD／动态范围</button>
+        <button type="button" data-preset="ua-highest">ua 最高频率与最高阶次</button>
+        <button type="button" data-preset="ub-highest">ub 最高频率与最高阶次</button>
+        <button type="button" data-preset="phase-scan">相位边界扫描</button>
+        <button type="button" data-preset="frequency-scan">频率边界扫描</button>
+      </div>
+
+      <div id="phaseScanConfig" class="scan-config" hidden>
+        <label>H3 扫描相位
+          <select id="phaseScanValue">
+            <option value="0">0°</option>
+            <option value="0.5">0.5°</option>
+            <option value="179.5">179.5°</option>
+            <option value="180" selected>180°</option>
+            <option value="180.5">180.5°</option>
+            <option value="359.5">359.5°</option>
+            <option value="360">360°</option>
+          </select>
+        </label>
+
+        <div class="hint">
+          选择相位后再次点击“相位边界扫描”，或直接修改选择框，实例会立即更新。
+        </div>
+      </div>
+
+      <div id="frequencyScanConfig" class="scan-config" hidden>
+        <label>扫描频率
+          <select id="frequencyScanValue">
+            <option value="10">10.0 kHz</option>
+            <option value="10.5">10.5 kHz</option>
+            <option value="199.5">199.5 kHz</option>
+            <option value="200">200.0 kHz</option>
+            <option value="499.5">499.5 kHz</option>
+            <option value="500">500.0 kHz</option>
+          </select>
+        </label>
+
+        <div class="hint">
+          频率扫描实例使用单一基波 100 mVpp、0°，用于检查量程边界和 500 Hz 步进。
+        </div>
+      </div>
+
+      <div id="presetDescription" class="preset-description">
+        选择一个实例即可覆盖当前谐波配置。载入后仍可手动修改参数。
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="secondary" id="add">添加下一次谐波</button>
+      <button class="primary" id="calc">重新计算</button>
+      <button class="ghost" id="copy">复制计算结果</button>
+    </div>
+
+    <div class="hint">
+      H1 频率可编辑；H2～Hn 频率只读，并自动等于 n × H1 频率。
+      “是否保留”选“是”时参与全部运算，选“否”时保留参数但不参与波形、有效值、THD和频谱计算。
+    </div>
+  </section>
+
+  <div class="grid" style="margin-top:16px">
+    <section class="card">
+      <h2>合成信号结果</h2>
+
+      <div class="display-controls">
+        <label>电压显示单位
+          <select id="displayVoltUnit">
+            <option value="auto" selected>自动</option>
+            <option value="nV">nV</option>
+            <option value="uV">μV</option>
+            <option value="mV">mV</option>
+            <option value="V">V</option>
+            <option value="kV">kV</option>
+          </select>
+        </label>
+
+        <label>频率显示单位
+          <select id="displayFreqUnit">
+            <option value="auto" selected>自动</option>
+            <option value="mHz">mHz</option>
+            <option value="Hz">Hz</option>
+            <option value="kHz">kHz</option>
+            <option value="MHz">MHz</option>
+            <option value="GHz">GHz</option>
+          </select>
+        </label>
+
+        <label>相位显示单位
+          <select id="displayPhaseUnit">
+            <option value="deg" selected>度（°）</option>
+            <option value="rad">弧度（rad）</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">最大值</div><div class="v" id="vmax">—</div></div>
+        <div class="metric"><div class="k">最小值</div><div class="v" id="vmin">—</div></div>
+        <div class="metric"><div class="k">峰峰值 Vpp</div><div class="v" id="vpp">—</div></div>
+        <div class="metric"><div class="k">真有效值 True RMS</div><div class="v" id="rms">—</div></div>
+        <div class="metric"><div class="k">交流有效值 AC RMS</div><div class="v" id="acrms">—</div></div>
+        <div class="metric"><div class="k">THD（相对一次谐波）</div><div class="v" id="thd">—</div></div>
+      </div>
+
+      <div class="rms-note">
+        <strong>真有效值 True RMS：</strong>包含直流偏置和全部交流分量；
+        <strong>交流有效值 AC RMS：</strong>先去除直流偏置，只计算交流分量。
+        <div class="equation">True RMS = √(V<sub>DC</sub>² + AC RMS²)。直流偏置为 0 时，两者相等。</div>
+      </div>
+
+      <div class="formula" id="expr">u(t) = —</div>
+
+      <div class="note">
+        每行电压可独立使用峰值、峰峰值或有效值输入。网页内部统一换算为峰值计算；真有效值按整数次谐波正交关系计算，峰峰值通过一个基波周期内的高密度数值搜索得到。
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>合成波形（SVG）</h2>
+
+      <div class="wave-controls">
+        <label>显示周期数
+          <select id="wavePeriodPreset">
+            <option value="0.25">0.25 T₁</option>
+            <option value="0.5">0.5 T₁</option>
+            <option value="1" selected>1 T₁</option>
+            <option value="2">2 T₁</option>
+            <option value="3">3 T₁</option>
+            <option value="5">5 T₁</option>
+            <option value="10">10 T₁</option>
+            <option value="custom">自定义</option>
+          </select>
+        </label>
+
+        <label id="waveCustomWrap" class="wave-custom" hidden>自定义周期数
+          <input id="waveCustomPeriods" type="number" min="0.1" max="100" step="0.1" value="1">
+        </label>
+      </div>
+
+      <svg id="wave" viewBox="0 0 800 280" preserveAspectRatio="none"></svg>
+      <div class="hint">横轴以一次谐波周期 T₁ 为单位；周期数只影响显示范围，不影响计算结果。</div>
+    </section>
+
+    <section class="card full">
+      <h2>各次谐波参数</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>谐波次数</th>
+              <th id="freqHead">频率</th>
+              <th id="phaseHead">相位</th>
+              <th id="peakHead">峰值 Vpk</th>
+              <th id="vppHead">峰峰值 Vpp</th>
+              <th id="rmsHead">有效值 Vrms</th>
+              <th>相对一次谐波（%）</th>
+            </tr>
+          </thead>
+          <tbody id="resultRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card full">
+      <h2 id="spectrumTitle">谐波频谱（SVG，纵轴为峰值）</h2>
+
+      <div class="display-controls">
+        <label>频谱横轴
+          <select id="spectrumXAxis">
+            <option value="frequency" selected>频率 f</option>
+            <option value="angular">角频率 ω</option>
+          </select>
+        </label>
+
+        <label>横轴单位
+          <select id="spectrumXAxisUnit">
+            <option value="auto" selected>自动</option>
+            <option value="mHz">mHz</option>
+            <option value="Hz">Hz</option>
+            <option value="kHz">kHz</option>
+            <option value="MHz">MHz</option>
+            <option value="GHz">GHz</option>
+          </select>
+        </label>
+
+        <label>纵轴幅值单位
+          <select id="spectrumYAxisUnit">
+            <option value="auto" selected>自动</option>
+            <option value="nV">nV</option>
+            <option value="uV">μV</option>
+            <option value="mV">mV</option>
+            <option value="V">V</option>
+            <option value="kV">kV</option>
+          </select>
+        </label>
+      </div>
+
+      <svg id="spectrum" viewBox="0 0 1000 340" preserveAspectRatio="none"></svg>
+    </section>
+  </div>
+</main>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+const rowsEl=document.getElementById("rows");
+const resultRows=document.getElementById("resultRows");
+
+const FREQ_UNITS={
+  mHz:{factor:1e-3,label:"mHz"},
+  Hz:{factor:1,label:"Hz"},
+  kHz:{factor:1e3,label:"kHz"},
+  MHz:{factor:1e6,label:"MHz"},
+  GHz:{factor:1e9,label:"GHz"}
+};
+
+const VOLT_UNITS={
+  nV:{factor:1e-9,label:"nV"},
+  uV:{factor:1e-6,label:"μV"},
+  mV:{factor:1e-3,label:"mV"},
+  V:{factor:1,label:"V"},
+  kV:{factor:1e3,label:"kV"}
+};
+
+const ANGULAR_FREQ_UNITS={
+  mrad:{factor:1e-3,label:"mrad/s"},
+  rad:{factor:1,label:"rad/s"},
+  krad:{factor:1e3,label:"krad/s"},
+  Mrad:{factor:1e6,label:"Mrad/s"},
+  Grad:{factor:1e9,label:"Grad/s"}
+};
+
+const PHASE_UNITS={
+  deg:{factor:Math.PI/180,label:"°"},
+  rad:{factor:1,label:"rad"}
+};
+
+const AMP_UNITS={};
+for(const [scaleKey,scale] of Object.entries(VOLT_UNITS)){
+  AMP_UNITS[scaleKey+"pk"]={
+    factorToPeak:scale.factor,
+    label:scale.label+"pk"
+  };
+  AMP_UNITS[scaleKey+"pp"]={
+    factorToPeak:scale.factor/2,
+    label:scale.label+"pp"
+  };
+  AMP_UNITS[scaleKey+"rms"]={
+    factorToPeak:scale.factor*Math.SQRT2,
+    label:scale.label+"rms"
+  };
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g,m=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[m]));
+}
+
+function fmt(x){
+  if(!Number.isFinite(x)) return "—";
+  const a=Math.abs(x);
+  if(a===0) return "0";
+  if(a>=1e5||a<1e-5) return x.toExponential(6);
+  return Number(x.toPrecision(8)).toString();
+}
+
+function frequencyOptions(selected){
+  return Object.entries(FREQ_UNITS)
+    .map(([key,u])=>`<option value="${key}" ${key===selected?"selected":""}>${u.label}</option>`)
+    .join("");
+}
+
+function amplitudeOptions(selected){
+  const scaleOrder=["nV","uV","mV","V","kV"];
+  const groups=[
+    ["pp","峰峰值"],
+    ["pk","峰值"],
+    ["rms","有效值"]
+  ];
+
+  return groups.map(([suffix,title])=>{
+    const options=scaleOrder.map(scaleKey=>{
+      const key=scaleKey+suffix;
+      const unit=AMP_UNITS[key];
+      return `<option value="${key}" ${key===selected?"selected":""}>${unit.label}</option>`;
+    }).join("");
+
+    return `<optgroup label="${title}">${options}</optgroup>`;
+  }).join("");
+}
+
+function convertInputUnit(input,select,units,factorName){
+  const oldKey=select.dataset.prev||select.value;
+  const oldUnit=units[oldKey];
+  const newUnit=units[select.value];
+  const value=Number(input.value);
+
+  if(Number.isFinite(value)&&oldUnit&&newUnit){
+    input.value=fmt(value*oldUnit[factorName]/newUnit[factorName]);
+  }
+
+  select.dataset.prev=select.value;
+  calculate();
+}
+
+function autoVoltUnit(maxAbs){
+  if(maxAbs>=1000) return "kV";
+  if(maxAbs>=1) return "V";
+  if(maxAbs>=1e-3) return "mV";
+  if(maxAbs>=1e-6) return "uV";
+  return "nV";
+}
+
+function autoFreqUnit(maxAbs){
+  if(maxAbs>=1e9) return "GHz";
+  if(maxAbs>=1e6) return "MHz";
+  if(maxAbs>=1e3) return "kHz";
+  if(maxAbs>=1) return "Hz";
+  return "mHz";
+}
+
+function autoAngularFreqUnit(maxAbs){
+  if(maxAbs>=1e9) return "Grad";
+  if(maxAbs>=1e6) return "Mrad";
+  if(maxAbs>=1e3) return "krad";
+  if(maxAbs>=1) return "rad";
+  return "mrad";
+}
+
+function niceAxisMaximum(value,headroom=1.08){
+  if(!Number.isFinite(value)||value<=0) return 1;
+
+  const target=value*headroom;
+  const exponent=Math.floor(Math.log10(target));
+  const scale=Math.pow(10,exponent);
+  const normalized=target/scale;
+  const steps=[1,1.2,1.5,2,2.5,3,4,5,6,8,10];
+  const step=steps.find(item=>item>=normalized)||10;
+
+  return step*scale;
+}
+
+function refreshSpectrumXAxisUnits(){
+  const axisMode=document.getElementById("spectrumXAxis").value;
+  const select=document.getElementById("spectrumXAxisUnit");
+  const previous=select.value;
+  const units=axisMode==="angular"?ANGULAR_FREQ_UNITS:FREQ_UNITS;
+
+  select.innerHTML=
+    `<option value="auto">自动</option>`+
+    Object.entries(units)
+      .map(([key,unit])=>`<option value="${key}">${unit.label}</option>`)
+      .join("");
+
+  if(previous==="auto"||Object.prototype.hasOwnProperty.call(units,previous)){
+    select.value=previous;
+  }else{
+    select.value="auto";
+  }
+}
+
+function getSpectrumAxisConfig(harmonics){
+  const axisMode=document.getElementById("spectrumXAxis").value;
+  const selectedUnit=document.getElementById("spectrumXAxisUnit").value;
+  const maxFrequency=Math.max(0,...harmonics.map(q=>q.frequency));
+
+  if(axisMode==="angular"){
+    const maxAngularFrequency=2*Math.PI*maxFrequency;
+    const unitKey=selectedUnit==="auto"
+      ?autoAngularFreqUnit(maxAngularFrequency)
+      :selectedUnit;
+    const unit=ANGULAR_FREQ_UNITS[unitKey];
+
+    return {
+      mode:"angular",
+      unitKey,
+      unit,
+      axisName:"角频率 ω",
+      valueOf:q=>2*Math.PI*q.frequency
+    };
+  }
+
+  const unitKey=selectedUnit==="auto"
+    ?autoFreqUnit(maxFrequency)
+    :selectedUnit;
+  const unit=FREQ_UNITS[unitKey];
+
+  return {
+    mode:"frequency",
+    unitKey,
+    unit,
+    axisName:"频率 f",
+    valueOf:q=>q.frequency
+  };
+}
+
+function quantity(value,unitKey,units){
+  const unit=units[unitKey];
+  return `${fmt(value/unit.factor)} ${unit.label}`;
+}
+
+function phaseValue(rad,unitKey){
+  return unitKey==="rad"?rad:rad*180/Math.PI;
+}
+
+function getWavePeriods(){
+  const preset=document.getElementById("wavePeriodPreset").value;
+
+  if(preset!=="custom"){
+    return Number(preset);
+  }
+
+  const input=document.getElementById("waveCustomPeriods");
+  const value=Number(input.value);
+  const periods=Number.isFinite(value)?Math.min(100,Math.max(0.1,value)):1;
+
+  return periods;
+}
+
+function updateWavePeriodControl(){
+  const preset=document.getElementById("wavePeriodPreset").value;
+  const customWrap=document.getElementById("waveCustomWrap");
+  customWrap.hidden=preset!=="custom";
+}
+
+function getH1Row(){
+  return [...rowsEl.children].find(
+    tr=>tr.dataset.rowType!=="interference" &&
+    Number(tr.querySelector(".n").value)===1
+  )||null;
+}
+
+function getH1Frequency(){
+  const row=getH1Row();
+  if(!row) return NaN;
+
+  const value=Number(row.querySelector(".f").value);
+  const unit=FREQ_UNITS[row.querySelector(".fUnit").value];
+
+  return Number.isFinite(value)&&value>0?value*unit.factor:NaN;
+}
+
+function updateAutoFrequencies(){
+  const h1Frequency=getH1Frequency();
+
+  for(const tr of rowsEl.children){
+    const input=tr.querySelector(".f");
+    const select=tr.querySelector(".fUnit");
+
+    if(tr.dataset.rowType==="interference"){
+      input.readOnly=false;
+      select.disabled=false;
+      tr.querySelector(".del").disabled=false;
+      tr.querySelector(".del").textContent="删除";
+      tr.querySelector(".del").className="danger del";
+      continue;
+    }
+
+    const n=Math.round(Number(tr.querySelector(".n").value));
+
+    if(n===1){
+      input.readOnly=false;
+      select.disabled=false;
+      tr.querySelector(".del").disabled=true;
+      tr.querySelector(".del").textContent="固定";
+      tr.querySelector(".del").className="ghost del";
+      continue;
+    }
+
+    input.readOnly=true;
+    select.disabled=false;
+    tr.querySelector(".del").disabled=false;
+    tr.querySelector(".del").textContent="删除";
+    tr.querySelector(".del").className="danger del";
+
+    if(Number.isFinite(h1Frequency)&&Number.isFinite(n)&&n>=2){
+      const unit=FREQ_UNITS[select.value];
+      input.value=fmt(n*h1Frequency/unit.factor);
+    }else{
+      input.value="";
+    }
+  }
+}
+
+function addRow(
+  n=1,
+  frequency=50,
+  frequencyUnit="kHz",
+  amplitude=0,
+  amplitudeUnit="mVpp",
+  phase=0,
+  phaseUnit="deg",
+  keep="yes",
+  rowType="harmonic",
+  rowLabel="",
+  keepLocked=false
+){
+  const tr=document.createElement("tr");
+  tr.dataset.rowType=rowType;
+
+  if(rowType==="interference"){
+    tr.classList.add("interference-row");
+  }
+
+  const numberCell=rowType==="interference"
+    ?`<input class="n" type="text" value="${esc(rowLabel||"uJ")}" readonly>`
+    :`<input class="n" type="number" min="1" max="64" step="1" value="${esc(n)}" ${n===1?"readonly":""}>`;
+
+  tr.innerHTML=`
+    <td>${numberCell}</td>
+    <td>
+      <span class="freq-cell">
+        <input class="f" type="number" min="0" step="any" value="${esc(frequency)}" ${(rowType==="interference"||n===1)?"":"readonly"}>
+        <select class="fUnit" data-prev="${frequencyUnit}">
+          ${frequencyOptions(frequencyUnit)}
+        </select>
+      </span>
+    </td>
+    <td>
+      <span class="cell-unit">
+        <input class="a" type="number" step="any" value="${esc(amplitude)}">
+        <select class="aUnit" data-prev="${amplitudeUnit}">
+          ${amplitudeOptions(amplitudeUnit)}
+        </select>
+      </span>
+    </td>
+    <td>
+      <span class="cell-unit">
+        <input class="p" type="number" step="any" value="${esc(phase)}">
+        <select class="pUnit" data-prev="${phaseUnit}">
+          <option value="deg" ${phaseUnit==="deg"?"selected":""}>°</option>
+          <option value="rad" ${phaseUnit==="rad"?"selected":""}>rad</option>
+        </select>
+      </span>
+    </td>
+    <td>
+      <select class="keep" ${keepLocked?"disabled":""}>
+        <option value="yes" ${keep==="yes"?"selected":""}>是</option>
+        <option value="no" ${keep==="no"?"selected":""}>${keepLocked?"否（干扰）":"否"}</option>
+      </select>
+    </td>
+    <td><button class="${rowType!=="interference"&&n===1?"ghost":"danger"} del" ${rowType!=="interference"&&n===1?"disabled":""}>${rowType!=="interference"&&n===1?"固定":"删除"}</button></td>`;
+
+  rowsEl.appendChild(tr);
+
+  tr.querySelector(".del").onclick=()=>{
+    if(
+      tr.dataset.rowType!=="interference" &&
+      Number(tr.querySelector(".n").value)===1
+    ) return;
+    tr.remove();
+    calculate();
+  };
+
+  if(rowType!=="interference"){
+    tr.querySelector(".n").addEventListener("input",()=>{
+      updateAutoFrequencies();
+      calculate();
+    });
+  }
+
+  tr.querySelector(".f").addEventListener("input",()=>{
+    if(rowType!=="interference"){
+      updateAutoFrequencies();
+    }
+    calculate();
+  });
+
+  tr.querySelector(".a").addEventListener("input",calculate);
+  tr.querySelector(".p").addEventListener("input",calculate);
+
+  const keepSelect=tr.querySelector(".keep");
+  const updateKeepStyle=()=>{
+    tr.classList.toggle("excluded-row",keepSelect.value==="no");
+  };
+  updateKeepStyle();
+  keepSelect.addEventListener("change",()=>{
+    updateKeepStyle();
+    calculate();
+  });
+
+  const fInput=tr.querySelector(".f");
+  const fUnit=tr.querySelector(".fUnit");
+
+  fUnit.addEventListener("change",()=>{
+    if(rowType==="interference"){
+      convertInputUnit(fInput,fUnit,FREQ_UNITS,"factor");
+      return;
+    }
+
+    const nValue=Math.round(Number(tr.querySelector(".n").value));
+
+    if(nValue===1){
+      convertInputUnit(fInput,fUnit,FREQ_UNITS,"factor");
+      updateAutoFrequencies();
+    }else{
+      fUnit.dataset.prev=fUnit.value;
+      updateAutoFrequencies();
+      calculate();
+    }
+  });
+
+  const aInput=tr.querySelector(".a");
+  const aUnit=tr.querySelector(".aUnit");
+  aUnit.addEventListener("change",()=>{
+    convertInputUnit(aInput,aUnit,AMP_UNITS,"factorToPeak");
+  });
+
+  const pInput=tr.querySelector(".p");
+  const pUnit=tr.querySelector(".pUnit");
+  pUnit.addEventListener("change",()=>{
+    convertInputUnit(pInput,pUnit,PHASE_UNITS,"factor");
+  });
+}
+
+const PRESET_LIBRARY={
+  normal:{
+    title:"常规测量实例",
+    description:"H1、H3、H5 参与运算；H2、H4、H16 保留参数但不参与运算。",
+    rows:[
+      {n:1,frequency:10,frequencyUnit:"kHz",amplitude:36,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"},
+      {n:2,frequency:20,frequencyUnit:"kHz",amplitude:50,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"no"},
+      {n:3,frequency:30,frequencyUnit:"kHz",amplitude:8,amplitudeUnit:"mVpp",phase:180,phaseUnit:"deg",keep:"yes"},
+      {n:4,frequency:40,frequencyUnit:"kHz",amplitude:45,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"no"},
+      {n:5,frequency:50,frequencyUnit:"kHz",amplitude:6,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"},
+      {n:16,frequency:160,frequencyUnit:"kHz",amplitude:110,amplitudeUnit:"mVpp",phase:15,phaseUnit:"deg",keep:"no"}
+    ]
+  },
+
+  "min-ub":{
+    title:"ub 最小峰峰值",
+    description:"H1=10 kHz/40 mVpp/0°，H3=30 kHz/10 mVpp/180°；用于检查小信号噪声、量化误差和稳定性。",
+    rows:[
+      {n:1,frequency:10,frequencyUnit:"kHz",amplitude:40,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"},
+      {n:3,frequency:30,frequencyUnit:"kHz",amplitude:10,amplitudeUnit:"mVpp",phase:180,phaseUnit:"deg",keep:"yes"}
+    ]
+  },
+
+  "min-ua":{
+    title:"ua 最小峰峰值",
+    description:"H1=10 kHz/80 mVpp/0°，H3=30 kHz/20 mVpp/180°；用于检查 ua 小信号下限。",
+    rows:[
+      {n:1,frequency:10,frequencyUnit:"kHz",amplitude:80,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"},
+      {n:3,frequency:30,frequencyUnit:"kHz",amplitude:20,amplitudeUnit:"mVpp",phase:180,phaseUnit:"deg",keep:"yes"}
+    ]
+  },
+
+  "max-upp-weak":{
+    title:"最大 Upp＋最弱谐波",
+    description:"H1=10 kHz/240 mVpp/0°，H3=30 kHz/10 mVpp/180°；用于同时检查大信号削顶和 5 mV 峰值弱谐波识别。",
+    rows:[
+      {n:1,frequency:10,frequencyUnit:"kHz",amplitude:240,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"},
+      {n:3,frequency:30,frequencyUnit:"kHz",amplitude:10,amplitudeUnit:"mVpp",phase:180,phaseUnit:"deg",keep:"yes"}
+    ]
+  },
+
+  "max-thd":{
+    title:"极大 THD／动态范围",
+    description:"H1=10 mVpp，H2=128 mVpp，H3=128 mVpp，全部 0°；用于验证 THD 可超过 100%，且程序不能假设基波幅值最大。",
+    rows:[
+      {n:1,frequency:10,frequencyUnit:"kHz",amplitude:10,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"},
+      {n:2,frequency:20,frequencyUnit:"kHz",amplitude:128,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"},
+      {n:3,frequency:30,frequencyUnit:"kHz",amplitude:128,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"}
+    ]
+  },
+
+  "ua-highest":{
+    title:"ua 最高频率与最高阶次",
+    description:"H1=10 kHz/88 mVpp，H19=190 kHz/10 mVpp，H20=200 kHz/10 mVpp；用于检查 ua 最高频率和高阶谐波识别。",
+    rows:[
+      {n:1,frequency:10,frequencyUnit:"kHz",amplitude:88,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"},
+      {n:19,frequency:190,frequencyUnit:"kHz",amplitude:10,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"},
+      {n:20,frequency:200,frequencyUnit:"kHz",amplitude:10,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"}
+    ]
+  },
+
+  "ub-highest":{
+    title:"ub 最高频率与最高阶次",
+    description:"H1=10 kHz/36 mVpp，H49=490 kHz/10 mVpp，H50=500 kHz/10 mVpp；用于检查 ub 最高频率、采样率和高阶谐波识别。",
+    rows:[
+      {n:1,frequency:10,frequencyUnit:"kHz",amplitude:36,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"},
+      {n:49,frequency:490,frequencyUnit:"kHz",amplitude:10,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"},
+      {n:50,frequency:500,frequencyUnit:"kHz",amplitude:10,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"}
+    ]
+  }
+};
+
+function applyPresetRows(rows){
+  document.getElementById("dc").value="0";
+  document.getElementById("dcUnit").value="V";
+  document.getElementById("dcUnit").dataset.prev="V";
+  rowsEl.innerHTML="";
+
+  for(const row of rows){
+    addRow(
+      row.n,
+      row.frequency,
+      row.frequencyUnit,
+      row.amplitude,
+      row.amplitudeUnit,
+      row.phase,
+      row.phaseUnit,
+      row.keep,
+      "harmonic",
+      "",
+      false
+    );
+  }
+
+  updateAutoFrequencies();
+  calculate();
+}
+
+function hideScanConfigs(){
+  document.getElementById("phaseScanConfig").hidden=true;
+  document.getElementById("frequencyScanConfig").hidden=true;
+}
+
+function loadPhaseScanPreset(){
+  hideScanConfigs();
+  document.getElementById("phaseScanConfig").hidden=false;
+
+  const phase=Number(document.getElementById("phaseScanValue").value);
+
+  applyPresetRows([
+    {n:1,frequency:10,frequencyUnit:"kHz",amplitude:80,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"},
+    {n:3,frequency:30,frequencyUnit:"kHz",amplitude:20,amplitudeUnit:"mVpp",phase,phaseUnit:"deg",keep:"yes"}
+  ]);
+
+  document.getElementById("presetDescription").textContent=
+    `相位边界扫描：H1=10 kHz/80 mVpp/0°，H3=30 kHz/20 mVpp/${fmt(phase)}°。`+
+    "相位变化会改变合成波形峰值和峰峰值，但理想 AC RMS 与 THD 不变。";
+}
+
+function loadFrequencyScanPreset(){
+  hideScanConfigs();
+  document.getElementById("frequencyScanConfig").hidden=false;
+
+  const frequency=Number(document.getElementById("frequencyScanValue").value);
+
+  applyPresetRows([
+    {n:1,frequency,frequencyUnit:"kHz",amplitude:100,amplitudeUnit:"mVpp",phase:0,phaseUnit:"deg",keep:"yes"}
+  ]);
+
+  document.getElementById("presetDescription").textContent=
+    `频率边界扫描：H1=${fmt(frequency)} kHz，100 mVpp，0°。`+
+    "用于检查最低/最高频率边界和 500 Hz 步进。";
+}
+
+function loadPreset(presetId){
+  if(presetId==="phase-scan"){
+    loadPhaseScanPreset();
+    return;
+  }
+
+  if(presetId==="frequency-scan"){
+    loadFrequencyScanPreset();
+    return;
+  }
+
+  const preset=PRESET_LIBRARY[presetId];
+
+  if(!preset){
+    return;
+  }
+
+  hideScanConfigs();
+  applyPresetRows(preset.rows);
+
+  document.getElementById("presetDescription").textContent=
+    `${preset.title}：${preset.description}`;
+}
+function getDc(){
+  const value=Number(document.getElementById("dc").value);
+  const unit=VOLT_UNITS[document.getElementById("dcUnit").value];
+
+  return Number.isFinite(value)?value*unit.factor:0;
+}
+
+function getHarmonics(){
+  const f1=getH1Frequency();
+  const list=[];
+
+  for(const tr of rowsEl.children){
+    if(tr.querySelector(".keep")?.value==="no"){
+      continue;
+    }
+
+    const n=Math.round(Number(tr.querySelector(".n").value));
+    const amplitudeValue=Number(tr.querySelector(".a").value);
+    const phaseInput=Number(tr.querySelector(".p").value);
+    const amplitudeUnit=AMP_UNITS[tr.querySelector(".aUnit").value];
+    const phaseUnit=PHASE_UNITS[tr.querySelector(".pUnit").value];
+
+    if(
+      !Number.isFinite(n)||n<1||n>64||
+      !Number.isFinite(f1)||f1<=0||
+      !Number.isFinite(amplitudeValue)||
+      !Number.isFinite(phaseInput)
+    ){
+      continue;
+    }
+
+    list.push({
+      n,
+      frequency:n*f1,
+      peak:Math.abs(amplitudeValue)*amplitudeUnit.factorToPeak,
+      phaseRad:phaseInput*phaseUnit.factor
+    });
+  }
+
+  list.sort((x,y)=>x.n-y.n);
+  return list;
+}
+
+function aggregateHarmonics(harmonics){
+  const groups=new Map();
+
+  for(const q of harmonics){
+    if(!groups.has(q.n)){
+      groups.set(q.n,{n:q.n,frequency:q.frequency,re:0,im:0});
+    }
+
+    const g=groups.get(q.n);
+    g.re+=q.peak*Math.cos(q.phaseRad);
+    g.im+=q.peak*Math.sin(q.phaseRad);
+  }
+
+  return [...groups.values()]
+    .map(g=>({
+      n:g.n,
+      frequency:g.frequency,
+      peak:Math.hypot(g.re,g.im),
+      phaseRad:Math.atan2(g.im,g.re)
+    }))
+    .sort((a,b)=>a.n-b.n);
+}
+
+function validateRows(){
+  const warning=document.getElementById("harmonicWarning");
+  const values=[...rowsEl.children]
+    .filter(
+      tr=>tr.dataset.rowType!=="interference" &&
+      tr.querySelector(".keep")?.value!=="no"
+    )
+    .map(tr=>Math.round(Number(tr.querySelector(".n").value)))
+    .filter(n=>Number.isFinite(n));
+
+  const duplicates=[...new Set(values.filter((n,i)=>values.indexOf(n)!==i))];
+
+  if(duplicates.length){
+    warning.style.display="block";
+    warning.textContent=
+      "检测到重复谐波次数："+duplicates.map(n=>"H"+n).join("、")+
+      "。网页会按相位进行矢量合并后再计算该次谐波幅值。";
+    return;
+  }
+
+  warning.style.display="none";
+  warning.textContent="";
+}
+
+function svgEl(name,attrs={}){
+  const e=document.createElementNS(NS,name);
+  for(const [k,v] of Object.entries(attrs)){
+    e.setAttribute(k,v);
+  }
+  return e;
+}
+
+function line(svg,x1,y1,x2,y2,extra={}){
+  svg.appendChild(svgEl("line",{x1,y1,x2,y2,...extra}));
+}
+
+function text(svg,x,y,s,extra={}){
+  const e=svgEl("text",{x,y,...extra});
+  e.textContent=s;
+  svg.appendChild(e);
+}
+
+function sampleWave(harmonics,dc,sampleCount,periods=1){
+  let min=Infinity;
+  let max=-Infinity;
+  const values=new Array(sampleCount);
+  const denominator=Math.max(1,sampleCount-1);
+
+  for(let i=0;i<sampleCount;i++){
+    const theta=2*Math.PI*periods*i/denominator;
+    let y=dc;
+
+    for(const q of harmonics){
+      y+=q.peak*Math.sin(q.n*theta+q.phaseRad);
+    }
+
+    values[i]=y;
+    if(y<min) min=y;
+    if(y>max) max=y;
+  }
+
+  if(!harmonics.length){
+    min=dc;
+    max=dc;
+  }
+
+  return {min,max,values};
+}
+
+function drawWave(values,min,max,voltUnitKey,periods){
+  const svg=document.getElementById("wave");
+  svg.innerHTML="";
+
+  const unit=VOLT_UNITS[voltUnitKey];
+  const W=800,H=280,L=64,R=14,T=16,B=32;
+  const pw=W-L-R;
+  const ph=H-T-B;
+  const span=max-min||unit.factor;
+
+  for(let i=0;i<=4;i++){
+    const y=T+ph*i/4;
+    line(svg,L,y,W-R,y,{stroke:"#e5e7eb","stroke-width":"1"});
+    text(
+      svg,L-7,y+4,
+      fmt((max-span*i/4)/unit.factor),
+      {"text-anchor":"end","font-size":"11",fill:"#667085"}
+    );
+  }
+
+  for(let i=0;i<=4;i++){
+    const x=L+pw*i/4;
+    const periodPosition=periods*i/4;
+
+    line(svg,x,T,x,H-B,{stroke:"#eef1f5","stroke-width":"1"});
+    text(
+      svg,x,H-9,
+      fmt(periodPosition)+"T₁",
+      {"text-anchor":"middle","font-size":"11",fill:"#667085"}
+    );
+  }
+
+  text(svg,8,14,unit.label,{"font-size":"11",fill:"#667085"});
+
+  if(min<=0&&max>=0){
+    const y0=T+(max/span)*ph;
+    line(svg,L,y0,W-R,y0,{stroke:"#98a2b3","stroke-width":"1.2"});
+  }
+
+  const points=[];
+  for(let i=0;i<values.length;i++){
+    const x=L+pw*i/(values.length-1);
+    const y=T+(max-values[i])/span*ph;
+    points.push(`${x.toFixed(2)},${y.toFixed(2)}`);
+  }
+
+  svg.appendChild(svgEl("polyline",{
+    points:points.join(" "),
+    fill:"none",
+    stroke:"#2563eb",
+    "stroke-width":"2"
+  }));
+
+  line(svg,L,T,L,H-B,{stroke:"#344054","stroke-width":"1"});
+  line(svg,L,H-B,W-R,H-B,{stroke:"#344054","stroke-width":"1"});
+}
+
+function drawSpectrum(harmonics,spectrumVoltUnitKey,axisConfig){
+  const svg=document.getElementById("spectrum");
+  svg.innerHTML="";
+
+  const voltUnit=VOLT_UNITS[spectrumVoltUnitKey];
+  const axisUnit=axisConfig.unit;
+  const W=1000,H=340,L=78,R=30,T=28,B=68;
+  const pw=W-L-R;
+  const ph=H-T-B;
+
+  const actualMaxAmplitude=Math.max(
+    voltUnit.factor*1e-12,
+    ...harmonics.map(q=>q.peak)
+  );
+
+  const amplitudeAxisMax=actualMaxAmplitude*1.2;
+
+  const actualMaxX=Math.max(
+    axisUnit.factor,
+    ...harmonics.map(q=>axisConfig.valueOf(q))
+  );
+
+  const xAxisMax=niceAxisMaximum(actualMaxX,1.08);
+
+  for(let i=0;i<=4;i++){
+    const y=T+ph*i/4;
+    const amplitudeValue=amplitudeAxisMax*(1-i/4);
+
+    line(svg,L,y,W-R,y,{
+      stroke:"#e5e7eb",
+      "stroke-width":"1"
+    });
+
+    text(
+      svg,L-9,y+4,
+      fmt(amplitudeValue/voltUnit.factor),
+      {
+        "text-anchor":"end",
+        "font-size":"11",
+        fill:"#667085"
+      }
+    );
+  }
+
+  for(let i=0;i<=5;i++){
+    const x=L+pw*i/5;
+    const axisValue=xAxisMax*i/5;
+
+    line(svg,x,T,x,H-B,{
+      stroke:i===0?"#344054":"#eef1f5",
+      "stroke-width":"1"
+    });
+
+    text(
+      svg,x,H-B+20,
+      fmt(axisValue/axisUnit.factor),
+      {
+        "text-anchor":"middle",
+        "font-size":"11",
+        fill:"#667085"
+      }
+    );
+  }
+
+  text(svg,10,17,voltUnit.label,{
+    "font-size":"11",
+    fill:"#667085"
+  });
+
+  text(
+    svg,L+pw/2,H-14,
+    `${axisConfig.axisName}（${axisUnit.label}）`,
+    {
+      "text-anchor":"middle",
+      "font-size":"12",
+      fill:"#475467"
+    }
+  );
+
+  line(svg,L,H-B,W-R,H-B,{
+    stroke:"#344054",
+    "stroke-width":"1"
+  });
+
+  const barWidth=Math.max(
+    3,
+    Math.min(10,pw/Math.max(8,harmonics.length*3))
+  );
+
+  for(const q of harmonics){
+    const axisValue=axisConfig.valueOf(q);
+    const x=L+pw*axisValue/xAxisMax;
+    const y=T+ph*(1-q.peak/amplitudeAxisMax);
+
+    line(svg,x,H-B,x,y,{
+      stroke:"#0f766e",
+      "stroke-width":barWidth
+    });
+
+    svg.appendChild(svgEl("circle",{
+      cx:x,
+      cy:y,
+      r:"4",
+      fill:"#0f766e"
+    }));
+
+    const labelX=Math.min(
+      W-R-20,
+      Math.max(L+20,x)
+    );
+
+    text(
+      svg,labelX,y-22,
+      "H"+q.n,
+      {
+        "text-anchor":"middle",
+        "font-size":"11",
+        fill:"#475467"
+      }
+    );
+
+    text(
+      svg,labelX,y-8,
+      fmt(q.peak/voltUnit.factor),
+      {
+        "text-anchor":"middle",
+        "font-size":"10",
+        fill:"#0f766e"
+      }
+    );
+  }
+}
+function calculate(){
+  updateAutoFrequencies();
+  validateRows();
+
+  const dc=getDc();
+  const rawHarmonics=getHarmonics();
+  const harmonics=aggregateHarmonics(rawHarmonics);
+  const f1=getH1Frequency();
+
+  const maxFrequency=Math.max(
+    Number.isFinite(f1)?f1:0,
+    ...harmonics.map(q=>q.frequency),
+    0
+  );
+
+  const maxVoltage=Math.max(
+    Math.abs(dc),
+    ...harmonics.map(q=>q.peak),
+    0
+  );
+
+  const selectedFreqUnit=document.getElementById("displayFreqUnit").value;
+  const selectedVoltUnit=document.getElementById("displayVoltUnit").value;
+  const phaseUnitKey=document.getElementById("displayPhaseUnit").value;
+
+  const freqUnitKey=selectedFreqUnit==="auto"
+    ?autoFreqUnit(maxFrequency)
+    :selectedFreqUnit;
+
+  const voltUnitKey=selectedVoltUnit==="auto"
+    ?autoVoltUnit(maxVoltage)
+    :selectedVoltUnit;
+
+  const freqUnit=FREQ_UNITS[freqUnitKey];
+  const voltUnit=VOLT_UNITS[voltUnitKey];
+  const phaseUnit=PHASE_UNITS[phaseUnitKey];
+
+  const sampled=sampleWave(harmonics,dc,131072);
+  const acSquared=harmonics.reduce(
+    (sum,q)=>sum+q.peak*q.peak/2,
+    0
+  );
+
+  const trueRms=Math.sqrt(dc*dc+acSquared);
+  const acRms=Math.sqrt(acSquared);
+  const fundamental=harmonics.find(q=>q.n===1);
+  const harmonicSquared=harmonics
+    .filter(q=>q.n>1)
+    .reduce((sum,q)=>sum+q.peak*q.peak,0);
+
+  const thd=fundamental&&fundamental.peak>0
+    ?Math.sqrt(harmonicSquared)/fundamental.peak*100
+    :NaN;
+
+  document.getElementById("vmax").textContent=
+    quantity(sampled.max,voltUnitKey,VOLT_UNITS);
+
+  document.getElementById("vmin").textContent=
+    quantity(sampled.min,voltUnitKey,VOLT_UNITS);
+
+  document.getElementById("vpp").textContent=
+    quantity(sampled.max-sampled.min,voltUnitKey,VOLT_UNITS);
+
+  document.getElementById("rms").textContent=
+    quantity(trueRms,voltUnitKey,VOLT_UNITS);
+
+  document.getElementById("acrms").textContent=
+    quantity(acRms,voltUnitKey,VOLT_UNITS);
+
+  document.getElementById("thd").textContent=
+    Number.isFinite(thd)?fmt(thd)+" %":"—";
+
+  const terms=harmonics.map(q=>{
+    const phase=phaseValue(q.phaseRad,phaseUnitKey);
+    return `${fmt(q.peak/voltUnit.factor)}·sin(2π·${fmt(q.frequency/freqUnit.factor)} ${freqUnit.label}·t ${phase>=0?"+":"−"} ${fmt(Math.abs(phase))}${phaseUnit.label})`;
+  });
+
+  document.getElementById("expr").textContent=
+    `u(t) [${voltUnit.label}] = ${fmt(dc/voltUnit.factor)}${terms.length?" + "+terms.join(" + "):""}`;
+
+  document.getElementById("freqHead").textContent=
+    `频率（${freqUnit.label}）`;
+
+  document.getElementById("phaseHead").textContent=
+    `相位（${phaseUnit.label}）`;
+
+  document.getElementById("peakHead").textContent=
+    `峰值 Vpk（${voltUnit.label}）`;
+
+  document.getElementById("vppHead").textContent=
+    `峰峰值 Vpp（${voltUnit.label}）`;
+
+  document.getElementById("rmsHead").textContent=
+    `有效值 Vrms（${voltUnit.label}）`;
+
+  const spectrumAxisConfig=getSpectrumAxisConfig(harmonics);
+  const selectedSpectrumVoltUnit=document.getElementById("spectrumYAxisUnit").value;
+  const spectrumVoltUnitKey=selectedSpectrumVoltUnit==="auto"
+    ?autoVoltUnit(Math.max(0,...harmonics.map(q=>q.peak)))
+    :selectedSpectrumVoltUnit;
+  const spectrumVoltUnit=VOLT_UNITS[spectrumVoltUnitKey];
+
+  document.getElementById("spectrumTitle").textContent=
+    `谐波频谱（纵轴：峰值 ${spectrumVoltUnit.label}；横轴：${spectrumAxisConfig.axisName} ${spectrumAxisConfig.unit.label}）`;
+
+  resultRows.innerHTML="";
+  const basePeak=fundamental?fundamental.peak:NaN;
+
+  for(const q of harmonics){
+    const tr=document.createElement("tr");
+    const relative=Number.isFinite(basePeak)&&basePeak>0
+      ?q.peak/basePeak*100
+      :NaN;
+
+    tr.innerHTML=
+      `<td>H${q.n}</td>`+
+      `<td>${fmt(q.frequency/freqUnit.factor)}</td>`+
+      `<td>${fmt(phaseValue(q.phaseRad,phaseUnitKey))}</td>`+
+      `<td>${fmt(q.peak/voltUnit.factor)}</td>`+
+      `<td>${fmt(2*q.peak/voltUnit.factor)}</td>`+
+      `<td>${fmt(q.peak/Math.SQRT2/voltUnit.factor)}</td>`+
+      `<td>${Number.isFinite(relative)?fmt(relative):"—"}</td>`;
+
+    resultRows.appendChild(tr);
+  }
+
+  const wavePeriods=getWavePeriods();
+  const displaySampleCount=Math.min(
+    50000,
+    Math.max(2200,Math.ceil(900*wavePeriods))
+  );
+  const displaySamples=sampleWave(
+    harmonics,
+    dc,
+    displaySampleCount,
+    wavePeriods
+  );
+
+  drawWave(
+    displaySamples.values,
+    displaySamples.min,
+    displaySamples.max,
+    voltUnitKey,
+    wavePeriods
+  );
+
+  drawSpectrum(harmonics,spectrumVoltUnitKey,spectrumAxisConfig);
+
+  window.lastSummary=[
+    `一次谐波频率: ${Number.isFinite(f1)?quantity(f1,freqUnitKey,FREQ_UNITS):"—"}`,
+    `直流偏置: ${quantity(dc,voltUnitKey,VOLT_UNITS)}`,
+    `最大值: ${quantity(sampled.max,voltUnitKey,VOLT_UNITS)}`,
+    `最小值: ${quantity(sampled.min,voltUnitKey,VOLT_UNITS)}`,
+    `峰峰值: ${quantity(sampled.max-sampled.min,voltUnitKey,VOLT_UNITS)}`,
+    `真有效值: ${quantity(trueRms,voltUnitKey,VOLT_UNITS)}`,
+    `交流有效值: ${quantity(acRms,voltUnitKey,VOLT_UNITS)}`,
+    `THD: ${Number.isFinite(thd)?fmt(thd)+" %":"—"}`,
+    `波形显示范围: ${fmt(wavePeriods)} T₁`,
+    ...harmonics.map(q=>
+      `H${q.n}: `+
+      `f=${quantity(q.frequency,freqUnitKey,FREQ_UNITS)}, `+
+      `Vpk=${quantity(q.peak,voltUnitKey,VOLT_UNITS)}, `+
+      `Vpp=${quantity(2*q.peak,voltUnitKey,VOLT_UNITS)}, `+
+      `Vrms=${quantity(q.peak/Math.SQRT2,voltUnitKey,VOLT_UNITS)}, `+
+      `phase=${fmt(phaseValue(q.phaseRad,phaseUnitKey))} ${phaseUnit.label}`
+    )
+  ].join("\n");
+}
+
+document.getElementById("add").onclick=()=>{
+  const used=[...rowsEl.children]
+    .filter(tr=>tr.dataset.rowType!=="interference")
+    .map(tr=>Number(tr.querySelector(".n").value))
+    .filter(Number.isFinite);
+
+  const next=used.length?Math.max(...used)+1:1;
+  const h1=getH1Frequency();
+
+  const unitKey=document.getElementById("displayFreqUnit").value==="auto"
+    ?autoFreqUnit(Number.isFinite(h1)?next*h1:1000)
+    :document.getElementById("displayFreqUnit").value;
+
+  const unit=FREQ_UNITS[unitKey];
+
+  addRow(
+    next,
+    Number.isFinite(h1)?next*h1/unit.factor:0,
+    unitKey,
+    0,
+    "mVpp",
+    0,
+    "deg"
+  );
+
+  updateAutoFrequencies();
+  calculate();
+};
+
+document.querySelectorAll("[data-preset]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    loadPreset(button.dataset.preset);
+  });
+});
+
+document.getElementById("phaseScanValue").addEventListener(
+  "change",
+  loadPhaseScanPreset
+);
+
+document.getElementById("frequencyScanValue").addEventListener(
+  "change",
+  loadFrequencyScanPreset
+);
+
+document.getElementById("calc").onclick=calculate;
+
+document.getElementById("copy").onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(window.lastSummary||"");
+    alert("计算结果已复制");
+  }catch{
+    prompt("请复制以下结果：",window.lastSummary||"");
+  }
+};
+
+document.getElementById("dc").addEventListener("input",calculate);
+document.getElementById("displayVoltUnit").addEventListener("change",calculate);
+document.getElementById("displayFreqUnit").addEventListener("change",calculate);
+document.getElementById("displayPhaseUnit").addEventListener("change",calculate);
+
+document.getElementById("wavePeriodPreset").addEventListener("change",()=>{
+  updateWavePeriodControl();
+  calculate();
+});
+
+document.getElementById("waveCustomPeriods").addEventListener("input",calculate);
+
+document.getElementById("spectrumXAxis").addEventListener("change",()=>{
+  refreshSpectrumXAxisUnits();
+  calculate();
+});
+
+document.getElementById("spectrumXAxisUnit").addEventListener("change",calculate);
+document.getElementById("spectrumYAxisUnit").addEventListener("change",calculate);
+
+const dcInput=document.getElementById("dc");
+const dcUnit=document.getElementById("dcUnit");
+
+dcUnit.addEventListener("change",()=>{
+  convertInputUnit(dcInput,dcUnit,VOLT_UNITS,"factor");
+});
+
+refreshSpectrumXAxisUnits();
+updateWavePeriodControl();
+loadPreset("normal");
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "backup_directory": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\backups\\main_port_20261203_202936",
+  "files": {
+    "Core/Src/main.c": {
+      "before_sha256": "c3b40a980b8b186894dfdc6cb0ba3749a5f0481cd32a639d5c2aa666db646677",
+      "after_sha256": "9621f52b2647ad19f019b5bafaa6d55d5eab9ab7ace3b7156b54995fa41aaeaf"
+    },
+    "Core/Inc/main.h": {
+      "before_sha256": "e07a43ebc634ce451e2f80884378d112e048e06235fb49fdc2d9a2b5057d28c5",
+      "after_sha256": "f0c1f237c006c3ff880a3b1a02cb1780bc6f931e26b8d2f8bf5c63b2b091855a"
+    },
+    "Core/Src/adc.c": {
+      "before_sha256": "b4f94d22a84bcc83db115921c5bd8d3510efc1e6e81e275afb0713efbbec10b4",
+      "after_sha256": "25b6bc06b644c38abd04bba27e3da51ceb19a49ed180df686ef5c004cbe6a063"
+    },
+    "Core/Src/tim.c": {
+      "before_sha256": "a2a66d2d93fc0c7a8bfbdd985fd8d2ec9a03ff5b131ba0dadf45113e38d3904c",
+      "after_sha256": "692c1e087c44fcb8fbe87ad9d1f4e70e4ccc0a107cc281dcd0e9b5859aaeb8e7"
+    },
+    "Core/Src/usart.c": {
+      "before_sha256": "7a10702def98a12338f479b7abc1799441546c1f257e68fdf7e859b6b425811d",
+      "after_sha256": "9670ed7309e1eac9067cdbf0903bcd12d169be65536de86b49b7770bdff6e722"
+    },
+    "BoardTesting.ioc": {
+      "before_sha256": "4333273028536bb2425fafbbd679644c2aa6d74a47a94d51b58ed548e6a4fec3",
+      "after_sha256": "9b2018e2dee251ba1bb509569e6359c6546e805ef8361ab13e10a439b5b1f647"
+    },
+    "EIDE/.eide/eide.yml": {
+      "before_sha256": "fffbed4b9575abd6e29e9e88a51bf1b53a875f29bccc2bb8d7f22aafe021d0c4",
+      "after_sha256": "eb00e128b5224117283f8a3d0fad64cc1b958054a41d36481c5f9ee1efda6fb3"
+    },
+    "MDK-ARM/BoardTesting.sct": {
+      "before_sha256": null,
+      "after_sha256": "d5f774e3d0689149efbf5fe8b01682fd6191ca39b6410a97b90cedff1e8a2175"
+    },
+    "MDK-ARM/BoardTesting.uvprojx": {
+      "before_sha256": "60d39928c80c63891ab8752222b6f3d7083389b85707d8282cf42d4a6c8198b7",
+      "after_sha256": "c870532b3bd29aa31f6bcb685b0765bdf713c679d26b35aaacd213fbe7f5b2ef"
+    },
+    "docs/task.md": {
+      "before_sha256": "4d75f179a1818722b5c8456b5fb28e9e05e13d72ef29a90fe8fa797d221e9550",
+      "after_sha256": "b0b822b97fe5b13f6236b6799a8a855daa8a2494fad7fc40f5b92978e1bb3dc4"
+    },
+    "docs/progress.md": {
+      "before_sha256": "054966cf779c7ec1aa1d5ff7638a783f86582e8a076ace3285f8920c7be95231",
+      "after_sha256": "d0ca326c667682aff3e45ca355093922e545db8a3876e10426d4a9c8a9f3531f"
+    },
+    "docs/handoff.md": {
+      "before_sha256": "3562993c20659e1d14a71935599a30a3aeaedb7231f8dd09dbd096b40da391db",
+      "after_sha256": "834adf73f3cad1ffc5bbf9d07769acb6223dae7f655feb4565dd824a83c78440"
+    }
+  },
+  "source_main_sha256": "6900cddfc887e6096299cb254264e6f38c20f345e212c1373118dd06828b37a0"
+}

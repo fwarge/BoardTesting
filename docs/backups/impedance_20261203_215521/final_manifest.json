@@ -1,0 +1,42 @@
+{
+  "backup": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\backups\\impedance_20261203_215521",
+  "build_folder": "EIDE/build/BoardTesting/impedance_20261203_215521",
+  "before_hashes": {
+    "Core/Src/main.c": "8ed98bfbd913036298e3578595a98b6ea15fc011d3bee9d12fc1aebcf7a8611a",
+    "Core/Src/gpio.c": "ecdc84c83d7b5b668732952f4bb23e601c03e16280a7789758b6145b8ff56a21",
+    "BoardTesting.ioc": "2da64dc5c096b06e6625c5162c82fefbdaf377b64ed86a2e62be5ebeaa2f93b3",
+    "FFT/FFT.c": "142a6e55c65c2a4eb66f43832d0a9d44183442159b3c61eb47fb8a29ce49e885",
+    "docs/task.md": "eab9744c180fb16a6a9f9197bff0dfaa4e5fca2e7c01dd4884c090197629ffea",
+    "docs/progress.md": "883b14a714eaef5f2aff1a57610204eb80276c2bca5358d3c9f1bb04c4c0f70a",
+    "docs/handoff.md": "ea3cad94f96c8f545d0aa83d2ee3be15a15a6d46ae2af42d1ca544e92626db3d"
+  },
+  "after_hashes": {
+    "Core/Src/main.c": "a0eb80d38ede8a7c5cbb8e27c4dfd97383d05985f675ceb46f03eb4eb6173565",
+    "Core/Src/gpio.c": "0032ad834cacbf15f2e415edae8248f9ba5620a3660fa24871ed6fa26641a545",
+    "BoardTesting.ioc": "34caff55b6fde64d5b63bc2731693ecf110acd4fed69156464b2c355e2ea4129",
+    "FFT/FFT.c": "b4d820747b344899f69b7e4ad32ff37aa12c928b0ef7bb0bf9793880e3caa230",
+    "docs/task.md": "8d130d51e00e0fa9c09dbe27452f55e3954da8d1fca4d1b543dcd7b3759136d2",
+    "docs/progress.md": "f6d1c0026b632f612dd56ff551918f2c556d2bc4fe9084ff9b66242888425f9e",
+    "docs/handoff.md": "f63be89eaee44be7db3ff6be2597cd701d764c3dcad93ca7d1d187eb34ee9ef4"
+  },
+  "default_mode": "conventional",
+  "default_impedance_matched": true,
+  "matched_factor": 1.0,
+  "unmatched_factor": 0.5,
+  "hex": {
+    "data_bytes": 179848,
+    "start": "0x8000000",
+    "end": "0x802be87",
+    "msp": "0x20016df0",
+    "reset": "0x8000395"
+  },
+  "memory_regions": {
+    "RW_CCM": 65536,
+    "RW_IRAM1": 93680,
+    "RW_IRAM2": 16384,
+    "RW_BKPSRAM": 728
+  },
+  "source_count": 35,
+  "warnings": 0,
+  "hardware_tested": false
+}
