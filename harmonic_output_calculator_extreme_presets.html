@@ -32,6 +32,15 @@ button{border:0;border-radius:8px;padding:9px 13px;cursor:pointer}
 .ghost{background:#f2f4f7;color:#344054}
 .danger{background:#fff1f0;color:var(--danger)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.current-preset{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.current-preset-label{min-width:0;overflow-wrap:anywhere}
+#currentPresetName{cursor:pointer;border-radius:3px}
+#currentPresetName:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.preset-dirty{color:var(--danger);font-weight:700;margin-left:4px}
+#newPresetDialog{width:min(420px,calc(100% - 32px));padding:20px;border:1px solid var(--line);border-radius:14px;color:var(--text);box-shadow:var(--shadow)}
+#newPresetDialog::backdrop{background:rgba(15,23,42,.35)}
+#newPresetDialog h3{margin:0 0 14px}
+#newPresetDialog .actions{justify-content:flex-end;margin-bottom:0}
 .preset-panel{
   margin-top:14px;
   padding:14px;
@@ -85,13 +94,11 @@ button{border:0;border-radius:8px;padding:9px 13px;cursor:pointer}
 table{width:100%;border-collapse:collapse;min-width:1040px}
 th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 th{background:#f8fafc;color:#475467;font-size:13px;position:sticky;top:0}
-.parameter-table{min-width:1370px}
 .parameter-table th{text-align:center;white-space:nowrap}
 .parameter-table tr.excluded-row td{background:#fafafa;color:#98a2b3}
-.parameter-table tr.excluded-row input:not(.presetName),
-.parameter-table tr.excluded-row select:not(.keep):not(.savePreset){background:#f2f4f7;color:#98a2b3}
-.parameter-table .keep,.parameter-table .savePreset{text-align:center;min-width:112px}
-.parameter-table .presetName{text-align:left;min-width:170px}
+.parameter-table tr.excluded-row input,
+.parameter-table tr.excluded-row select:not(.keep){background:#f2f4f7;color:#98a2b3}
+.parameter-table .keep{text-align:center;min-width:112px}
 .parameter-table .del{white-space:nowrap}
 td:first-child,th:first-child{text-align:center}
 td input,td select{margin:0;padding:7px 8px;text-align:right;min-width:76px}
@@ -176,6 +183,14 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
       </label>
     </div>
 
+    <div class="current-preset">
+      <span class="current-preset-label">当前实例：<strong id="currentPresetName" tabindex="0" aria-keyshortcuts="F2" title="选中后按 F2 重命名">默认</strong><span id="presetDirty" class="preset-dirty" aria-label="已修改但未保存" hidden>*</span></span>
+      <button class="secondary" id="savePreset" type="button">重新保存</button>
+      <button class="secondary" id="renamePreset" type="button">重命名</button>
+      <span class="hint">Ctrl+S 保存 · Ctrl+Z 撤销 · Ctrl+Y 恢复</span>
+      <span id="presetSaveStatus" class="hint" role="status"></span>
+    </div>
+
     <div class="table-wrap">
       <table class="parameter-table">
         <thead>
@@ -186,8 +201,6 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
             <th>相位</th>
             <th>是否加入计算</th>
             <th>操作</th>
-            <th>是否另存为实例</th>
-            <th>实例名称</th>
           </tr>
         </thead>
         <tbody id="rows"></tbody>
@@ -256,12 +269,13 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
       <button class="secondary" id="add">添加下一次谐波</button>
       <button class="primary" id="calc">重新计算</button>
       <button class="ghost" id="copy">复制计算结果</button>
+      <button class="secondary" id="newPreset" type="button">新增实例</button>
     </div>
 
     <div class="hint">
       H1 频率可编辑；H2～Hn 频率只读，并自动等于 n × H1 频率。
       “是否加入计算”选“是”时参与全部运算，选“否”时保留参数但不参与波形、有效值、THD和频谱计算。
-      “是否另存为实例”选“是”时保存当前整张参数表、直流偏置和终端阻抗的快照，选“否”时删除对应实例；修改实例名称会同步更新载入按钮。实例保存在当前浏览器中。
+      “新增实例”保存当前页面配置；“重新保存”或 Ctrl+S 更新当前自定义实例，首次保存时需输入名称。选中实例名称后可按 F2 重命名；Ctrl+Z 撤销、Ctrl+Y 恢复参数修改。名称旁的 * 表示有未保存的修改。实例保存在当前浏览器中。
     </div>
   </section>
 
@@ -407,12 +421,38 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
   </div>
 </main>
 
+<dialog id="newPresetDialog" aria-labelledby="newPresetTitle">
+  <form id="newPresetForm">
+    <h3 id="newPresetTitle">新增实例</h3>
+    <label for="newPresetName">实例名称</label>
+    <input id="newPresetName" type="text" autocomplete="off" required autofocus>
+    <div class="actions">
+      <button class="ghost" id="cancelNewPreset" type="button">取消</button>
+      <button class="primary" type="submit">确认</button>
+    </div>
+  </form>
+</dialog>
+
 <script>
 const NS="http://www.w3.org/2000/svg";
 const rowsEl=document.getElementById("rows");
 const resultRows=document.getElementById("resultRows");
 const CUSTOM_PRESETS_KEY="harmonic-output-calculator-custom-presets";
 const customPresets=readCustomPresets();
+const PAGE_SETTING_IDS=[
+  "displayVoltUnit","displayFreqUnit","displayPhaseUnit",
+  "wavePeriodPreset","waveCustomPeriods",
+  "spectrumXAxis","spectrumXAxisUnit","spectrumYAxisUnit",
+  "phaseScanValue","frequencyScanValue"
+];
+let currentPresetId=null;
+let currentPresetTitle="默认";
+let savedConfiguration="";
+let presetDialogMode="new";
+let configurationHistory=[];
+let configurationHistoryIndex=-1;
+let historyEditTarget=null;
+let restoringConfiguration=false;
 
 const FREQ_UNITS={
   mHz:{factor:1e-3,label:"mHz"},
@@ -702,15 +742,10 @@ function addRow(
   keep="yes",
   rowType="harmonic",
   rowLabel="",
-  keepLocked=false,
-  rowId="",
-  presetName=""
+  keepLocked=false
 ){
   const tr=document.createElement("tr");
   tr.dataset.rowType=rowType;
-  tr.dataset.rowId=rowId||crypto.randomUUID();
-  const savedPreset=customPresets.find(preset=>preset.id===tr.dataset.rowId);
-  const name=savedPreset?savedPreset.title:presetName;
 
   if(rowType==="interference"){
     tr.classList.add("interference-row");
@@ -753,28 +788,9 @@ function addRow(
         <option value="no" ${keep==="no"?"selected":""}>${keepLocked?"否（干扰）":"否"}</option>
       </select>
     </td>
-    <td><button class="${rowType!=="interference"&&n===1?"ghost":"danger"} del" ${rowType!=="interference"&&n===1?"disabled":""}>${rowType!=="interference"&&n===1?"固定":"删除"}</button></td>
-    <td>
-      <select class="savePreset" aria-label="是否另存为实例">
-        <option value="yes" ${savedPreset?"selected":""}>是</option>
-        <option value="no" ${savedPreset?"":"selected"}>否</option>
-      </select>
-    </td>
-    <td><input class="presetName" type="text" value="${esc(name)}" placeholder="自定义实例名称" aria-label="实例名称"></td>`;
+    <td><button class="${rowType!=="interference"&&n===1?"ghost":"danger"} del" ${rowType!=="interference"&&n===1?"disabled":""}>${rowType!=="interference"&&n===1?"固定":"删除"}</button></td>`;
 
   rowsEl.appendChild(tr);
-
-  tr.querySelector(".savePreset").addEventListener("change",()=>{
-    saveRowPreset(tr);
-  });
-  tr.querySelector(".presetName").addEventListener("input",()=>{
-    const preset=customPresets.find(item=>item.id===tr.dataset.rowId);
-    if(preset){
-      preset.title=getRowPresetName(tr);
-      persistCustomPresets();
-      renderCustomPresets();
-    }
-  });
 
   tr.querySelector(".del").onclick=()=>{
     if(
@@ -786,17 +802,17 @@ function addRow(
   };
 
   if(rowType!=="interference"){
-    tr.querySelector(".n").addEventListener("input",()=>{
+    tr.querySelector(".n").addEventListener("input",event=>{
       updateAutoFrequencies();
-      calculate();
+      calculate(event);
     });
   }
 
-  tr.querySelector(".f").addEventListener("input",()=>{
+  tr.querySelector(".f").addEventListener("input",event=>{
     if(rowType!=="interference"){
       updateAutoFrequencies();
     }
-    calculate();
+    calculate(event);
   });
 
   tr.querySelector(".a").addEventListener("input",calculate);
@@ -927,63 +943,162 @@ function readCustomPresets(){
   }
 }
 
-function persistCustomPresets(){
+function persistCustomPresets(presets){
   try{
-    localStorage.setItem(CUSTOM_PRESETS_KEY,JSON.stringify(customPresets));
+    localStorage.setItem(CUSTOM_PRESETS_KEY,JSON.stringify(presets));
+    customPresets.splice(0,customPresets.length,...presets);
+    return true;
   }catch{
-    document.getElementById("presetDescription").textContent=
-      "浏览器未允许保存本地数据，自定义实例仅在本次页面打开期间有效。";
+    document.getElementById("presetSaveStatus").textContent=
+      "保存失败，浏览器未允许保存本地数据。";
+    return false;
   }
 }
 
-function getRowPresetName(tr){
-  return tr.querySelector(".presetName").value.trim()||
-    `自定义实例 H${tr.querySelector(".n").value}`;
+function getPageConfiguration(){
+  return {
+    dc:document.getElementById("dc").value,
+    dcUnit:document.getElementById("dcUnit").value,
+    termination:document.getElementById("termination").value,
+    settings:Object.fromEntries(PAGE_SETTING_IDS.map(id=>[
+      id,document.getElementById(id).value
+    ])),
+    scanMode:!document.getElementById("phaseScanConfig").hidden?"phase":
+      !document.getElementById("frequencyScanConfig").hidden?"frequency":"",
+    rows:[...rowsEl.children].map(row=>({
+      n:Number(row.querySelector(".n").value),
+      frequency:row.querySelector(".f").value,
+      frequencyUnit:row.querySelector(".fUnit").value,
+      amplitude:row.querySelector(".a").value,
+      amplitudeUnit:row.querySelector(".aUnit").value,
+      phase:row.querySelector(".p").value,
+      phaseUnit:row.querySelector(".pUnit").value,
+      keep:row.querySelector(".keep").value,
+      rowType:row.dataset.rowType,
+      rowLabel:row.dataset.rowType==="interference"?row.querySelector(".n").value:"",
+      keepLocked:row.querySelector(".keep").disabled
+    }))
+  };
 }
 
-function saveRowPreset(tr){
-  const id=tr.dataset.rowId;
-  const index=customPresets.findIndex(preset=>preset.id===id);
+function updatePresetDirty(){
+  const dirty=savedConfiguration!==JSON.stringify(getPageConfiguration());
+  document.getElementById("presetDirty").hidden=!dirty;
+  if(dirty){
+    document.getElementById("presetSaveStatus").textContent="";
+  }
+}
 
-  if(tr.querySelector(".savePreset").value==="no"){
-    if(index>=0){
-      customPresets.splice(index,1);
+function recordConfiguration(editTarget=null){
+  if(restoringConfiguration) return;
+  const configuration=JSON.stringify(getPageConfiguration());
+  if(configurationHistory[configurationHistoryIndex]===configuration) return;
+  configurationHistory.splice(configurationHistoryIndex+1);
+  if(editTarget&&editTarget===historyEditTarget&&configurationHistoryIndex>0){
+    configurationHistory[configurationHistoryIndex]=configuration;
+    if(configuration===configurationHistory[configurationHistoryIndex-1]){
+      configurationHistory.pop();
+      configurationHistoryIndex--;
+      historyEditTarget=null;
+      return;
     }
   }else{
-    updateAutoFrequencies();
-    tr.querySelector(".presetName").value=getRowPresetName(tr);
-    const preset={
-      id,
-      title:getRowPresetName(tr),
-      dc:document.getElementById("dc").value,
-      dcUnit:document.getElementById("dcUnit").value,
-      termination:document.getElementById("termination").value,
-      rows:[...rowsEl.children].map(row=>({
-        n:Number(row.querySelector(".n").value),
-        frequency:row.querySelector(".f").value,
-        frequencyUnit:row.querySelector(".fUnit").value,
-        amplitude:row.querySelector(".a").value,
-        amplitudeUnit:row.querySelector(".aUnit").value,
-        phase:row.querySelector(".p").value,
-        phaseUnit:row.querySelector(".pUnit").value,
-        keep:row.querySelector(".keep").value,
-        rowType:row.dataset.rowType,
-        rowLabel:row.dataset.rowType==="interference"?row.querySelector(".n").value:"",
-        keepLocked:row.querySelector(".keep").disabled,
-        rowId:row.dataset.rowId,
-        presetName:row.querySelector(".presetName").value
-      }))
-    };
+    configurationHistory.push(configuration);
+    configurationHistoryIndex++;
+  }
+  historyEditTarget=editTarget;
+}
 
-    if(index>=0){
-      customPresets[index]=preset;
-    }else{
-      customPresets.push(preset);
-    }
+function restoreConfigurationHistory(direction){
+  const next=configurationHistoryIndex+direction;
+  if(next<0||next>=configurationHistory.length) return;
+  const active=document.activeElement;
+  const row=active.closest("#rows tr");
+  const rowIndex=row?[...rowsEl.children].indexOf(row):-1;
+  const field=row&&active.matches("input,select")?active.className:"";
+  const configuration=JSON.parse(configurationHistory[next]);
+  configurationHistoryIndex=next;
+  historyEditTarget=null;
+  restoringConfiguration=true;
+  try{
+    applyPresetRows(
+      configuration.rows,configuration.dc,configuration.dcUnit,
+      configuration.termination,configuration.settings,configuration.scanMode
+    );
+  }finally{
+    restoringConfiguration=false;
+  }
+  if(field){
+    rowsEl.children[rowIndex]?.querySelector("."+field)?.focus({preventScroll:true});
+  }
+}
+
+function setCurrentPreset(id,title,resetHistory=true){
+  currentPresetId=id;
+  currentPresetTitle=title;
+  savedConfiguration=JSON.stringify(getPageConfiguration());
+  document.getElementById("currentPresetName").textContent=title;
+  document.getElementById("presetSaveStatus").textContent="";
+  historyEditTarget=null;
+  if(resetHistory){
+    configurationHistory=[savedConfiguration];
+    configurationHistoryIndex=0;
+  }
+  updatePresetDirty();
+}
+
+function openNewPresetDialog(mode="new"){
+  presetDialogMode=mode;
+  document.getElementById("newPresetTitle").textContent=
+    mode==="rename"?"重命名实例":"新增实例";
+  const input=document.getElementById("newPresetName");
+  input.value=mode!=="rename"&&currentPresetTitle==="默认"?"":currentPresetTitle;
+  input.setCustomValidity("");
+  document.getElementById("newPresetDialog").showModal();
+  input.select();
+}
+
+function savePresetConfiguration(id,title){
+  updateAutoFrequencies();
+  const preset={id,title,...getPageConfiguration()};
+  const presets=[...customPresets];
+  const index=presets.findIndex(item=>item.id===id);
+  if(index>=0){
+    presets[index]=preset;
+  }else{
+    presets.push(preset);
   }
 
-  persistCustomPresets();
+  if(!persistCustomPresets(presets)) return false;
   renderCustomPresets();
+  setCurrentPreset(id,title,false);
+  document.getElementById("presetSaveStatus").textContent="已保存";
+  return true;
+}
+
+function saveCurrentPreset(){
+  if(currentPresetId===null){
+    openNewPresetDialog();
+    return;
+  }
+  savePresetConfiguration(currentPresetId,currentPresetTitle);
+}
+
+function renameCurrentPreset(title){
+  if(currentPresetId===null){
+    return savePresetConfiguration(crypto.randomUUID(),title);
+  }
+  const presets=customPresets.map(preset=>
+    preset.id===currentPresetId?{...preset,title}:preset
+  );
+  if(!persistCustomPresets(presets)) return false;
+  currentPresetTitle=title;
+  document.getElementById("currentPresetName").textContent=title;
+  document.getElementById("presetDescription").textContent=
+    `${title}：已更新实例名称。`;
+  renderCustomPresets();
+  document.getElementById("presetSaveStatus").textContent="已重命名";
+  return true;
 }
 
 function renderCustomPresets(){
@@ -996,15 +1111,19 @@ function renderCustomPresets(){
     button.textContent=preset.title;
     button.addEventListener("click",()=>{
       hideScanConfigs();
-      applyPresetRows(preset.rows,preset.dc,preset.dcUnit,preset.termination||"50");
+      applyPresetRows(
+        preset.rows,preset.dc,preset.dcUnit,preset.termination||"50",
+        preset.settings,preset.scanMode
+      );
+      setCurrentPreset(preset.id,preset.title);
       document.getElementById("presetDescription").textContent=
-        `${preset.title}：已载入保存时的整张参数表、直流偏置和终端阻抗。`;
+        `${preset.title}：已载入保存时的页面配置。`;
     });
     buttons.appendChild(button);
   }
 }
 
-function applyPresetRows(rows,dc="0",dcUnit="V",termination=document.getElementById("termination").value){
+function applyPresetRows(rows,dc="0",dcUnit="V",termination=document.getElementById("termination").value,settings=null,scanMode=""){
   document.getElementById("termination").value=termination;
   document.getElementById("dc").value=dc;
   document.getElementById("dcUnit").value=dcUnit;
@@ -1023,10 +1142,19 @@ function applyPresetRows(rows,dc="0",dcUnit="V",termination=document.getElementB
       row.keep,
       row.rowType||"harmonic",
       row.rowLabel||"",
-      row.keepLocked||false,
-      row.rowId||"",
-      row.presetName||""
+      row.keepLocked||false
     );
+  }
+
+  if(settings){
+    document.getElementById("spectrumXAxis").value=settings.spectrumXAxis;
+    refreshSpectrumXAxisUnits();
+    for(const id of PAGE_SETTING_IDS){
+      document.getElementById(id).value=settings[id];
+    }
+    updateWavePeriodControl();
+    document.getElementById("phaseScanConfig").hidden=scanMode!=="phase";
+    document.getElementById("frequencyScanConfig").hidden=scanMode!=="frequency";
   }
 
   updateAutoFrequencies();
@@ -1038,7 +1166,7 @@ function hideScanConfigs(){
   document.getElementById("frequencyScanConfig").hidden=true;
 }
 
-function loadPhaseScanPreset(){
+function loadPhaseScanPreset(selectPreset=true){
   hideScanConfigs();
   document.getElementById("phaseScanConfig").hidden=false;
 
@@ -1052,9 +1180,12 @@ function loadPhaseScanPreset(){
   document.getElementById("presetDescription").textContent=
     `相位边界扫描：H1=10 kHz/80 mVpp/0°，H3=30 kHz/20 mVpp/${fmt(phase)}°。`+
     "相位变化会改变合成波形峰值和峰峰值，但理想 AC RMS 与 THD 不变。";
+  if(selectPreset){
+    setCurrentPreset(null,"相位边界扫描");
+  }
 }
 
-function loadFrequencyScanPreset(){
+function loadFrequencyScanPreset(selectPreset=true){
   hideScanConfigs();
   document.getElementById("frequencyScanConfig").hidden=false;
 
@@ -1067,6 +1198,9 @@ function loadFrequencyScanPreset(){
   document.getElementById("presetDescription").textContent=
     `频率边界扫描：H1=${fmt(frequency)} kHz，100 mVpp，0°。`+
     "用于检查最低/最高频率边界和 500 Hz 步进。";
+  if(selectPreset){
+    setCurrentPreset(null,"频率边界扫描");
+  }
 }
 
 function loadPreset(presetId){
@@ -1088,6 +1222,7 @@ function loadPreset(presetId){
 
   hideScanConfigs();
   applyPresetRows(preset.rows);
+  setCurrentPreset(null,preset.title);
 
   document.getElementById("presetDescription").textContent=
     `${preset.title}：${preset.description}`;
@@ -1422,7 +1557,7 @@ function drawSpectrum(harmonics,spectrumVoltUnitKey,axisConfig){
     );
   }
 }
-function calculate(){
+function calculate(event){
   updateAutoFrequencies();
   validateRows();
 
@@ -1590,6 +1725,8 @@ function calculate(){
       `phase=${fmt(phaseValue(q.phaseRad,phaseUnitKey))} ${phaseUnit.label}`
     )
   ].join("\n");
+  updatePresetDirty();
+  recordConfiguration(event?.type==="input"?event.target:null);
 }
 
 document.getElementById("add").onclick=()=>{
@@ -1629,15 +1766,63 @@ document.querySelectorAll("[data-preset]").forEach(button=>{
 
 document.getElementById("phaseScanValue").addEventListener(
   "change",
-  loadPhaseScanPreset
+  ()=>loadPhaseScanPreset(false)
 );
 
 document.getElementById("frequencyScanValue").addEventListener(
   "change",
-  loadFrequencyScanPreset
+  ()=>loadFrequencyScanPreset(false)
 );
 
 document.getElementById("calc").onclick=calculate;
+document.getElementById("newPreset").onclick=()=>openNewPresetDialog();
+document.getElementById("savePreset").onclick=saveCurrentPreset;
+document.getElementById("renamePreset").onclick=()=>openNewPresetDialog("rename");
+document.getElementById("cancelNewPreset").onclick=()=>{
+  document.getElementById("newPresetDialog").close();
+};
+document.getElementById("newPresetName").addEventListener("input",event=>{
+  event.target.setCustomValidity("");
+});
+document.getElementById("newPresetForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  const input=document.getElementById("newPresetName");
+  const title=input.value.trim();
+  if(!title){
+    input.setCustomValidity("请输入实例名称");
+    input.reportValidity();
+    return;
+  }
+  const saved=presetDialogMode==="rename"
+    ?renameCurrentPreset(title)
+    :savePresetConfiguration(crypto.randomUUID(),title);
+  if(saved){
+    document.getElementById("newPresetDialog").close();
+  }
+});
+document.addEventListener("keydown",event=>{
+  const dialogOpen=document.getElementById("newPresetDialog").open;
+  if(event.key==="F2"&&event.target.id==="currentPresetName"&&!dialogOpen){
+    event.preventDefault();
+    openNewPresetDialog("rename");
+    return;
+  }
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="s"&&!event.altKey){
+    event.preventDefault();
+    if(!event.repeat&&!dialogOpen){
+      saveCurrentPreset();
+    }
+  }else if((event.ctrlKey||event.metaKey)&&!event.altKey&&!event.shiftKey&&!dialogOpen){
+    const key=event.key.toLowerCase();
+    if(key==="z"||key==="y"){
+      event.preventDefault();
+      restoreConfigurationHistory(key==="z"?-1:1);
+    }
+  }
+});
+document.addEventListener("focusout",()=>{
+  historyEditTarget=null;
+});
 
 document.getElementById("copy").onclick=async()=>{
   try{
@@ -1680,6 +1865,7 @@ refreshSpectrumXAxisUnits();
 updateWavePeriodControl();
 renderCustomPresets();
 loadPreset("normal");
+setCurrentPreset(null,"默认");
 </script>
 </body>
 </html>

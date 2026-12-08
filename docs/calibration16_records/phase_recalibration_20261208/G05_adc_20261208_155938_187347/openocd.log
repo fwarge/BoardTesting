@@ -1,0 +1,95 @@
+Open On-Chip Debugger 0.12.0-rc2-g7a1adfbec (2022-11-06-10:08)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+swd
+adapter speed: 2000 kHz
+
+none separate
+
+Info : Using CMSIS-DAPv2 interface with VID:PID=0x1a86:0x7021, serial=98288F06029D
+Info : CMSIS-DAP: SWD supported
+Info : CMSIS-DAP: JTAG supported
+Info : CMSIS-DAP: Atomic commands supported
+Info : CMSIS-DAP: Test domain timer supported
+Info : CMSIS-DAP: FW Version = 2.1.0
+Info : CMSIS-DAP: Interface Initialised (SWD)
+Info : SWCLK/TCK = 1 SWDIO/TMS = 1 TDI = 0 TDO = 1 nTRST = 0 nRESET = 1
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 2000 kHz
+Info : SWD DPIDR 0x2ba01477
+Info : [stm32f4x.cpu] Cortex-M4 r0p1 processor detected
+Info : [stm32f4x.cpu] target has 6 breakpoints, 4 watchpoints
+Info : gdb port disabled
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x81000000 pc: 0x08005d84 msp: 0x20017188
+[stm32f4x.cpu] halted due to breakpoint, current mode: Thread 
+xPSR: 0x41000000 pc: 0x08005a30 msp: 0x20017240
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+FRAME index=0 capture=0 resume=0 pause_ms=195
+FRAME_META index=0 sequence=169249 cycles=2397619547 address=10004000 active=1 fs=2000000
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x0800349e msp: 0x20017234
+[stm32f4x.cpu] halted due to breakpoint, current mode: Thread 
+xPSR: 0x41000000 pc: 0x08005a30 msp: 0x20017240
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+FRAME index=1 capture=0 resume=0 pause_ms=206
+FRAME_META index=1 sequence=169326 cycles=2422825415 address=10004000 active=1 fs=2000000
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x81000000 pc: 0x08005d2e msp: 0x20017188
+Error: timed out while waiting for target halted
+Warn : [stm32f4x.cpu] target not halted
+FRAME index=2 capture=-4 resume=-304 pause_ms=16
+
+
+MCU_STATE:running
+Snapshot session stopped
+shutdown command invoked
+D:/desktop/STM32/HAL/STM32F407VET6/BoardTesting/docs/calibration16_records/phase_recalibration_20261208/G05_adc_20261208_155938_187347/capture.tcl:67: Error: 
+at file "D:/desktop/STM32/HAL/STM32F407VET6/BoardTesting/docs/calibration16_records/phase_recalibration_20261208/G05_adc_20261208_155938_187347/capture.tcl", line 67
+
+RECOVERY Open On-Chip Debugger 0.12.0-rc2-g7a1adfbec (2022-11-06-10:08)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+swd
+adapter speed: 2000 kHz
+
+none separate
+
+Info : Using CMSIS-DAPv2 interface with VID:PID=0x1a86:0x7021, serial=98288F06029D
+Info : CMSIS-DAP: SWD supported
+Info : CMSIS-DAP: JTAG supported
+Info : CMSIS-DAP: Atomic commands supported
+Info : CMSIS-DAP: Test domain timer supported
+Info : CMSIS-DAP: FW Version = 2.1.0
+Info : CMSIS-DAP: Interface Initialised (SWD)
+Info : SWCLK/TCK = 1 SWDIO/TMS = 1 TDI = 1 TDO = 1 nTRST = 0 nRESET = 1
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 2000 kHz
+Info : SWD DPIDR 0x2ba01477
+Info : [stm32f4x.cpu] Cortex-M4 r0p1 processor detected
+Info : [stm32f4x.cpu] target has 6 breakpoints, 4 watchpoints
+Info : gdb port disabled
+Error: no breakpoint at address 0x08005a30 found
+Warn : [stm32f4x.cpu] target not halted
+MCU_STATE:running
+shutdown command invoked

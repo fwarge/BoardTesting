@@ -201,23 +201,41 @@ int main(void)
     ADCs_ConvData_Process();  // ADC 采样数据线程
     if(ADCs_ConvData_Ready)
     {
-      // USART1_Tx_Process(ADCs_ConvCpltData_Buf, ADCs_TX_LEN); // 打印采样数据
-
-      if(FFT_FreqSpec_Process(ADCs_ConvCpltData_Buf, ADCs_SampleRate_Hz))// 计算频谱
+      uint32_t phase_cycles = DWT->CYCCNT;
+      bool phase_handled = FFT_PhaseWindow_Process(ADCs_ConvCpltData_Buf,
+                           ADCs_SampleRate_Hz, ADCs_BlockSequence, HAL_GetTick());
+      if(phase_handled)
       {
-        ADCs_FFT_Result = FFT_SpecAnalyzer_Result;      // 获取频谱分析结果
-        FFT_Calibration_Print(ADCs_ConvCpltData_Buf, ADCs_BlockSequence); // 常规模式校准接口,串口1发送CAL数据
-        FFT_AntiInterferenceCalibration_Print(ADCs_ConvCpltData_Buf, ADCs_BlockSequence); // 抗干扰模式校准接口,串口1发送ACAL数据
-        // FFT_Result_Print(&FFT_SpecAnalyzer_Result);// 打印频谱分析结果
+        FFT_PhaseWindow_RecordCycles(DWT->CYCCNT - phase_cycles);
       }
-      if(FFT_MagSpec_Process(ADCs_ConvCpltData_Buf, FFT_WINDOW_FLAT_TOP)) // 计算幅值谱
+      else
       {
-        TJC_Display_Process();// 串口屏显示测量值和波形图、频谱图
-        // USART1_Tx_Process(FFT_MagSpec_Buf, FFT_LEN / 2U + 1U); // 打印幅值谱
+        bool fft_ready;
+        bool spectrum_ready;
+        // USART1_Tx_Process(ADCs_ConvCpltData_Buf, ADCs_TX_LEN); // 打印采样数据
+
+        fft_ready = FFT_FreqSpec_Process(ADCs_ConvCpltData_Buf, ADCs_SampleRate_Hz);
+        if(fft_ready)
+        {
+          FFT_Calibration_Print(ADCs_ConvCpltData_Buf, ADCs_BlockSequence); // 常规模式校准接口,串口1发送CAL数据
+          FFT_AntiInterferenceCalibration_Print(ADCs_ConvCpltData_Buf, ADCs_BlockSequence); // 抗干扰模式校准接口,串口1发送ACAL数据
+          // FFT_Result_Print(&FFT_SpecAnalyzer_Result);// 打印频谱分析结果
+        }
+        FFT_PhaseWindow_ObserveFullFrame(fft_ready, ADCs_ConvCpltData_Buf,
+                          ADCs_SampleRate_Hz, ADCs_BlockSequence, HAL_GetTick());
+        spectrum_ready = FFT_MagSpec_Process(ADCs_ConvCpltData_Buf, FFT_WINDOW_FLAT_TOP); // 计算幅值谱
+        FFT_PhaseWindow_Print(HAL_GetTick());
+        if(fft_ready) ADCs_FFT_Result = FFT_SpecAnalyzer_Result; // 获取频谱分析结果
+        if(spectrum_ready)
+        {
+          TJC_Display_Process();// 串口屏显示测量值和波形图、频谱图
+          // USART1_Tx_Process(FFT_MagSpec_Buf, FFT_LEN / 2U + 1U); // 打印幅值谱
+        }
       }
 
       ADCs_ConvData_Release();  // 释放 ADC 线程
     }
+    FFT_PhaseWindow_Print(HAL_GetTick()); // 无新 ADC 块时也检查相位窗口超时
 
     /* USER CODE END WHILE */
 

@@ -1,5 +1,15 @@
 # 接手说明
 
+- **最新固件与复测结果（2026-12-08）**。板上运行 `EIDE/build/BoardTesting/phase_recalibrated_latest_20261208/BoardTesting.hex`。旧 Flash、旧 FFT.c、读回及第 5/8 组记录在该目录 `deployment_20261208_163222_480122/`。第 8 组 32/32 达标。第 5 组两批结果汇总在 `G05_retest_combined.json`，共 62/64 窗达标，源当前为第 5 组。
+
+- **相位重校最终固件及验收（2026-12-08）**。板上运行 `EIDE/build/BoardTesting/phase_recalibrated_g05_recovery_20261208/BoardTesting.hex`，对应 `deployment_20261208_155332_043850/` 的备份和读回。8 组计划、各批数据和 `acceptance_summary.json` 在 `docs/calibration16_records/phase_recalibration_20261208/`。第 5 组精度仍有超差。第 6～8 组独立测量已完成，输入现为第 8 组。
+
+- **网页实例保存方式（2026-12-08）**：实例数据继续使用 localStorage 键 `harmonic-output-calculator-custom-presets`，旧版行级保存数据仍可载入。新实例由页面按钮命名创建，当前自定义实例通过“重新保存”或 Ctrl+S 按原 id 更新；默认/内置实例首次保存会提示另存名称。保存包含全部谐波行（含不参与计算行）、偏置、阻抗、显示单位及波形/频谱/扫描设置；名称旁 `*` 由当前配置与载入/保存时快照比较。原参数表保存开关与名称列已移除。重命名通过按钮或选中当前名称后 F2 打开同一命名弹窗，仅持久化自定义实例的名称；默认/内置实例重命名会另存当前配置。Ctrl+Z/Ctrl+Y 使用页面内存中的配置历史，同一输入框一次连续编辑合并为一步，保存保留历史、载入实例重置历史；撤销后新编辑清除恢复分支，未保存标记仍以最近保存点判断。
+
+- **分量页新固件已上板并复测（2026-12-08）**。运行固件为 `EIDE/build/BoardTesting/component_page_measured_data_20261208/BoardTesting.hex`。旧 Flash 备份及验收记录位于该目录下 `deployment_20261208_144240_430022/`，新版读回覆盖的 187592 字节一致。实板复测的窗口低一致性诊断保留，USART6 已发送五行当前测量值。
+
+- **常规相位窗口已烧录并验收（2026-12-08）**：板上运行 `EIDE/build/BoardTesting/conventional_phase_window_20261208/BoardTesting.hex`，复位后整片 512 KiB 读回，HEX 覆盖的 187632 字节全部一致。移植前源码备份在 `docs/backups/before_conventional_phase_window_20261208/`。旧 Flash 完整备份 `before_flash.bin`、部署回执、COM14 原始日志和验收明细在该固件目录的 `deployment_20261208_141834_141767/`。现有 25 kHz 配置的 32 窗通过逐阶 ≤1°，保持校准系数和 CAL v1 诊断，常规窗口通过 PCAL v1 上报。
+
 - 最新工作状态（2026-12-08）：已完成当前板卡全频段（`10～500 kHz`）校准拟合、`5 mV` 弱分量下限放宽（`1.5f / 0.01f`）以及三阶段实板验收：第 5 组 `5 mV` 分量 8/8 帧稳定检出；`H1/H3/H5/H9` 非零相位（`0°/130°/30°/60°`）在抗干扰 `ACAL`（`Upp` 误差 `-0.334 mV`，相位误差 `<0.35°`）与常规 `CAL`（复测 `Upp` 误差 `-0.116 mV`，相位误差 `<1°`）均 100% 检出；`240 mVpp` 满量程 + `5 mV` `180°` 弱谐波连续 12 帧零饱和、`12/12` 稳定检出（`Upp=240.925 mV`，`H3=4.960 mV / 180.16°`）。已导出 17 批 126 帧 Excel 记录 `docs/calibration_records_20261208.xlsx`、更新 `readme.md`，并已备份主工程原未提交改动后将全部校准成果同步至桌面主工程目录 `D:/desktop/STM32/HAL/STM32F407VET6/BoardTesting`。按用户确认，`Core/Src/main.c` 仍开启 `CAL`/`ACAL` 串口 1 打印以待极端参数抽检，最终交付前再注释并重编烧录。
 - 硬件调试备注：前级偏置模块必须保持输出在合理直流偏置（当前约 `610 mV`）；若跌至 `<100 mV`，负半周信号会触及 0 V 死区削波。另按用户确认，本板常规/抗干扰硬件链路固定不变，抗干扰模式独立宏已与常规模式对齐。
 - 最新小调整：未使用行的 t_tagN.txt 发送空字符串，序号留空，三个数值保持清零；源码仅 SerialScreen/tjc_usart_hmi.c 一行。最新增量编译、链接与 HEX 校验通过，0 警告，产物 EIDE/build/BoardTesting/blank_harmonic_labels_20261204_173039/，备份 docs/backups/blank_harmonic_labels_20261204_173039/，未烧录或提交。

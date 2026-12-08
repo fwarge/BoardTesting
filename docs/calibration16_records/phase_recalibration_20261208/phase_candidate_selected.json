@@ -1,0 +1,92 @@
+{
+  "baseline_hex_sha256": "45e94d82f5f7f77c67349f1d75c84a85a1f4304a971c133418627afa226f672b",
+  "offset_deg_per_order": 0.18326,
+  "offset_rad_per_order": 0.0031984903872048086,
+  "raw_h1_peak_mv_full_correction_at_or_below": 5.0,
+  "raw_h1_peak_mv_zero_correction_at_or_above": 9.5,
+  "formula": "theta_new=wrap(theta_current-n*offset*clamp((9.5-A1)/(9.5-5.0),0,1)); theta_1=0",
+  "selection_basis": "G01-G04 establish full and zero anchors; D116 rules out the wider weak-reference ramp for that historical case.",
+  "applies_to": "conventional relative phase display and PCAL window; retain phase frequency curve and do not calibrate any non-phase quantities",
+  "offline_current_g01_to_g04": {
+    "G01": {
+      "2": {
+        "max_abs_error_deg": 0.241917,
+        "pass_windows": 32
+      },
+      "3": {
+        "max_abs_error_deg": 0.31452,
+        "pass_windows": 32
+      },
+      "8": {
+        "max_abs_error_deg": 0.84404,
+        "pass_windows": 32
+      },
+      "16": {
+        "max_abs_error_deg": 1.688018,
+        "pass_windows": 32
+      }
+    },
+    "G02": {
+      "2": {
+        "max_abs_error_deg": 0.114159,
+        "pass_windows": 32
+      },
+      "3": {
+        "max_abs_error_deg": 0.261093,
+        "pass_windows": 32
+      },
+      "8": {
+        "max_abs_error_deg": 0.693832,
+        "pass_windows": 32
+      },
+      "16": {
+        "max_abs_error_deg": 1.235168,
+        "pass_windows": 32
+      }
+    },
+    "G03": {
+      "3": {
+        "max_abs_error_deg": 0.176868,
+        "pass_windows": 32
+      },
+      "7": {
+        "max_abs_error_deg": 0.18959,
+        "pass_windows": 32
+      },
+      "12": {
+        "max_abs_error_deg": 0.359665,
+        "pass_windows": 32
+      },
+      "16": {
+        "max_abs_error_deg": 0.390198,
+        "pass_windows": 32
+      }
+    },
+    "G04": {
+      "2": {
+        "max_abs_error_deg": 0.250977,
+        "pass_windows": 32
+      }
+    }
+  },
+  "offline_historical_D116_sanity_only": {
+    "2": {
+      "max_abs_error_deg": 0.264565,
+      "pass_windows": 32
+    },
+    "5": {
+      "max_abs_error_deg": 0.656139,
+      "pass_windows": 32
+    },
+    "9": {
+      "max_abs_error_deg": 0.813684,
+      "pass_windows": 32
+    },
+    "16": {
+      "max_abs_error_deg": 1.351798,
+      "pass_windows": 32
+    }
+  },
+  "on_board_validation": "pending",
+  "application": "not yet applied"
+}

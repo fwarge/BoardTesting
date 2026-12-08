@@ -1,0 +1,330 @@
+{
+  "planned_groups": 8,
+  "window_batches": 11,
+  "window_attempts": 352,
+  "reference_mode": "conventional",
+  "thresholds_deg": {
+    "H2_H8": 1,
+    "H9_H16": 2
+  },
+  "current_hex_sha256": "478523d1c5e33a97cde4c7d41c8cf23560f8583eb9a648e962add231aa9924fa",
+  "all_batches": {
+    "G01": [
+      {
+        "report": "docs\\calibration16_records\\phase_recalibration_20261208\\G01_20261208_152328_298_summary.json",
+        "windows": 32,
+        "all_tones_within_target": 2,
+        "complete_usable": 32,
+        "incomplete_or_unmatched_ids": [],
+        "H2_H8_max_abs_error_deg": 2.13147,
+        "H9_H16_max_abs_error_deg": 4.620178,
+        "tone_max_abs_error_degrees": {
+          "1": 0.0,
+          "2": 0.608437,
+          "3": 0.799591,
+          "8": 2.13147,
+          "16": 4.620178
+        }
+      }
+    ],
+    "G02": [
+      {
+        "report": "docs\\calibration16_records\\phase_recalibration_20261208\\G02_20261208_152752_442_summary.json",
+        "windows": 32,
+        "all_tones_within_target": 32,
+        "complete_usable": 32,
+        "incomplete_or_unmatched_ids": [],
+        "H2_H8_max_abs_error_deg": 0.693832,
+        "H9_H16_max_abs_error_deg": 1.235168,
+        "tone_max_abs_error_degrees": {
+          "1": 0.0,
+          "2": 0.114159,
+          "3": 0.261093,
+          "8": 0.693832,
+          "16": 1.235168
+        }
+      }
+    ],
+    "G03": [
+      {
+        "report": "docs\\calibration16_records\\phase_recalibration_20261208\\G03_20261208_153208_285_summary.json",
+        "windows": 32,
+        "all_tones_within_target": 32,
+        "complete_usable": 32,
+        "incomplete_or_unmatched_ids": [],
+        "H2_H8_max_abs_error_deg": 0.18959,
+        "H9_H16_max_abs_error_deg": 0.390198,
+        "tone_max_abs_error_degrees": {
+          "1": 0.0,
+          "3": 0.176868,
+          "7": 0.18959,
+          "12": 0.359665,
+          "16": 0.390198
+        }
+      }
+    ],
+    "G04": [
+      {
+        "report": "docs\\calibration16_records\\phase_recalibration_20261208\\G04_20261208_153618_439_summary.json",
+        "windows": 32,
+        "all_tones_within_target": 32,
+        "complete_usable": 32,
+        "incomplete_or_unmatched_ids": [],
+        "H2_H8_max_abs_error_deg": 0.250977,
+        "H9_H16_max_abs_error_deg": null,
+        "tone_max_abs_error_degrees": {
+          "1": 0.0,
+          "2": 0.250977
+        }
+      }
+    ],
+    "G05": [
+      {
+        "report": "docs\\calibration16_records\\phase_recalibration_20261208\\G05_20261208_154745_261_summary.json",
+        "windows": 32,
+        "all_tones_within_target": 9,
+        "complete_usable": 9,
+        "incomplete_or_unmatched_ids": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          28,
+          29,
+          30,
+          32,
+          33,
+          36,
+          37,
+          38,
+          39,
+          41
+        ],
+        "H2_H8_max_abs_error_deg": 0.807343,
+        "H9_H16_max_abs_error_deg": 1.401917,
+        "tone_max_abs_error_degrees": {
+          "1": 0.0,
+          "2": 0.20422,
+          "3": 0.293015,
+          "8": 0.807343,
+          "16": 1.401917
+        }
+      },
+      {
+        "report": "docs\\calibration16_records\\phase_recalibration_20261208\\G05_20261208_154839_052_summary.json",
+        "windows": 32,
+        "all_tones_within_target": 7,
+        "complete_usable": 8,
+        "incomplete_or_unmatched_ids": [
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          92,
+          93,
+          95,
+          96,
+          97,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          108,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115
+        ],
+        "H2_H8_max_abs_error_deg": 1.071793,
+        "H9_H16_max_abs_error_deg": 1.881775,
+        "tone_max_abs_error_degrees": {
+          "1": 0.0,
+          "2": 0.191975,
+          "3": 0.389374,
+          "8": 1.071793,
+          "16": 1.881775
+        }
+      },
+      {
+        "report": "docs\\calibration16_records\\phase_recalibration_20261208\\G05_20261208_155401_418_summary.json",
+        "windows": 32,
+        "all_tones_within_target": 22,
+        "complete_usable": 32,
+        "incomplete_or_unmatched_ids": [],
+        "H2_H8_max_abs_error_deg": 1.51326,
+        "H9_H16_max_abs_error_deg": 2.788666,
+        "tone_max_abs_error_degrees": {
+          "1": 0.0,
+          "2": 0.316517,
+          "3": 0.576965,
+          "8": 1.51326,
+          "16": 2.788666
+        }
+      }
+    ],
+    "G06": [
+      {
+        "report": "docs\\calibration16_records\\phase_recalibration_20261208\\G06_20261208_161026_369_summary.json",
+        "windows": 32,
+        "all_tones_within_target": 32,
+        "complete_usable": 32,
+        "incomplete_or_unmatched_ids": [],
+        "H2_H8_max_abs_error_deg": 0.297531,
+        "H9_H16_max_abs_error_deg": 0.409454,
+        "tone_max_abs_error_degrees": {
+          "1": 0.0,
+          "4": 0.213257,
+          "5": 0.268234,
+          "7": 0.297531,
+          "10": 0.409454
+        }
+      }
+    ],
+    "G07": [
+      {
+        "report": "docs\\calibration16_records\\phase_recalibration_20261208\\G07_20261208_161509_328_summary.json",
+        "windows": 32,
+        "all_tones_within_target": 31,
+        "complete_usable": 31,
+        "incomplete_or_unmatched_ids": [
+          903
+        ],
+        "H2_H8_max_abs_error_deg": 0.235417,
+        "H9_H16_max_abs_error_deg": 0.354309,
+        "tone_max_abs_error_degrees": {
+          "1": 0.0,
+          "2": 0.13327,
+          "6": 0.235417,
+          "9": 0.354309,
+          "11": 0.347992
+        }
+      },
+      {
+        "report": "docs\\calibration16_records\\phase_recalibration_20261208\\G07_20261208_161617_365_summary.json",
+        "windows": 32,
+        "all_tones_within_target": 32,
+        "complete_usable": 32,
+        "incomplete_or_unmatched_ids": [],
+        "H2_H8_max_abs_error_deg": 0.296687,
+        "H9_H16_max_abs_error_deg": 0.43251,
+        "tone_max_abs_error_degrees": {
+          "1": 0.0,
+          "2": 0.116058,
+          "6": 0.296687,
+          "9": 0.43251,
+          "11": 0.406097
+        }
+      }
+    ],
+    "G08": [
+      {
+        "report": "docs\\calibration16_records\\phase_recalibration_20261208\\G08_20261208_162204_267_summary.json",
+        "windows": 32,
+        "all_tones_within_target": 32,
+        "complete_usable": 32,
+        "incomplete_or_unmatched_ids": [],
+        "H2_H8_max_abs_error_deg": null,
+        "H9_H16_max_abs_error_deg": 1.581909,
+        "tone_max_abs_error_degrees": {
+          "1": 0.0,
+          "12": 1.248741,
+          "13": 1.242683,
+          "14": 1.343231,
+          "15": 1.581909
+        }
+      }
+    ]
+  },
+  "latest_G05_to_G08": {
+    "G05": {
+      "report": "docs\\calibration16_records\\phase_recalibration_20261208\\G05_20261208_155401_418_summary.json",
+      "windows": 32,
+      "all_tones_within_target": 22,
+      "complete_usable": 32,
+      "incomplete_or_unmatched_ids": [],
+      "H2_H8_max_abs_error_deg": 1.51326,
+      "H9_H16_max_abs_error_deg": 2.788666,
+      "tone_max_abs_error_degrees": {
+        "1": 0.0,
+        "2": 0.316517,
+        "3": 0.576965,
+        "8": 1.51326,
+        "16": 2.788666
+      }
+    },
+    "G06": {
+      "report": "docs\\calibration16_records\\phase_recalibration_20261208\\G06_20261208_161026_369_summary.json",
+      "windows": 32,
+      "all_tones_within_target": 32,
+      "complete_usable": 32,
+      "incomplete_or_unmatched_ids": [],
+      "H2_H8_max_abs_error_deg": 0.297531,
+      "H9_H16_max_abs_error_deg": 0.409454,
+      "tone_max_abs_error_degrees": {
+        "1": 0.0,
+        "4": 0.213257,
+        "5": 0.268234,
+        "7": 0.297531,
+        "10": 0.409454
+      }
+    },
+    "G07": {
+      "report": "docs\\calibration16_records\\phase_recalibration_20261208\\G07_20261208_161617_365_summary.json",
+      "windows": 32,
+      "all_tones_within_target": 32,
+      "complete_usable": 32,
+      "incomplete_or_unmatched_ids": [],
+      "H2_H8_max_abs_error_deg": 0.296687,
+      "H9_H16_max_abs_error_deg": 0.43251,
+      "tone_max_abs_error_degrees": {
+        "1": 0.0,
+        "2": 0.116058,
+        "6": 0.296687,
+        "9": 0.43251,
+        "11": 0.406097
+      }
+    },
+    "G08": {
+      "report": "docs\\calibration16_records\\phase_recalibration_20261208\\G08_20261208_162204_267_summary.json",
+      "windows": 32,
+      "all_tones_within_target": 32,
+      "complete_usable": 32,
+      "incomplete_or_unmatched_ids": [],
+      "H2_H8_max_abs_error_deg": null,
+      "H9_H16_max_abs_error_deg": 1.581909,
+      "tone_max_abs_error_degrees": {
+        "1": 0.0,
+        "12": 1.248741,
+        "13": 1.242683,
+        "14": 1.343231,
+        "15": 1.581909
+      }
+    }
+  },
+  "current_firmware_counts_including_G07_first_attempt": {
+    "window_attempts": 160,
+    "complete_usable": 159,
+    "all_tones_within_target": 149
+  },
+  "G07_first_attempt_display_fallback": {
+    "window_id": 903,
+    "verify_freq_delta_hz": 3.0569100133088796,
+    "fallback_h2_error_deg": -1.572996366941993
+  },
+  "overall_pass": false
+}

@@ -1,0 +1,372 @@
+{
+  "candidate": "weak_fundamental_reference_offset",
+  "offset_deg_per_order_at_full_weight": 0.18326,
+  "offset_rad_per_order_at_full_weight": 0.0031984903872048086,
+  "raw_h1_peak_mv_full_correction_at_or_below": 5.0,
+  "raw_h1_peak_mv_zero_correction_at_or_above": 14.5,
+  "phase_frequency_coefficients_used": [
+    -0.015675453,
+    -0.471197182,
+    0.523717292,
+    -0.602260299
+  ],
+  "coefficient_units": "per relative harmonic order",
+  "formula": "theta_new=wrap(theta_current-n*offset*clamp((14.5-A1)/(14.5-5.0),0,1)), H1=0",
+  "normalized_worst_current": 2.310089,
+  "normalized_worst_candidate": 0.84404,
+  "same_session_raw_h1_and_dc": {
+    "G01": {
+      "raw_h1_peak_min_median_max_mv": [
+        4.812865,
+        4.85842825,
+        4.9122
+      ],
+      "adc_dc_min_median_max_mv": [
+        729.832,
+        730.5450000000001,
+        731.433
+      ]
+    },
+    "G02": {
+      "raw_h1_peak_min_median_max_mv": [
+        14.5815065,
+        14.6225645,
+        14.699591999999999
+      ],
+      "adc_dc_min_median_max_mv": [
+        736.833,
+        737.673,
+        738.657
+      ]
+    },
+    "G03": {
+      "raw_h1_peak_min_median_max_mv": [
+        29.538411,
+        29.599524000000002,
+        29.667513
+      ],
+      "adc_dc_min_median_max_mv": [
+        724.98,
+        725.6034999999999,
+        726.352
+      ]
+    },
+    "G04": {
+      "raw_h1_peak_min_median_max_mv": [
+        53.4699155,
+        53.5389825,
+        53.6470755
+      ],
+      "adc_dc_min_median_max_mv": [
+        718.468,
+        719.1600000000001,
+        720.239
+      ]
+    }
+  },
+  "current": {
+    "G01": {
+      "2": {
+        "max_abs_error_deg": 0.608437,
+        "signed_min_max_error_deg": [
+          0.227318,
+          0.608437
+        ],
+        "pass_windows": 32
+      },
+      "3": {
+        "max_abs_error_deg": 0.799591,
+        "signed_min_max_error_deg": [
+          0.23526,
+          0.799591
+        ],
+        "pass_windows": 32
+      },
+      "8": {
+        "max_abs_error_deg": 2.13147,
+        "signed_min_max_error_deg": [
+          0.62204,
+          2.13147
+        ],
+        "pass_windows": 7
+      },
+      "16": {
+        "max_abs_error_deg": 4.620178,
+        "signed_min_max_error_deg": [
+          1.609955,
+          4.620178
+        ],
+        "pass_windows": 2
+      }
+    },
+    "G02": {
+      "2": {
+        "max_abs_error_deg": 0.114159,
+        "signed_min_max_error_deg": [
+          -0.114159,
+          0.004967
+        ],
+        "pass_windows": 32
+      },
+      "3": {
+        "max_abs_error_deg": 0.261093,
+        "signed_min_max_error_deg": [
+          -0.261093,
+          -0.105545
+        ],
+        "pass_windows": 32
+      },
+      "8": {
+        "max_abs_error_deg": 0.693832,
+        "signed_min_max_error_deg": [
+          -0.693832,
+          -0.244812
+        ],
+        "pass_windows": 32
+      },
+      "16": {
+        "max_abs_error_deg": 1.235168,
+        "signed_min_max_error_deg": [
+          -1.235168,
+          -0.221313
+        ],
+        "pass_windows": 32
+      }
+    },
+    "G03": {
+      "3": {
+        "max_abs_error_deg": 0.176868,
+        "signed_min_max_error_deg": [
+          0.014008,
+          0.176868
+        ],
+        "pass_windows": 32
+      },
+      "7": {
+        "max_abs_error_deg": 0.18959,
+        "signed_min_max_error_deg": [
+          -0.155373,
+          0.18959
+        ],
+        "pass_windows": 32
+      },
+      "12": {
+        "max_abs_error_deg": 0.359665,
+        "signed_min_max_error_deg": [
+          -0.229324,
+          0.359665
+        ],
+        "pass_windows": 32
+      },
+      "16": {
+        "max_abs_error_deg": 0.390198,
+        "signed_min_max_error_deg": [
+          -0.366394,
+          0.390198
+        ],
+        "pass_windows": 32
+      }
+    },
+    "G04": {
+      "2": {
+        "max_abs_error_deg": 0.250977,
+        "signed_min_max_error_deg": [
+          0.189911,
+          0.250977
+        ],
+        "pass_windows": 32
+      }
+    }
+  },
+  "offline_candidate": {
+    "G01": {
+      "2": {
+        "max_abs_error_deg": 0.241917,
+        "signed_min_max_error_deg": [
+          -0.139202,
+          0.241917
+        ],
+        "pass_windows": 32
+      },
+      "3": {
+        "max_abs_error_deg": 0.31452,
+        "signed_min_max_error_deg": [
+          -0.31452,
+          0.249811
+        ],
+        "pass_windows": 32
+      },
+      "8": {
+        "max_abs_error_deg": 0.84404,
+        "signed_min_max_error_deg": [
+          -0.84404,
+          0.66539
+        ],
+        "pass_windows": 32
+      },
+      "16": {
+        "max_abs_error_deg": 1.688018,
+        "signed_min_max_error_deg": [
+          -1.322205,
+          1.688018
+        ],
+        "pass_windows": 32
+      }
+    },
+    "G02": {
+      "2": {
+        "max_abs_error_deg": 0.114159,
+        "signed_min_max_error_deg": [
+          -0.114159,
+          0.004967
+        ],
+        "pass_windows": 32
+      },
+      "3": {
+        "max_abs_error_deg": 0.261093,
+        "signed_min_max_error_deg": [
+          -0.261093,
+          -0.105545
+        ],
+        "pass_windows": 32
+      },
+      "8": {
+        "max_abs_error_deg": 0.693832,
+        "signed_min_max_error_deg": [
+          -0.693832,
+          -0.244812
+        ],
+        "pass_windows": 32
+      },
+      "16": {
+        "max_abs_error_deg": 1.235168,
+        "signed_min_max_error_deg": [
+          -1.235168,
+          -0.221313
+        ],
+        "pass_windows": 32
+      }
+    },
+    "G03": {
+      "3": {
+        "max_abs_error_deg": 0.176868,
+        "signed_min_max_error_deg": [
+          0.014008,
+          0.176868
+        ],
+        "pass_windows": 32
+      },
+      "7": {
+        "max_abs_error_deg": 0.18959,
+        "signed_min_max_error_deg": [
+          -0.155373,
+          0.18959
+        ],
+        "pass_windows": 32
+      },
+      "12": {
+        "max_abs_error_deg": 0.359665,
+        "signed_min_max_error_deg": [
+          -0.229324,
+          0.359665
+        ],
+        "pass_windows": 32
+      },
+      "16": {
+        "max_abs_error_deg": 0.390198,
+        "signed_min_max_error_deg": [
+          -0.366394,
+          0.390198
+        ],
+        "pass_windows": 32
+      }
+    },
+    "G04": {
+      "2": {
+        "max_abs_error_deg": 0.250977,
+        "signed_min_max_error_deg": [
+          0.189911,
+          0.250977
+        ],
+        "pass_windows": 32
+      }
+    }
+  },
+  "historical_comparison_only": {
+    "D116_file": "docs\\calibration16_records\\D116_FROZEN_C111_PHASE_C082_20261206_200657_988.csv",
+    "baseline": {
+      "D116": {
+        "2": {
+          "max_abs_error_deg": 0.264565,
+          "signed_min_max_error_deg": [
+            -0.264565,
+            -0.116341
+          ],
+          "pass_windows": 32
+        },
+        "5": {
+          "max_abs_error_deg": 0.656139,
+          "signed_min_max_error_deg": [
+            -0.656139,
+            -0.337551
+          ],
+          "pass_windows": 32
+        },
+        "9": {
+          "max_abs_error_deg": 0.813684,
+          "signed_min_max_error_deg": [
+            -0.813684,
+            -0.223077
+          ],
+          "pass_windows": 32
+        },
+        "16": {
+          "max_abs_error_deg": 1.351798,
+          "signed_min_max_error_deg": [
+            0.314627,
+            1.351798
+          ],
+          "pass_windows": 32
+        }
+      }
+    },
+    "candidate": {
+      "D116": {
+        "2": {
+          "max_abs_error_deg": 0.442662,
+          "signed_min_max_error_deg": [
+            -0.442662,
+            -0.295024
+          ],
+          "pass_windows": 32
+        },
+        "5": {
+          "max_abs_error_deg": 1.102408,
+          "signed_min_max_error_deg": [
+            -1.102408,
+            -0.784258
+          ],
+          "pass_windows": 26
+        },
+        "9": {
+          "max_abs_error_deg": 1.618092,
+          "signed_min_max_error_deg": [
+            -1.618092,
+            -1.027149
+          ],
+          "pass_windows": 32
+        },
+        "16": {
+          "max_abs_error_deg": 1.110148,
+          "signed_min_max_error_deg": [
+            -1.110148,
+            -0.077664
+          ],
+          "pass_windows": 32
+        }
+      }
+    }
+  },
+  "applied_to_firmware": false,
+  "on_board_acceptance": "pending G05-G08"
+}

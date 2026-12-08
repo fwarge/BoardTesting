@@ -192,4 +192,13 @@ void FFT_Calibration_Print(const float32_t *samples,
 void FFT_AntiInterferenceCalibration_Print(const float32_t *samples,
                                            uint32_t block_sequence);// 抗干扰模式校准接口,USART1发送ACAL数据
 
+/* true: 本块已由相位热路径处理；false: 必须执行原完整FFT并调用Observe。 */
+bool FFT_PhaseWindow_Process(const float32_t *samples, uint32_t sample_rate_hz,
+                            uint32_t sequence, uint32_t now_ms);
+void FFT_PhaseWindow_ObserveFullFrame(bool valid, const float32_t *samples,
+                                     uint32_t sample_rate_hz,
+                                     uint32_t sequence, uint32_t now_ms);
+void FFT_PhaseWindow_RecordCycles(uint32_t cycles);
+void FFT_PhaseWindow_Print(uint32_t now_ms);
+
 #endif /* FFT_H */

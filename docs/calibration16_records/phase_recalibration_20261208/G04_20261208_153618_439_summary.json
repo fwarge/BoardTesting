@@ -1,0 +1,49 @@
+{
+  "group": "G04",
+  "role": "fit",
+  "windows": 32,
+  "first_last_id": [
+    2417,
+    2448
+  ],
+  "consecutive_nonoverlapping": true,
+  "flags": {
+    "0": 32
+  },
+  "unusable_ids": [],
+  "all_tones_within_target": 32,
+  "window_ms": [
+    1041,
+    1042
+  ],
+  "publication_interval_ms": [
+    1046,
+    1047
+  ],
+  "tones": {
+    "1": {
+      "set_phase_deg": 0,
+      "relative_phase_min_max_deg": [
+        0.0,
+        0.0
+      ],
+      "mean_error_deg": 0.0,
+      "max_abs_error_deg": 0.0,
+      "raw_mean_error_deg": 0.0,
+      "circular_span_deg": 0.0,
+      "within_target": 32
+    },
+    "2": {
+      "set_phase_deg": 270,
+      "relative_phase_min_max_deg": [
+        270.189911,
+        270.250977
+      ],
+      "mean_error_deg": 0.223531,
+      "max_abs_error_deg": 0.250977,
+      "raw_mean_error_deg": -20.065643,
+      "circular_span_deg": 0.061066,
+      "within_target": 32
+    }
+  }
+}

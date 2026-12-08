@@ -1,0 +1,85 @@
+{
+  "group": "G02",
+  "role": "fit",
+  "windows": 32,
+  "first_last_id": [
+    1972,
+    2003
+  ],
+  "consecutive_nonoverlapping": true,
+  "flags": {
+    "0": 32
+  },
+  "unusable_ids": [],
+  "all_tones_within_target": 32,
+  "window_ms": [
+    1455,
+    1456
+  ],
+  "publication_interval_ms": [
+    1460,
+    1461
+  ],
+  "tones": {
+    "1": {
+      "set_phase_deg": 0,
+      "relative_phase_min_max_deg": [
+        0.0,
+        0.0
+      ],
+      "mean_error_deg": 0.0,
+      "max_abs_error_deg": 0.0,
+      "raw_mean_error_deg": 0.0,
+      "circular_span_deg": 0.0,
+      "within_target": 32
+    },
+    "2": {
+      "set_phase_deg": 45,
+      "relative_phase_min_max_deg": [
+        44.885841,
+        45.004967
+      ],
+      "mean_error_deg": -0.054607,
+      "max_abs_error_deg": 0.114159,
+      "raw_mean_error_deg": 0.72803,
+      "circular_span_deg": 0.119126,
+      "within_target": 32
+    },
+    "3": {
+      "set_phase_deg": 135,
+      "relative_phase_min_max_deg": [
+        134.738907,
+        134.894455
+      ],
+      "mean_error_deg": -0.186461,
+      "max_abs_error_deg": 0.261093,
+      "raw_mean_error_deg": 1.278042,
+      "circular_span_deg": 0.155548,
+      "within_target": 32
+    },
+    "8": {
+      "set_phase_deg": 225,
+      "relative_phase_min_max_deg": [
+        224.306168,
+        224.755188
+      ],
+      "mean_error_deg": -0.47724,
+      "max_abs_error_deg": 0.693832,
+      "raw_mean_error_deg": 3.038827,
+      "circular_span_deg": 0.44902,
+      "within_target": 32
+    },
+    "16": {
+      "set_phase_deg": 315,
+      "relative_phase_min_max_deg": [
+        313.764832,
+        314.778687
+      ],
+      "mean_error_deg": -0.699325,
+      "max_abs_error_deg": 1.235168,
+      "raw_mean_error_deg": -2.252974,
+      "circular_span_deg": 1.013855,
+      "within_target": 32
+    }
+  }
+}

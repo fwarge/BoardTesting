@@ -1,0 +1,112 @@
+{
+  "group": "G05",
+  "role": "retest",
+  "windows": 32,
+  "first_last_id": [
+    84,
+    115
+  ],
+  "consecutive_nonoverlapping": true,
+  "flags": {
+    "64": 8,
+    "328": 20,
+    "264": 4
+  },
+  "unusable_ids": [
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    92,
+    93,
+    95,
+    96,
+    97,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    108,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+  ],
+  "all_tones_within_target": 7,
+  "window_ms": [
+    128,
+    1457
+  ],
+  "publication_interval_ms": [
+    133,
+    1466
+  ],
+  "tones": {
+    "1": {
+      "set_phase_deg": 0,
+      "relative_phase_min_max_deg": [
+        0.0,
+        0.0
+      ],
+      "mean_error_deg": 0.0,
+      "max_abs_error_deg": 0.0,
+      "raw_mean_error_deg": 0.0,
+      "circular_span_deg": 0.0,
+      "within_target": 8
+    },
+    "2": {
+      "set_phase_deg": 45,
+      "relative_phase_min_max_deg": [
+        44.808025,
+        45.110973
+      ],
+      "mean_error_deg": -0.009677,
+      "max_abs_error_deg": 0.191975,
+      "raw_mean_error_deg": 1.13948,
+      "circular_span_deg": 0.302948,
+      "within_target": 8
+    },
+    "3": {
+      "set_phase_deg": 135,
+      "relative_phase_min_max_deg": [
+        134.610626,
+        135.070526
+      ],
+      "mean_error_deg": -0.115919,
+      "max_abs_error_deg": 0.389374,
+      "raw_mean_error_deg": 1.898357,
+      "circular_span_deg": 0.4599,
+      "within_target": 8
+    },
+    "8": {
+      "set_phase_deg": 225,
+      "relative_phase_min_max_deg": [
+        223.928207,
+        225.183609
+      ],
+      "mean_error_deg": -0.327202,
+      "max_abs_error_deg": 1.071793,
+      "raw_mean_error_deg": 4.654949,
+      "circular_span_deg": 1.255402,
+      "within_target": 7
+    },
+    "16": {
+      "set_phase_deg": 315,
+      "relative_phase_min_max_deg": [
+        313.118225,
+        315.582336
+      ],
+      "mean_error_deg": -0.414355,
+      "max_abs_error_deg": 1.881775,
+      "raw_mean_error_deg": 0.964147,
+      "circular_span_deg": 2.464111,
+      "within_target": 8
+    }
+  }
+}

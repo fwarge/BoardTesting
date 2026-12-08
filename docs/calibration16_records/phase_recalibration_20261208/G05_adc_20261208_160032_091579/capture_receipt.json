@@ -1,0 +1,95 @@
+{
+  "sample_group": "G05",
+  "hex_sha256": "478523d1c5e33a97cde4c7d41c8cf23560f8583eb9a648e962add231aa9924fa",
+  "breakpoint": 134240816,
+  "frames": [
+    {
+      "file": "frame_00.bin",
+      "sha256": "4f5bcfd6478f444ba52b77f84a3d8e3ff435a53d1a5a88691187364d1d601a56",
+      "sequence": 195330,
+      "block_end_cycles": 2777713810,
+      "buffer_address": 268451840,
+      "active": 1,
+      "sample_rate_hz": 2000000,
+      "adc_sample_mv_range": [
+        603.4423828125,
+        861.2548828125
+      ]
+    },
+    {
+      "file": "frame_01.bin",
+      "sha256": "47eeb3f7d3c0f46f94cf014d2272775b67a58dc6259da59ee12477c855b92acd",
+      "sequence": 195403,
+      "block_end_cycles": 2801624473,
+      "buffer_address": 268435456,
+      "active": 0,
+      "sample_rate_hz": 2000000,
+      "adc_sample_mv_range": [
+        612.3046875,
+        858.837890625
+      ]
+    },
+    {
+      "file": "frame_02.bin",
+      "sha256": "2515dd9646c6e28a1d9b604d4ff305322fbb3cdb483b282e09fe29e2bc42dab2",
+      "sequence": 195480,
+      "block_end_cycles": 2826752581,
+      "buffer_address": 268435456,
+      "active": 0,
+      "sample_rate_hz": 2000000,
+      "adc_sample_mv_range": [
+        613.916015625,
+        847.55859375
+      ]
+    },
+    {
+      "file": "frame_03.bin",
+      "sha256": "e25b5962034f87b58bbc55d9eed18071063ea05bb8b11b10389796ab23054940",
+      "sequence": 195554,
+      "block_end_cycles": 2850852125,
+      "buffer_address": 268451840,
+      "active": 1,
+      "sample_rate_hz": 2000000,
+      "adc_sample_mv_range": [
+        613.1103515625,
+        851.5869140625
+      ]
+    },
+    {
+      "file": "frame_04.bin",
+      "sha256": "697153c9bcf1766ed2178bc0aa39bf3b5c3583351e491f2264fce9a95f062fa3",
+      "sequence": 195627,
+      "block_end_cycles": 2874774827,
+      "buffer_address": 268451840,
+      "active": 1,
+      "sample_rate_hz": 2000000,
+      "adc_sample_mv_range": [
+        614.7216796875,
+        850.78125
+      ]
+    },
+    {
+      "file": "frame_05.bin",
+      "sha256": "955b1dba4c87fbc75be374ddfcad57b9ddc3fb33073a0abfa28696e8a2f6efaf",
+      "sequence": 195699,
+      "block_end_cycles": 2897934395,
+      "buffer_address": 268451840,
+      "active": 1,
+      "sample_rate_hz": 2000000,
+      "adc_sample_mv_range": [
+        601.025390625,
+        853.1982421875
+      ]
+    }
+  ],
+  "pause_ms": [
+    192,
+    198,
+    211,
+    191,
+    195,
+    196
+  ],
+  "result": 0,
+  "mcu_running": true
+}

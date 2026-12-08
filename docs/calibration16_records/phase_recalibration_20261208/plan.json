@@ -1,0 +1,292 @@
+{
+  "target": "phase_only",
+  "mode": 1,
+  "phase_windows_per_group": 32,
+  "source_display_ohm": 50,
+  "source_dc_v": 0,
+  "phase_absolute_error_deg": {
+    "H2_H8": 1,
+    "H9_H16": 2
+  },
+  "groups": [
+    {
+      "id": "G01",
+      "role": "fit",
+      "components": [
+        {
+          "order": 1,
+          "frequency_hz": 25000,
+          "source_vpp_mv": 10,
+          "relative_sine_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "frequency_hz": 50000,
+          "source_vpp_mv": 120,
+          "relative_sine_phase_deg": 45
+        },
+        {
+          "order": 3,
+          "frequency_hz": 75000,
+          "source_vpp_mv": 100,
+          "relative_sine_phase_deg": 135
+        },
+        {
+          "order": 8,
+          "frequency_hz": 200000,
+          "source_vpp_mv": 40,
+          "relative_sine_phase_deg": 225
+        },
+        {
+          "order": 16,
+          "frequency_hz": 400000,
+          "source_vpp_mv": 20,
+          "relative_sine_phase_deg": 315
+        }
+      ],
+      "ideal_total_vpp_mv": 241.162359
+    },
+    {
+      "id": "G02",
+      "role": "fit",
+      "components": [
+        {
+          "order": 1,
+          "frequency_hz": 25000,
+          "source_vpp_mv": 30,
+          "relative_sine_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "frequency_hz": 50000,
+          "source_vpp_mv": 120,
+          "relative_sine_phase_deg": 45
+        },
+        {
+          "order": 3,
+          "frequency_hz": 75000,
+          "source_vpp_mv": 100,
+          "relative_sine_phase_deg": 135
+        },
+        {
+          "order": 8,
+          "frequency_hz": 200000,
+          "source_vpp_mv": 40,
+          "relative_sine_phase_deg": 225
+        },
+        {
+          "order": 16,
+          "frequency_hz": 400000,
+          "source_vpp_mv": 20,
+          "relative_sine_phase_deg": 315
+        }
+      ],
+      "ideal_total_vpp_mv": 245.648518
+    },
+    {
+      "id": "G03",
+      "role": "fit",
+      "components": [
+        {
+          "order": 1,
+          "frequency_hz": 10000,
+          "source_vpp_mv": 60,
+          "relative_sine_phase_deg": 0
+        },
+        {
+          "order": 3,
+          "frequency_hz": 30000,
+          "source_vpp_mv": 22,
+          "relative_sine_phase_deg": 1
+        },
+        {
+          "order": 7,
+          "frequency_hz": 70000,
+          "source_vpp_mv": 24,
+          "relative_sine_phase_deg": 89
+        },
+        {
+          "order": 12,
+          "frequency_hz": 120000,
+          "source_vpp_mv": 28,
+          "relative_sine_phase_deg": 181
+        },
+        {
+          "order": 16,
+          "frequency_hz": 160000,
+          "source_vpp_mv": 30,
+          "relative_sine_phase_deg": 359
+        }
+      ],
+      "ideal_total_vpp_mv": 127.711824
+    },
+    {
+      "id": "G04",
+      "role": "fit",
+      "components": [
+        {
+          "order": 1,
+          "frequency_hz": 250000,
+          "source_vpp_mv": 110,
+          "relative_sine_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "frequency_hz": 500000,
+          "source_vpp_mv": 44,
+          "relative_sine_phase_deg": 270
+        }
+      ],
+      "ideal_total_vpp_mv": 116.1875
+    },
+    {
+      "id": "G05",
+      "role": "retest",
+      "components": [
+        {
+          "order": 1,
+          "frequency_hz": 25000,
+          "source_vpp_mv": 10,
+          "relative_sine_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "frequency_hz": 50000,
+          "source_vpp_mv": 120,
+          "relative_sine_phase_deg": 45
+        },
+        {
+          "order": 3,
+          "frequency_hz": 75000,
+          "source_vpp_mv": 100,
+          "relative_sine_phase_deg": 135
+        },
+        {
+          "order": 8,
+          "frequency_hz": 200000,
+          "source_vpp_mv": 40,
+          "relative_sine_phase_deg": 225
+        },
+        {
+          "order": 16,
+          "frequency_hz": 400000,
+          "source_vpp_mv": 20,
+          "relative_sine_phase_deg": 315
+        }
+      ],
+      "ideal_total_vpp_mv": 241.162359
+    },
+    {
+      "id": "G06",
+      "role": "holdout",
+      "components": [
+        {
+          "order": 1,
+          "frequency_hz": 50000,
+          "source_vpp_mv": 72,
+          "relative_sine_phase_deg": 0
+        },
+        {
+          "order": 4,
+          "frequency_hz": 200000,
+          "source_vpp_mv": 28,
+          "relative_sine_phase_deg": 359
+        },
+        {
+          "order": 5,
+          "frequency_hz": 250000,
+          "source_vpp_mv": 22,
+          "relative_sine_phase_deg": 95
+        },
+        {
+          "order": 7,
+          "frequency_hz": 350000,
+          "source_vpp_mv": 25,
+          "relative_sine_phase_deg": 172
+        },
+        {
+          "order": 10,
+          "frequency_hz": 500000,
+          "source_vpp_mv": 26,
+          "relative_sine_phase_deg": 278
+        }
+      ],
+      "ideal_total_vpp_mv": 125.484805
+    },
+    {
+      "id": "G07",
+      "role": "holdout",
+      "components": [
+        {
+          "order": 1,
+          "frequency_hz": 10000,
+          "source_vpp_mv": 40,
+          "relative_sine_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "frequency_hz": 20000,
+          "source_vpp_mv": 12,
+          "relative_sine_phase_deg": 271
+        },
+        {
+          "order": 6,
+          "frequency_hz": 60000,
+          "source_vpp_mv": 12,
+          "relative_sine_phase_deg": 1
+        },
+        {
+          "order": 9,
+          "frequency_hz": 90000,
+          "source_vpp_mv": 10,
+          "relative_sine_phase_deg": 179
+        },
+        {
+          "order": 11,
+          "frequency_hz": 110000,
+          "source_vpp_mv": 10,
+          "relative_sine_phase_deg": 358
+        }
+      ],
+      "ideal_total_vpp_mv": 68.997338
+    },
+    {
+      "id": "G08",
+      "role": "holdout",
+      "components": [
+        {
+          "order": 1,
+          "frequency_hz": 33000,
+          "source_vpp_mv": 52,
+          "relative_sine_phase_deg": 0
+        },
+        {
+          "order": 12,
+          "frequency_hz": 396000,
+          "source_vpp_mv": 20,
+          "relative_sine_phase_deg": 36
+        },
+        {
+          "order": 13,
+          "frequency_hz": 429000,
+          "source_vpp_mv": 28,
+          "relative_sine_phase_deg": 121
+        },
+        {
+          "order": 14,
+          "frequency_hz": 462000,
+          "source_vpp_mv": 16,
+          "relative_sine_phase_deg": 249
+        },
+        {
+          "order": 15,
+          "frequency_hz": 495000,
+          "source_vpp_mv": 24,
+          "relative_sine_phase_deg": 358
+        }
+      ],
+      "ideal_total_vpp_mv": 103.305905
+    }
+  ],
+  "baseline_hex_sha256": "45e94d82f5f7f77c67349f1d75c84a85a1f4304a971c133418627afa226f672b"
+}
