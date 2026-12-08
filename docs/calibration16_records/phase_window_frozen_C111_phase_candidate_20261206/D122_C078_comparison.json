@@ -1,0 +1,34 @@
+{
+  "point_id": "D122_PHASE_F40K_H1_H3_H7_STRONG_H1",
+  "historical_same_source_csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C078_CONV_H1_H3_H7_F40K_STRONG_H1_PHASE135_315_20261206_140945_709.csv",
+  "current_csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D122_PHASE_F40K_H1_H3_H7_STRONG_H1_20261206_203119_571_CAL.csv",
+  "source_setting_reference_is_user_acknowledged_not_independent_measurement": true,
+  "means": {
+    "row0_amplitude_raw_peak_mv": {
+      "C078": 88.96656546875,
+      "D122": 88.4271780625
+    },
+    "row1_amplitude_raw_peak_mv": {
+      "C078": 19.62986509375,
+      "D122": 19.5307896875
+    },
+    "row2_amplitude_raw_peak_mv": {
+      "C078": 14.48714734375,
+      "D122": 14.41701753125
+    },
+    "vpp_frame_mv": {
+      "C078": 216.868041,
+      "D122": 215.86534690625
+    },
+    "dc_adc_fit_mv": {
+      "C078": 168.456127125,
+      "D122": 163.10177046875
+    },
+    "adc_ac_rms_mv": {
+      "C078": 65.263521125,
+      "D122": 64.83057646875
+    }
+  },
+  "causal_explanation_unproven": true,
+  "no_coefficients_changed": true
+}

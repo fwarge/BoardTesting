@@ -12,11 +12,11 @@
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,"Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--text)}
-main{max-width:1220px;margin:24px auto;padding:0 16px 40px}
+main{max-width:1520px;margin:24px auto;padding:0 16px 40px}
 h1{font-size:28px;margin:0 0 8px}
 .sub{color:var(--muted);margin-bottom:20px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);min-width:0}
 .card h2{font-size:18px;margin:0 0 14px}
 .controls{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
 .display-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
@@ -43,6 +43,8 @@ button{border:0;border-radius:8px;padding:9px 13px;cursor:pointer}
 .preset-buttons{display:flex;gap:8px;flex-wrap:wrap}
 .preset-buttons button{background:#eaf0ff;color:#1746a2}
 .preset-buttons button:hover{filter:brightness(.98)}
+.custom-preset-buttons{margin-top:8px}
+.custom-preset-buttons:empty{display:none}
 .scan-config{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -83,11 +85,14 @@ button{border:0;border-radius:8px;padding:9px 13px;cursor:pointer}
 table{width:100%;border-collapse:collapse;min-width:1040px}
 th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 th{background:#f8fafc;color:#475467;font-size:13px;position:sticky;top:0}
-.parameter-table th{text-align:center}
+.parameter-table{min-width:1370px}
+.parameter-table th{text-align:center;white-space:nowrap}
 .parameter-table tr.excluded-row td{background:#fafafa;color:#98a2b3}
-.parameter-table tr.excluded-row input,
-.parameter-table tr.excluded-row select:not(.keep){background:#f2f4f7;color:#98a2b3}
-.parameter-table .keep{text-align:center;min-width:72px}
+.parameter-table tr.excluded-row input:not(.presetName),
+.parameter-table tr.excluded-row select:not(.keep):not(.savePreset){background:#f2f4f7;color:#98a2b3}
+.parameter-table .keep,.parameter-table .savePreset{text-align:center;min-width:112px}
+.parameter-table .presetName{text-align:left;min-width:170px}
+.parameter-table .del{white-space:nowrap}
 td:first-child,th:first-child{text-align:center}
 td input,td select{margin:0;padding:7px 8px;text-align:right;min-width:76px}
 td .cell-unit{display:grid;grid-template-columns:minmax(80px,1fr) 105px;gap:5px}
@@ -106,6 +111,7 @@ tr:last-child td{border-bottom:0}
   font-variant-numeric:tabular-nums
 }
 svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-radius:10px;background:#fff}
+#spectrum{height:auto;min-height:340px;aspect-ratio:1000/340}
 .note{font-size:13px;color:var(--muted);line-height:1.65;margin-top:12px}
 .rms-note{
   margin-top:10px;
@@ -147,6 +153,16 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
     <h2>参数设置 <span class="badge">电压单位已包含 Vpk / Vpp / Vrms</span></h2>
 
     <div class="controls">
+      <label>终端阻抗
+        <select id="termination">
+          <option value="50" selected>信号源50Ω、终端50Ω</option>
+          <option value="high-z">信号源50Ω、终端High Z</option>
+          <option value="high-z-high-z">信号源High Z、终端High Z</option>
+          <option value="high-z-50">信号源High Z、终端50Ω</option>
+        </select>
+        <span class="hint">“信号源”指仪器的负载显示设置；输入电压和直流偏置按仪器显示值填写。以上四种组合的电压倍率依次为 1、2、1、0.5。</span>
+      </label>
+
       <label>直流偏置
         <span class="input-unit">
           <input id="dc" type="number" step="any" value="0">
@@ -168,8 +184,10 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
             <th>频率</th>
             <th>输入电压</th>
             <th>相位</th>
-            <th>是否保留</th>
+            <th>是否加入计算</th>
             <th>操作</th>
+            <th>是否另存为实例</th>
+            <th>实例名称</th>
           </tr>
         </thead>
         <tbody id="rows"></tbody>
@@ -192,6 +210,7 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
         <button type="button" data-preset="phase-scan">相位边界扫描</button>
         <button type="button" data-preset="frequency-scan">频率边界扫描</button>
       </div>
+      <div id="customPresetButtons" class="preset-buttons custom-preset-buttons"></div>
 
       <div id="phaseScanConfig" class="scan-config" hidden>
         <label>H3 扫描相位
@@ -241,7 +260,8 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
 
     <div class="hint">
       H1 频率可编辑；H2～Hn 频率只读，并自动等于 n × H1 频率。
-      “是否保留”选“是”时参与全部运算，选“否”时保留参数但不参与波形、有效值、THD和频谱计算。
+      “是否加入计算”选“是”时参与全部运算，选“否”时保留参数但不参与波形、有效值、THD和频谱计算。
+      “是否另存为实例”选“是”时保存当前整张参数表、直流偏置和终端阻抗的快照，选“否”时删除对应实例；修改实例名称会同步更新载入按钮。实例保存在当前浏览器中。
     </div>
   </section>
 
@@ -290,8 +310,8 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
       </div>
 
       <div class="rms-note">
-        <strong>真有效值 True RMS：</strong>包含直流偏置和全部交流分量；
-        <strong>交流有效值 AC RMS：</strong>先去除直流偏置，只计算交流分量。
+        <div><strong>真有效值 True RMS：</strong>包含直流偏置和全部交流分量；</div>
+        <div><strong>交流有效值 AC RMS：</strong>先去除直流偏置，只计算交流分量。</div>
         <div class="equation">True RMS = √(V<sub>DC</sub>² + AC RMS²)。直流偏置为 0 时，两者相等。</div>
       </div>
 
@@ -391,6 +411,8 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
 const NS="http://www.w3.org/2000/svg";
 const rowsEl=document.getElementById("rows");
 const resultRows=document.getElementById("resultRows");
+const CUSTOM_PRESETS_KEY="harmonic-output-calculator-custom-presets";
+const customPresets=readCustomPresets();
 
 const FREQ_UNITS={
   mHz:{factor:1e-3,label:"mHz"},
@@ -680,10 +702,15 @@ function addRow(
   keep="yes",
   rowType="harmonic",
   rowLabel="",
-  keepLocked=false
+  keepLocked=false,
+  rowId="",
+  presetName=""
 ){
   const tr=document.createElement("tr");
   tr.dataset.rowType=rowType;
+  tr.dataset.rowId=rowId||crypto.randomUUID();
+  const savedPreset=customPresets.find(preset=>preset.id===tr.dataset.rowId);
+  const name=savedPreset?savedPreset.title:presetName;
 
   if(rowType==="interference"){
     tr.classList.add("interference-row");
@@ -726,9 +753,28 @@ function addRow(
         <option value="no" ${keep==="no"?"selected":""}>${keepLocked?"否（干扰）":"否"}</option>
       </select>
     </td>
-    <td><button class="${rowType!=="interference"&&n===1?"ghost":"danger"} del" ${rowType!=="interference"&&n===1?"disabled":""}>${rowType!=="interference"&&n===1?"固定":"删除"}</button></td>`;
+    <td><button class="${rowType!=="interference"&&n===1?"ghost":"danger"} del" ${rowType!=="interference"&&n===1?"disabled":""}>${rowType!=="interference"&&n===1?"固定":"删除"}</button></td>
+    <td>
+      <select class="savePreset" aria-label="是否另存为实例">
+        <option value="yes" ${savedPreset?"selected":""}>是</option>
+        <option value="no" ${savedPreset?"":"selected"}>否</option>
+      </select>
+    </td>
+    <td><input class="presetName" type="text" value="${esc(name)}" placeholder="自定义实例名称" aria-label="实例名称"></td>`;
 
   rowsEl.appendChild(tr);
+
+  tr.querySelector(".savePreset").addEventListener("change",()=>{
+    saveRowPreset(tr);
+  });
+  tr.querySelector(".presetName").addEventListener("input",()=>{
+    const preset=customPresets.find(item=>item.id===tr.dataset.rowId);
+    if(preset){
+      preset.title=getRowPresetName(tr);
+      persistCustomPresets();
+      renderCustomPresets();
+    }
+  });
 
   tr.querySelector(".del").onclick=()=>{
     if(
@@ -872,10 +918,97 @@ const PRESET_LIBRARY={
   }
 };
 
-function applyPresetRows(rows){
-  document.getElementById("dc").value="0";
-  document.getElementById("dcUnit").value="V";
-  document.getElementById("dcUnit").dataset.prev="V";
+function readCustomPresets(){
+  try{
+    const presets=JSON.parse(localStorage.getItem(CUSTOM_PRESETS_KEY)||"[]");
+    return Array.isArray(presets)?presets:[];
+  }catch{
+    return [];
+  }
+}
+
+function persistCustomPresets(){
+  try{
+    localStorage.setItem(CUSTOM_PRESETS_KEY,JSON.stringify(customPresets));
+  }catch{
+    document.getElementById("presetDescription").textContent=
+      "浏览器未允许保存本地数据，自定义实例仅在本次页面打开期间有效。";
+  }
+}
+
+function getRowPresetName(tr){
+  return tr.querySelector(".presetName").value.trim()||
+    `自定义实例 H${tr.querySelector(".n").value}`;
+}
+
+function saveRowPreset(tr){
+  const id=tr.dataset.rowId;
+  const index=customPresets.findIndex(preset=>preset.id===id);
+
+  if(tr.querySelector(".savePreset").value==="no"){
+    if(index>=0){
+      customPresets.splice(index,1);
+    }
+  }else{
+    updateAutoFrequencies();
+    tr.querySelector(".presetName").value=getRowPresetName(tr);
+    const preset={
+      id,
+      title:getRowPresetName(tr),
+      dc:document.getElementById("dc").value,
+      dcUnit:document.getElementById("dcUnit").value,
+      termination:document.getElementById("termination").value,
+      rows:[...rowsEl.children].map(row=>({
+        n:Number(row.querySelector(".n").value),
+        frequency:row.querySelector(".f").value,
+        frequencyUnit:row.querySelector(".fUnit").value,
+        amplitude:row.querySelector(".a").value,
+        amplitudeUnit:row.querySelector(".aUnit").value,
+        phase:row.querySelector(".p").value,
+        phaseUnit:row.querySelector(".pUnit").value,
+        keep:row.querySelector(".keep").value,
+        rowType:row.dataset.rowType,
+        rowLabel:row.dataset.rowType==="interference"?row.querySelector(".n").value:"",
+        keepLocked:row.querySelector(".keep").disabled,
+        rowId:row.dataset.rowId,
+        presetName:row.querySelector(".presetName").value
+      }))
+    };
+
+    if(index>=0){
+      customPresets[index]=preset;
+    }else{
+      customPresets.push(preset);
+    }
+  }
+
+  persistCustomPresets();
+  renderCustomPresets();
+}
+
+function renderCustomPresets(){
+  const buttons=document.getElementById("customPresetButtons");
+  buttons.innerHTML="";
+
+  for(const preset of customPresets){
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent=preset.title;
+    button.addEventListener("click",()=>{
+      hideScanConfigs();
+      applyPresetRows(preset.rows,preset.dc,preset.dcUnit,preset.termination||"50");
+      document.getElementById("presetDescription").textContent=
+        `${preset.title}：已载入保存时的整张参数表、直流偏置和终端阻抗。`;
+    });
+    buttons.appendChild(button);
+  }
+}
+
+function applyPresetRows(rows,dc="0",dcUnit="V",termination=document.getElementById("termination").value){
+  document.getElementById("termination").value=termination;
+  document.getElementById("dc").value=dc;
+  document.getElementById("dcUnit").value=dcUnit;
+  document.getElementById("dcUnit").dataset.prev=dcUnit;
   rowsEl.innerHTML="";
 
   for(const row of rows){
@@ -888,9 +1021,11 @@ function applyPresetRows(rows){
       row.phase,
       row.phaseUnit,
       row.keep,
-      "harmonic",
-      "",
-      false
+      row.rowType||"harmonic",
+      row.rowLabel||"",
+      row.keepLocked||false,
+      row.rowId||"",
+      row.presetName||""
     );
   }
 
@@ -957,15 +1092,21 @@ function loadPreset(presetId){
   document.getElementById("presetDescription").textContent=
     `${preset.title}：${preset.description}`;
 }
+function getTerminationFactor(){
+  const termination=document.getElementById("termination").value;
+  return termination==="high-z"?2:termination==="high-z-50"?0.5:1;
+}
+
 function getDc(){
   const value=Number(document.getElementById("dc").value);
   const unit=VOLT_UNITS[document.getElementById("dcUnit").value];
 
-  return Number.isFinite(value)?value*unit.factor:0;
+  return Number.isFinite(value)?value*unit.factor*getTerminationFactor():0;
 }
 
 function getHarmonics(){
   const f1=getH1Frequency();
+  const terminationFactor=getTerminationFactor();
   const list=[];
 
   for(const tr of rowsEl.children){
@@ -991,7 +1132,7 @@ function getHarmonics(){
     list.push({
       n,
       frequency:n*f1,
-      peak:Math.abs(amplitudeValue)*amplitudeUnit.factorToPeak,
+      peak:Math.abs(amplitudeValue)*amplitudeUnit.factorToPeak*terminationFactor,
       phaseRad:phaseInput*phaseUnit.factor
     });
   }
@@ -1097,7 +1238,7 @@ function drawWave(values,min,max,voltUnitKey,periods){
   svg.innerHTML="";
 
   const unit=VOLT_UNITS[voltUnitKey];
-  const W=800,H=280,L=64,R=14,T=16,B=32;
+  const W=800,H=280,L=96,R=24,T=44,B=32;
   const pw=W-L-R;
   const ph=H-T-B;
   const span=max-min||unit.factor;
@@ -1124,7 +1265,7 @@ function drawWave(values,min,max,voltUnitKey,periods){
     );
   }
 
-  text(svg,8,14,unit.label,{"font-size":"11",fill:"#667085"});
+  text(svg,L,20,unit.label,{"font-size":"12",fill:"#667085"});
 
   if(min<=0&&max>=0){
     const y0=T+(max/span)*ph;
@@ -1155,7 +1296,7 @@ function drawSpectrum(harmonics,spectrumVoltUnitKey,axisConfig){
 
   const voltUnit=VOLT_UNITS[spectrumVoltUnitKey];
   const axisUnit=axisConfig.unit;
-  const W=1000,H=340,L=78,R=30,T=28,B=68;
+  const W=1000,H=340,L=96,R=30,T=44,B=68;
   const pw=W-L-R;
   const ph=H-T-B;
 
@@ -1213,8 +1354,8 @@ function drawSpectrum(harmonics,spectrumVoltUnitKey,axisConfig){
     );
   }
 
-  text(svg,10,17,voltUnit.label,{
-    "font-size":"11",
+  text(svg,L,20,voltUnit.label,{
+    "font-size":"12",
     fill:"#667085"
   });
 
@@ -1430,6 +1571,7 @@ function calculate(){
   drawSpectrum(harmonics,spectrumVoltUnitKey,spectrumAxisConfig);
 
   window.lastSummary=[
+    `终端阻抗: ${document.getElementById("termination").selectedOptions[0].textContent}（输入按信号源显示值，电压倍率 ${getTerminationFactor()}）`,
     `一次谐波频率: ${Number.isFinite(f1)?quantity(f1,freqUnitKey,FREQ_UNITS):"—"}`,
     `直流偏置: ${quantity(dc,voltUnitKey,VOLT_UNITS)}`,
     `最大值: ${quantity(sampled.max,voltUnitKey,VOLT_UNITS)}`,
@@ -1507,6 +1649,7 @@ document.getElementById("copy").onclick=async()=>{
 };
 
 document.getElementById("dc").addEventListener("input",calculate);
+document.getElementById("termination").addEventListener("change",calculate);
 document.getElementById("displayVoltUnit").addEventListener("change",calculate);
 document.getElementById("displayFreqUnit").addEventListener("change",calculate);
 document.getElementById("displayPhaseUnit").addEventListener("change",calculate);
@@ -1535,6 +1678,7 @@ dcUnit.addEventListener("change",()=>{
 
 refreshSpectrumXAxisUnits();
 updateWavePeriodControl();
+renderCustomPresets();
 loadPreset("normal");
 </script>
 </body>

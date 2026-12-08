@@ -1,0 +1,83 @@
+--- D114/FFT.c
+
++++ component_major/FFT.c
+
+@@ -2157,34 +2157,53 @@
+
+                                      float32_t *amplitude, float32_t *phase,
+                                      float32_t *residual)
+ {
+-    float32_t cosine[FFT_SIGNAL_COMPONENT_COUNT], sine[FFT_SIGNAL_COMPONENT_COUNT];
+     float32_t mean = 0.0f, energy = 0.0f;
+-    uint16_t n = FFT_PhaseWindow_Result.count * 2U + 1U;
++    uint16_t peak_count = FFT_PhaseWindow_Result.count;
++    uint16_t n = peak_count * 2U + 1U;
+     uint16_t i, p, row, column;
+     for(i = 0U; i < FFT_LEN; i++)
+     {
+-        /* 包含NaN检查，防止无效样本经比较漏过质量门。 */
+         if(!(samples[i] > 2.0f && samples[i] < 3298.0f)) return false;
+         mean += samples[i];
+     }
+     mean /= FFT_LEN;
+     memset(FFT_Fit_Vector, 0, sizeof(FFT_Fit_Vector));
+-    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
+-    {
+-        cosine[p] = 1.0f;
+-        sine[p] = 0.0f;
+-    }
+     for(i = 0U; i < FFT_LEN; i++)
+     {
+         float32_t sample = samples[i] - mean;
+         FFT_Fit_Vector[0] += sample;
+         energy += sample * sample;
+-        for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
+-        {
+-            FFT_Fit_Vector[2U*p+1U] += sample * cosine[p];
+-            FFT_Fit_Vector[2U*p+2U] += sample * sine[p];
+-        }
+-        FFT_PhaseWindow_Step(cosine, sine, i);
++    }
++    /* 每个分量连续处理整块，振荡器与投影和留在局部标量中。
++       每个投影仍按样本顺序累加，旋转公式和每128点归一化保持原样。 */
++    for(p = 0U; p < peak_count; p++)
++    {
++        float32_t cosine = 1.0f, sine = 0.0f;
++        float32_t sum_cos = 0.0f, sum_sin = 0.0f;
++        float32_t cos_step = FFT_PhaseWindowState.cos_step[p];
++        float32_t sin_step = FFT_PhaseWindowState.sin_step[p];
++        for(i = 0U; i < FFT_LEN; i++)
++        {
++            float32_t sample = samples[i] - mean;
++            float32_t next_cos;
++            sum_cos += sample * cosine;
++            sum_sin += sample * sine;
++            next_cos = cosine * cos_step - sine * sin_step;
++            sine = sine * cos_step + cosine * sin_step;
++            cosine = next_cos;
++            if(((i & 0x7FU) == 0x7FU) && (i + 1U < FFT_LEN))
++            {
++                float32_t oscillator_amplitude;
++                arm_sqrt_f32(cosine*cosine+sine*sine, &oscillator_amplitude);
++                if(oscillator_amplitude > 0.0f)
++                {
++                    cosine /= oscillator_amplitude;
++                    sine /= oscillator_amplitude;
++                }
++            }
++        }
++        FFT_Fit_Vector[2U*p+1U] = sum_cos;
++        FFT_Fit_Vector[2U*p+2U] = sum_sin;
+     }
+     for(row = 0U; row < n; row++) FFT_Fit_Vector[row] /= FFT_LEN;
+     for(row = 0U; row < n; row++)
+@@ -2198,7 +2217,7 @@
+
+     for(row = 0U; row < n; row++) energy -= FFT_Fit_Solution[row] * FFT_Fit_Vector[row];
+     if(!(energy >= -mean)) return false;
+     arm_sqrt_f32((energy > 0.0f) ? energy : 0.0f, residual);
+-    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++    for(p = 0U; p < peak_count; p++)
+     {
+         float32_t c = FFT_Fit_Solution[2U*p+1U], s = FFT_Fit_Solution[2U*p+2U];
+         arm_sqrt_f32(c*c+s*s, &amplitude[p]);

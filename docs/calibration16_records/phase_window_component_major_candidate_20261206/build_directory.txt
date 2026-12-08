@@ -1,0 +1,1 @@
+D:\desktop\STM32\HAL\STM32F407VET6\BoardTesting\EIDE\build\BoardTesting\phase_window_component_major_20261206_193244

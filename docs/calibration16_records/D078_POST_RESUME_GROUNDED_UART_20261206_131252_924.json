@@ -1,0 +1,69 @@
+{
+  "point_id": "D078_POST_RESUME_GROUNDED_UART",
+  "port": "COM14",
+  "baud": 921600,
+  "format": "8N1",
+  "started_utc": "2026-12-06T05:12:52.9436638Z",
+  "completed_utc": "2026-12-06T05:12:53.2313980Z",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D078_POST_RESUME_GROUNDED_UART_20261206_131252_924.csv",
+  "accepted_records": 2,
+  "requested_records": 2,
+  "valid_tone_records": 0,
+  "adc_error_records": 0,
+  "saturated_records": 2,
+  "discarded_lines": 0,
+  "error": null,
+  "source_output_enabled": false,
+  "source_settings_confirmed_by_user": true,
+  "reference_plan": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D078_POST_RESUME_GROUNDED_UART_reference_plan.json",
+  "reference": {
+    "point_id": "D078_POST_RESUME_GROUNDED_UART",
+    "status": "confirmed_ready_for_capture",
+    "source_settings_confirmed": true,
+    "source_output_enabled": false,
+    "filter_output_to_PC2_disconnected": true,
+    "PC2_connected_to_board_GND": true,
+    "measurement_mode": 1,
+    "input_load_factor": 1.0,
+    "voltage_scale": 1.0,
+    "requested_raw_records": 2,
+    "dataset_role": "post_D078_resume_running_check_only",
+    "eligible_for_main_calibration_fit": false,
+    "formal_coverage_increment": 0,
+    "record_schema_template_csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D077_CONV_PC2_GROUNDED_NOISE_20261206_130551_421.csv",
+    "parent_diagnostic": "D078_CONV_PC2_GROUNDED_RAW_ADC",
+    "note": "Keep the confirmed D077 grounded wiring. UART read-only check after the approved single halt/read/resume attempt."
+  },
+  "dataset_role": "post_D078_resume_running_check_only",
+  "eligible_for_main_calibration_fit": false,
+  "formal_coverage_increment": 0,
+  "note": "All schema2 CAL rows retained, including valid=0. No-signal phase fields are undefined; this is not a formal calibration/acceptance batch.",
+  "csv_sha256": "c7d4ec6d6d4a9de7fb47e80f0cba3557c06e546a7baa69469bc9798106249e9d",
+  "running_state_verified": true,
+  "parent_diagnostic_summary": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D078_CONV_PC2_GROUNDED_RAW_ADC_20261206_131225_971441_summary.json",
+  "post_resume_check": {
+    "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D078_POST_RESUME_GROUNDED_UART_20261206_131252_924.csv",
+    "csv_sha256": "c7d4ec6d6d4a9de7fb47e80f0cba3557c06e546a7baa69469bc9798106249e9d",
+    "records": 2,
+    "block_sequences": [
+      609062,
+      609156
+    ],
+    "mode": 1,
+    "scaling_factors": [
+      1,
+      1
+    ],
+    "valid_tone_records": 0,
+    "all_component_slots_zero": true,
+    "adc_error_records": 0,
+    "near_rail_flag_records": 2,
+    "observed_adc_ac_rms_mv": [
+      3.105798,
+      3.74917
+    ],
+    "running_verified": true,
+    "formal_coverage_increment": 0,
+    "eligible_for_main_calibration_fit": false
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "point_id": "C025_CONV_H1_H5_PHASE315",
+  "port": "COM14",
+  "baud": 921600,
+  "format": "8N1",
+  "started_utc": "2026-12-05T07:54:49.0930190Z",
+  "completed_utc": "2026-12-05T07:55:24.8585069Z",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C025_CONV_H1_H5_PHASE315_20261205_155449_067.csv",
+  "accepted_records": 32,
+  "usable_records": 32,
+  "requested_usable_records": 32,
+  "discarded_lines": 0,
+  "error": null,
+  "reference_status": "confirmed_by_user_acknowledgment_and_component_check",
+  "dataset_role": "five_component_H1_to_H5_phase_315_degrees_training_candidate",
+  "eligible_for_main_calibration_fit": true,
+  "confirmed_reference": {
+    "source_waveform": "H1 plus H2/H3/H4/H5",
+    "fundamental_hz": 20000,
+    "source_offset_v": 0,
+    "external_interference": false,
+    "source_load_ohm": 50,
+    "impedance_matched": true,
+    "measurement_mode": 1,
+    "analog_chain": [
+      "signal source",
+      "bias module",
+      "filter",
+      "ADC"
+    ],
+    "reference_plane": "signal-source output before bias module and filter",
+    "components": [
+      {
+        "order": 1,
+        "frequency_hz": 20000,
+        "amplitude_mVpp": 80.0,
+        "amplitude_peak_mv": 40.0,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 2,
+        "frequency_hz": 40000,
+        "amplitude_mVpp": 30.0,
+        "amplitude_peak_mv": 15.0,
+        "sine_phase_deg": 315,
+        "relative_phase_deg": 315
+      },
+      {
+        "order": 3,
+        "frequency_hz": 60000,
+        "amplitude_mVpp": 30.0,
+        "amplitude_peak_mv": 15.0,
+        "sine_phase_deg": 315,
+        "relative_phase_deg": 315
+      },
+      {
+        "order": 4,
+        "frequency_hz": 80000,
+        "amplitude_mVpp": 30.0,
+        "amplitude_peak_mv": 15.0,
+        "sine_phase_deg": 315,
+        "relative_phase_deg": 315
+      },
+      {
+        "order": 5,
+        "frequency_hz": 100000,
+        "amplitude_mVpp": 30.0,
+        "amplitude_peak_mv": 15.0,
+        "sine_phase_deg": 315,
+        "relative_phase_deg": 315
+      }
+    ],
+    "expected_input_vpp_mv": 136.67866628441516,
+    "expected_input_ac_rms_mv": 35.35533905932738,
+    "confirmation": "User replied ok to C025: H1 phase0 degrees,H2-H5 phase315 degrees,frequencies and amplitudes unchanged. Each record matches expected frequencies and orders. Amplitude and phase truth comes from acknowledged source settings,not inferred from measured data.",
+    "input_termination_ohm": 51,
+    "input_termination_location": "SMA tee shunt at filter-module input",
+    "termination_confirmation": "User explicitly confirmed the 51-ohm resistor remains at filter input and is firmly connected."
+  },
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C025_CONV_H1_H5_PHASE315_20261205_155449_067_summary.json"
+}

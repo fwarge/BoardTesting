@@ -1,0 +1,52 @@
+{
+  "created_china_standard_time": "2026-12-05T22:43:01.802659+08:00",
+  "snapshot_receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\adc_snapshot_20261205_222518_598075\\receipt.json",
+  "snapshot_frames": 3,
+  "pause_durations_ms": [
+    224,
+    211,
+    202
+  ],
+  "resumed_all": true,
+  "post_resume_uart_records": 2,
+  "post_resume_uart_receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D075_POST_SNAPSHOT_RUNNING_20261205_222633_532.json",
+  "raw_source_reference_note": {
+    "raw_snapshot_receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\adc_snapshot_20261205_222518_598075\\receipt.json",
+    "raw_frames": 3,
+    "reference_status": "diagnostic_only_prior_exact_source_truth_unresolved",
+    "user_followup": "已调好，重新测量",
+    "new_confirmed_retest": "C075R_CONV_H1_H2_H5_H9_H16_F30K_MIXED_LOW",
+    "new_retest_summary": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C075R_CONV_H1_H2_H5_H9_H16_F30K_MIXED_LOW_20261205_223319_080_summary.json",
+    "eligible_for_main_calibration_fit": false,
+    "absolute_acceptance_use": false,
+    "note": "C075R confirms the rechecked setup. Its recovery does not prove the earlier source values, a unique cause of the amplitude shift, or validity of prior raw-frame absolute phase comparisons. Same-sample numeric and residual diagnostics remain usable."
+  },
+  "C075R_summary": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C075R_CONV_H1_H2_H5_H9_H16_F30K_MIXED_LOW_20261205_223319_080_summary.json",
+  "C075R_csv_sha256": "ac3bd4f98ded411d570b13f4d5ded01f4331ef1407bc94ebe6a2d6fa592181e4",
+  "formal_groups": 73,
+  "formal_records": 2336,
+  "previous_C075_retained_and_superseded": true,
+  "phase_target_deg": 1,
+  "phase_target_met": false,
+  "raw_replay_results": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\raw_frame_replay_results.json",
+  "raw_residual_rms_mv": [
+    3.76764012576,
+    3.88573391476,
+    3.18740068899
+  ],
+  "raw_residual_kurtosis": [
+    9.28723846748,
+    9.42144157607,
+    12.2902834005
+  ],
+  "maximum_single_vs_double_phase_difference_deg": 0.00576532604578,
+  "C075R_approximate_unexplained_energy_mean_mv2": 12.470575963826608,
+  "C075R_approximate_unexplained_rms_mv": 3.53137026716636,
+  "limits": "3 prior raw snapshots are diagnostic-only after source recheck. Host RFFT and trig adapters differ from target CMSIS. Similar float/double answers on these samples do not prove target DSP equivalence. Residual energy is not proof of a unique physical source.",
+  "next_diagnostic_reference": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D076_CONV_SOURCE_OFF_NOISE_reference_plan.json",
+  "next_diagnostic_requires_source_off_user_acknowledgment": true,
+  "new_mcu_halt_authorization_remaining": 0,
+  "firmware_changes_or_flash": false,
+  "report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\raw_replay_after_C075R_20261205_224301_793970.md",
+  "report_sha256": "276d1a5b669ec90bd6ffa33c0cf56d379cd552eccd4f7fbb8e07a92d83e4fc39"
+}

@@ -1,0 +1,238 @@
+{
+  "build_hex_sha256": "9d26864ec5e6fcb3678f1e77752db3ad639def9c3cba396af70e56972db4a4c8",
+  "critical": {
+    "ADCs_Frame_Buf": {
+      "address": 268435456,
+      "size": 32768
+    },
+    "ADCs_ActiveBlock": {
+      "address": 536870924,
+      "size": 1
+    },
+    "ADCs_RateChangePending": {
+      "address": 536870926,
+      "size": 1
+    },
+    "ADCs_BufferState": {
+      "address": 536870927,
+      "size": 2
+    },
+    "ADCs_CurrentSampleRate": {
+      "address": 536870948,
+      "size": 4
+    },
+    "ADCs_DMA_Sequence": {
+      "address": 536870972,
+      "size": 4
+    },
+    "ADCs_PendingPrescaler": {
+      "address": 536870976,
+      "size": 4
+    },
+    "ADCs_PendingPeriod": {
+      "address": 536870980,
+      "size": 4
+    },
+    "ADCs_PendingSampleRate": {
+      "address": 536870984,
+      "size": 4
+    },
+    "ADCs_PendingInterleaveDelay": {
+      "address": 536870988,
+      "size": 4
+    },
+    "ADCs_Diagnostic_LastTick": {
+      "address": 536870992,
+      "size": 4
+    },
+    "ADCs_BufferSequence": {
+      "address": 536870996,
+      "size": 8
+    },
+    "ADCs_BufferTimestamp": {
+      "address": 536871004,
+      "size": 8
+    },
+    "ADCs_BufferSampleRate": {
+      "address": 536871012,
+      "size": 8
+    },
+    "ADCs_DMA_Buf": {
+      "address": 536872288,
+      "size": 16384
+    },
+    "FFT_PhaseWindowState": {
+      "address": 536932696,
+      "size": 608
+    },
+    "CurrentMeasurementMode": {
+      "address": 536870912,
+      "size": 1
+    },
+    "ADCs_ConvData_Ready": {
+      "address": 536870925,
+      "size": 1
+    },
+    "ADCs_ConvCpltData_Buf": {
+      "address": 536870932,
+      "size": 4
+    },
+    "ADCs_Data_Ptr": {
+      "address": 536870936,
+      "size": 4
+    },
+    "ADCs_SampleRate_Hz": {
+      "address": 536870940,
+      "size": 4
+    },
+    "ADCs_RequestedSampleRate_Hz": {
+      "address": 536870944,
+      "size": 4
+    },
+    "ADCs_InterleaveDelayCycles": {
+      "address": 536870952,
+      "size": 4
+    },
+    "ADCs_BlockSequence": {
+      "address": 536870956,
+      "size": 4
+    },
+    "ADCs_BlockTimestampCycles": {
+      "address": 536870960,
+      "size": 4
+    },
+    "ADCs_DMA_OverrunCount": {
+      "address": 536870964,
+      "size": 4
+    },
+    "ADCs_ErrorCode": {
+      "address": 536870968,
+      "size": 4
+    },
+    "FFT_50OhmCalibrationFactor": {
+      "address": 536871024,
+      "size": 4
+    },
+    "FFT_PhaseWindow_Result": {
+      "address": 536932520,
+      "size": 176
+    },
+    "ADCs_FFT_Result": {
+      "address": 1073889280,
+      "size": 136
+    }
+  },
+  "changed_existing_RAM_symbols": {
+    "__libspace_start": {
+      "before": {
+        "address": 536961636,
+        "size": 96
+      },
+      "candidate": {
+        "address": 536962420,
+        "size": 96
+      }
+    },
+    "TJC_Display_TxBuffer": {
+      "before": {
+        "address": 536934184,
+        "size": 11000
+      },
+      "candidate": {
+        "address": 536934968,
+        "size": 11000
+      }
+    },
+    "TJC_Display_CurrentFrame": {
+      "before": {
+        "address": 536932648,
+        "size": 768
+      },
+      "candidate": {
+        "address": 536933432,
+        "size": 768
+      }
+    },
+    "TJC_Display_LastFrame": {
+      "before": {
+        "address": 536933416,
+        "size": 768
+      },
+      "candidate": {
+        "address": 536934200,
+        "size": 768
+      }
+    },
+    "TJC_Tx_DMA_Queue": {
+      "before": {
+        "address": 536945252,
+        "size": 16384
+      },
+      "candidate": {
+        "address": 536946036,
+        "size": 16384
+      }
+    },
+    "TJC_Rx_DMA_Buf": {
+      "before": {
+        "address": 536932520,
+        "size": 128
+      },
+      "candidate": {
+        "address": 536933304,
+        "size": 128
+      }
+    },
+    "Stack_Mem": {
+      "before": {
+        "address": 536962248,
+        "size": 1024
+      },
+      "candidate": {
+        "address": 536963032,
+        "size": 1024
+      }
+    },
+    "__initial_sp": {
+      "before": {
+        "address": 536963272,
+        "size": 0
+      },
+      "candidate": {
+        "address": 536964056,
+        "size": 0
+      }
+    },
+    "Heap_Mem": {
+      "before": {
+        "address": 536961736,
+        "size": 512
+      },
+      "candidate": {
+        "address": 536962520,
+        "size": 512
+      }
+    },
+    "TJC_Display_LastHarmonicMagMv": {
+      "before": {
+        "address": 536945184,
+        "size": 68
+      },
+      "candidate": {
+        "address": 536945968,
+        "size": 68
+      }
+    },
+    "__temporary_stack_top$libspace": {
+      "before": {
+        "address": 536961732,
+        "size": 0
+      },
+      "candidate": {
+        "address": 536962516,
+        "size": 0
+      }
+    }
+  },
+  "do_not_reuse_old_fixed_RO_addresses": true
+}

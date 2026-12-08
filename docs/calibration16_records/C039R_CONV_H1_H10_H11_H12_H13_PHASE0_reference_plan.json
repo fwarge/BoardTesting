@@ -1,0 +1,72 @@
+{
+  "point_id": "C039R_CONV_H1_H10_H11_H12_H13_PHASE0",
+  "components": [
+    {
+      "order": 1,
+      "frequency_hz": 20000,
+      "amplitude_mVpp": 80,
+      "amplitude_peak_mv": 40,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 10,
+      "frequency_hz": 200000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 11,
+      "frequency_hz": 220000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 12,
+      "frequency_hz": 240000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 13,
+      "frequency_hz": 260000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    }
+  ],
+  "ideal_total_vpp_mv": 138.22406560010091,
+  "ideal_ac_rms_mv": 35.35533905932738,
+  "minimum_mv": -69.11203280005043,
+  "maximum_mv": 69.11203280005047,
+  "stationary_points_checked": 26,
+  "method": "Bracket all derivative sign changes across16384 intervals, bisect55 times, evaluate all extrema and endpoints.",
+  "measurement_mode": 1,
+  "source_load_ohm": 50,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "source_offset_v": 0,
+  "external_interference": false,
+  "expected_orders": [
+    1,
+    10,
+    11,
+    12,
+    13
+  ],
+  "expected_component_count": 5,
+  "source_waveform": "H1 plus H10/H11/H12/H13 only",
+  "status": "measured_amplitude_restored",
+  "source_settings_confirmed": true,
+  "repeat_of_point": "C039_CONV_H1_H10_H11_H12_H13_PHASE0",
+  "reason": "Repeat identical planned C039 configuration after source amplitudes,50-ohm load display and filter-input51-ohm termination are checked. No phase scan advancement.",
+  "diagnostic_summary": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C039_CONV_H1_H10_H11_H12_H13_PHASE0_20261205_191715_053_summary.json",
+  "confirmed_summary": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C039R_CONV_H1_H10_H11_H12_H13_PHASE0_20261205_192049_214_summary.json"
+}

@@ -1,0 +1,65 @@
+{
+  "point_id": "C061_CONV_H1_H14_H15_H16_F30K_PHASE0",
+  "components": [
+    {
+      "order": 1,
+      "frequency_hz": 30000,
+      "amplitude_mVpp": 80,
+      "amplitude_peak_mv": 40,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 14,
+      "frequency_hz": 420000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 15,
+      "frequency_hz": 450000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 16,
+      "frequency_hz": 480000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    }
+  ],
+  "ideal_total_vpp_mv": 129.98855262942345,
+  "ideal_ac_rms_mv": 33.726843908080106,
+  "minimum_mv": -64.99427631471174,
+  "maximum_mv": 64.99427631471173,
+  "stationary_points_checked": 32,
+  "method": "Bracket all derivative sign changes across16384 intervals, bisect55 times, evaluate all extrema and endpoints.",
+  "status": "measured",
+  "source_settings_confirmed": true,
+  "measurement_mode": 1,
+  "source_load_ohm": 50,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "source_offset_v": 0,
+  "external_interference": false,
+  "expected_orders": [
+    1,
+    14,
+    15,
+    16
+  ],
+  "expected_component_count": 4,
+  "source_waveform": "H1 plus H14/H15/H16 only",
+  "base_frequency_hz": 30000,
+  "coverage_family": "phase_family_frequency_repeat",
+  "expected_fundamental_hz": 30000,
+  "planned_dataset_role": "frequency_repeat_training_candidate",
+  "planned_eligible_for_main_calibration_fit": true,
+  "confirmed_summary": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C061_CONV_H1_H14_H15_H16_F30K_PHASE0_20261205_201022_042_summary.json"
+}

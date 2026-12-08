@@ -1,0 +1,1201 @@
+{
+  "manifest_sha256": "fc941f720cc2ebb1dc1e76fa1bfc83a4eef3d84907de3ec40d376607f7903efb",
+  "frames": 32,
+  "state_bytes": 608,
+  "result_bytes": 176,
+  "max_phase_difference_deg": 0.00903975537,
+  "max_minus_double_phase_deg": 0.00511707398,
+  "max_amplitude_difference_mv": 0.0001039505,
+  "residual_range_mv": [
+    3.02620196,
+    4.54707623
+  ],
+  "rows": [
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.74619412,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 1.52587891e-05,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 7.51320808e-05,
+          "amplitude_difference_mv": -4.19616699e-05,
+          "minus_double_phase_deg": 4.06844778e-05
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00467867958,
+          "amplitude_difference_mv": -7.62939453e-06,
+          "minus_double_phase_deg": 0.00432341968
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00830551003,
+          "amplitude_difference_mv": -9.53674316e-06,
+          "minus_double_phase_deg": 0.00202443725
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 0.000792301943,
+          "amplitude_difference_mv": -9.05990601e-05,
+          "minus_double_phase_deg": -0.00233820081
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.24010181,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 3.6239624e-05,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": -9.13537801e-05,
+          "amplitude_difference_mv": -1.90734863e-06,
+          "minus_double_phase_deg": 0.000180303634
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00429448144,
+          "amplitude_difference_mv": 2.38418579e-05,
+          "minus_double_phase_deg": 0.00469296987
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00760712319,
+          "amplitude_difference_mv": -1.23977661e-05,
+          "minus_double_phase_deg": 0.0025972354
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": -0.000580566079,
+          "amplitude_difference_mv": -6.86645508e-05,
+          "minus_double_phase_deg": -0.0013836832
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.29529428,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 6.67572021e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 0.000218566053,
+          "amplitude_difference_mv": 3.6239624e-05,
+          "minus_double_phase_deg": 0.000213259277
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00459671731,
+          "amplitude_difference_mv": -1.14440918e-05,
+          "minus_double_phase_deg": 0.00447138878
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00831404777,
+          "amplitude_difference_mv": -2.38418579e-05,
+          "minus_double_phase_deg": 0.00227607785
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 0.000587396269,
+          "amplitude_difference_mv": -8.96453857e-05,
+          "minus_double_phase_deg": -0.00191068756
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.71494484,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": -7.62939453e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 0.000170754729,
+          "amplitude_difference_mv": 3.05175781e-05,
+          "minus_double_phase_deg": 6.37734048e-05
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00447035881,
+          "amplitude_difference_mv": 6.67572021e-06,
+          "minus_double_phase_deg": 0.00415393461
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.0079759534,
+          "amplitude_difference_mv": -9.53674316e-07,
+          "minus_double_phase_deg": 0.00163538689
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 0.000225396243,
+          "amplitude_difference_mv": -4.10079956e-05,
+          "minus_double_phase_deg": -0.00285308454
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.94373035,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": -1.23977661e-05,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 1.62216993e-05,
+          "amplitude_difference_mv": 3.05175781e-05,
+          "minus_double_phase_deg": 0.000278465704
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00422105691,
+          "amplitude_difference_mv": -4.00543213e-05,
+          "minus_double_phase_deg": 0.00483265747
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00764981187,
+          "amplitude_difference_mv": -7.62939453e-06,
+          "minus_double_phase_deg": 0.00274011192
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": -0.000478113242,
+          "amplitude_difference_mv": -9.72747803e-05,
+          "minus_double_phase_deg": -0.000981155235
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.92881131,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": -9.53674316e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 0.000259547189,
+          "amplitude_difference_mv": 7.62939453e-06,
+          "minus_double_phase_deg": 0.00012434745
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00486309469,
+          "amplitude_difference_mv": 3.81469727e-06,
+          "minus_double_phase_deg": 0.00454913655
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00883826479,
+          "amplitude_difference_mv": 3.71932983e-05,
+          "minus_double_phase_deg": 0.00222905762
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 0.00136603783,
+          "amplitude_difference_mv": -4.48226929e-05,
+          "minus_double_phase_deg": -0.00225349438
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.54864597,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 1.33514404e-05,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 9.22075538e-05,
+          "amplitude_difference_mv": -5.34057617e-05,
+          "minus_double_phase_deg": -6.48941432e-06
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00441400975,
+          "amplitude_difference_mv": 3.52859497e-05,
+          "minus_double_phase_deg": 0.00417914565
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00787691566,
+          "amplitude_difference_mv": 1.33514404e-05,
+          "minus_double_phase_deg": 0.00144482571
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 3.75660404e-05,
+          "amplitude_difference_mv": -8.48770142e-05,
+          "minus_double_phase_deg": -0.00327714831
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.47918868,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": -9.53674316e-07,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": -7.17169863e-05,
+          "amplitude_difference_mv": 1.33514404e-05,
+          "minus_double_phase_deg": 0.000293803379
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00402639652,
+          "amplitude_difference_mv": 2.19345093e-05,
+          "minus_double_phase_deg": 0.00491051353
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00719560429,
+          "amplitude_difference_mv": -2.86102295e-06,
+          "minus_double_phase_deg": 0.00280991643
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": -0.00110649065,
+          "amplitude_difference_mv": -6.77108765e-05,
+          "minus_double_phase_deg": -0.000704732566
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 4.03831053,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": -1.23977661e-05,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 8.19622701e-05,
+          "amplitude_difference_mv": -7.43865967e-05,
+          "minus_double_phase_deg": 2.39908572e-05
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00447548145,
+          "amplitude_difference_mv": -2.0980835e-05,
+          "minus_double_phase_deg": 0.00426574711
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00809548171,
+          "amplitude_difference_mv": 1.90734863e-06,
+          "minus_double_phase_deg": 0.00183709618
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 0.000326141533,
+          "amplitude_difference_mv": -4.86373901e-05,
+          "minus_double_phase_deg": -0.00254277853
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 4.24999475,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": -2.86102295e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": -0.000136603783,
+          "amplitude_difference_mv": -5.53131104e-05,
+          "minus_double_phase_deg": 0.000192819745
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.0040981135,
+          "amplitude_difference_mv": -1.14440918e-05,
+          "minus_double_phase_deg": 0.00494212634
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00745856657,
+          "amplitude_difference_mv": -9.53674316e-06,
+          "minus_double_phase_deg": 0.00268269151
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": -0.00090158497,
+          "amplitude_difference_mv": -0.0001039505,
+          "minus_double_phase_deg": -0.00120232151
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.66564822,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": -1.33514404e-05,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": -2.73207567e-05,
+          "amplitude_difference_mv": 4.00543213e-05,
+          "minus_double_phase_deg": 9.88033094e-06
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00441400975,
+          "amplitude_difference_mv": -2.86102295e-06,
+          "minus_double_phase_deg": 0.00445589871
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.0080083968,
+          "amplitude_difference_mv": 1.52587891e-05,
+          "minus_double_phase_deg": 0.0021186284
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 0.000259547189,
+          "amplitude_difference_mv": -9.3460083e-05,
+          "minus_double_phase_deg": -0.00212173648
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 4.43619728,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 8.58306885e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 1.53679256e-05,
+          "amplitude_difference_mv": 5.7220459e-05,
+          "minus_double_phase_deg": 0.000367698777
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.0041954437,
+          "amplitude_difference_mv": 1.52587891e-05,
+          "minus_double_phase_deg": 0.0050808475
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00755760432,
+          "amplitude_difference_mv": -1.43051147e-05,
+          "minus_double_phase_deg": 0.00304612798
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": -0.000628377404,
+          "amplitude_difference_mv": -7.43865967e-05,
+          "minus_double_phase_deg": -0.000268176703
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.47838736,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 1.90734863e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 0.000198075486,
+          "amplitude_difference_mv": -2.67028809e-05,
+          "minus_double_phase_deg": 5.39580059e-05
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00447377391,
+          "amplitude_difference_mv": 2.76565552e-05,
+          "minus_double_phase_deg": 0.00429396168
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00809718926,
+          "amplitude_difference_mv": -1.52587891e-05,
+          "minus_double_phase_deg": 0.001697381
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 0.000150264162,
+          "amplitude_difference_mv": -7.62939453e-05,
+          "minus_double_phase_deg": -0.00319429257
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.83942246,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": -4.76837158e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 0.000191245297,
+          "amplitude_difference_mv": 2.67028809e-05,
+          "minus_double_phase_deg": 0.000423121211
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00446011353,
+          "amplitude_difference_mv": 1.43051147e-05,
+          "minus_double_phase_deg": 0.00511707398
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.0080732836,
+          "amplitude_difference_mv": -1.52587891e-05,
+          "minus_double_phase_deg": 0.00318724981
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 0.000452500032,
+          "amplitude_difference_mv": -7.72476196e-05,
+          "minus_double_phase_deg": -3.19460306e-05
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.22938561,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": -7.62939453e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 6.14717026e-05,
+          "amplitude_difference_mv": -2.0980835e-05,
+          "minus_double_phase_deg": 8.803116e-05
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00440547201,
+          "amplitude_difference_mv": 3.81469727e-06,
+          "minus_double_phase_deg": 0.00444158234
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00796400057,
+          "amplitude_difference_mv": 4.76837158e-06,
+          "minus_double_phase_deg": 0.00199176898
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 0.000263816057,
+          "amplitude_difference_mv": -9.91821289e-05,
+          "minus_double_phase_deg": -0.00216902749
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.02620196,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": -5.7220459e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": -6.83018917e-05,
+          "amplitude_difference_mv": -1.33514404e-05,
+          "minus_double_phase_deg": 2.42281942e-05
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00437815126,
+          "amplitude_difference_mv": -2.86102295e-05,
+          "minus_double_phase_deg": 0.00449883381
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00786154773,
+          "amplitude_difference_mv": 1.71661377e-05,
+          "minus_double_phase_deg": 0.00212988174
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": -0.000136603783,
+          "amplitude_difference_mv": -7.05718994e-05,
+          "minus_double_phase_deg": -0.00213491764
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.55736184,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 1.23977661e-05,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": -0.000136603783,
+          "amplitude_difference_mv": 1.52587891e-05,
+          "minus_double_phase_deg": 0.000217085119
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.0039751701,
+          "amplitude_difference_mv": -2.38418579e-05,
+          "minus_double_phase_deg": 0.00484669366
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00700777409,
+          "amplitude_difference_mv": -1.23977661e-05,
+          "minus_double_phase_deg": 0.00252469281
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": -0.001516302,
+          "amplitude_difference_mv": -4.19616699e-05,
+          "minus_double_phase_deg": -0.0012546116
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.49808693,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 5.7220459e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": -7.85471755e-05,
+          "amplitude_difference_mv": -1.52587891e-05,
+          "minus_double_phase_deg": -1.61252343e-05
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00420056634,
+          "amplitude_difference_mv": -2.86102295e-06,
+          "minus_double_phase_deg": 0.00460854621
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00767030244,
+          "amplitude_difference_mv": -3.81469727e-06,
+          "minus_double_phase_deg": 0.0021204833
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": -0.000136603784,
+          "amplitude_difference_mv": -9.82284546e-05,
+          "minus_double_phase_deg": -0.00181012769
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.93050098,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 3.81469727e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": -0.00016392454,
+          "amplitude_difference_mv": 4.57763672e-05,
+          "minus_double_phase_deg": -1.78155054e-05
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00421422672,
+          "amplitude_difference_mv": -9.53674316e-07,
+          "minus_double_phase_deg": 0.00436460191
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00756101941,
+          "amplitude_difference_mv": 4.76837158e-06,
+          "minus_double_phase_deg": 0.00194889478
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": -0.000560075512,
+          "amplitude_difference_mv": -6.10351563e-05,
+          "minus_double_phase_deg": -0.00244928485
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.5713284,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": -9.53674316e-07,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": -9.56226484e-05,
+          "amplitude_difference_mv": 1.14440918e-05,
+          "minus_double_phase_deg": 4.60364233e-05
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00438498145,
+          "amplitude_difference_mv": 8.58306885e-06,
+          "minus_double_phase_deg": 0.00445139679
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00780007603,
+          "amplitude_difference_mv": 9.53674316e-06,
+          "minus_double_phase_deg": 0.00207032784
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": -0.00016392454,
+          "amplitude_difference_mv": -6.86645508e-05,
+          "minus_double_phase_deg": -0.00224943322
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.41685128,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 7.62939453e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": -6.48867972e-05,
+          "amplitude_difference_mv": -4.00543213e-05,
+          "minus_double_phase_deg": 0.000269212311
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00427569842,
+          "amplitude_difference_mv": 1.8119812e-05,
+          "minus_double_phase_deg": 0.004980633
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00758150998,
+          "amplitude_difference_mv": 2.28881836e-05,
+          "minus_double_phase_deg": 0.0028258961
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": -0.000505433999,
+          "amplitude_difference_mv": -3.9100647e-05,
+          "minus_double_phase_deg": -0.000770871903
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.63632441,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 3.81469727e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": -5.29339661e-05,
+          "amplitude_difference_mv": -2.86102295e-05,
+          "minus_double_phase_deg": 4.15800149e-05
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00436022201,
+          "amplitude_difference_mv": 2.86102295e-06,
+          "minus_double_phase_deg": 0.00451860463
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00786752415,
+          "amplitude_difference_mv": 2.86102295e-06,
+          "minus_double_phase_deg": 0.00205520259
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": -3.41509458e-05,
+          "amplitude_difference_mv": -5.24520874e-05,
+          "minus_double_phase_deg": -0.00224818975
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.58445954,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 2.86102295e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": -9.56226484e-05,
+          "amplitude_difference_mv": -8.39233398e-05,
+          "minus_double_phase_deg": 0.000123506572
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00434400031,
+          "amplitude_difference_mv": -2.86102295e-06,
+          "minus_double_phase_deg": 0.00478461218
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00784788736,
+          "amplitude_difference_mv": -3.81469727e-06,
+          "minus_double_phase_deg": 0.00257550036
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 1.36603783e-05,
+          "amplitude_difference_mv": -4.95910645e-05,
+          "minus_double_phase_deg": -0.00118317956
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 4.03623104,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 5.7220459e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": -2.04905675e-05,
+          "amplitude_difference_mv": 1.90734863e-06,
+          "minus_double_phase_deg": 8.47013102e-05
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00426886823,
+          "amplitude_difference_mv": 3.43322754e-05,
+          "minus_double_phase_deg": 0.00464918415
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00760370809,
+          "amplitude_difference_mv": -8.58306885e-06,
+          "minus_double_phase_deg": 0.00218970588
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": -0.000560075512,
+          "amplitude_difference_mv": -8.96453857e-05,
+          "minus_double_phase_deg": -0.00195058627
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.5402534,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 3.81469727e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": -0.000141726425,
+          "amplitude_difference_mv": -1.14440918e-05,
+          "minus_double_phase_deg": 0.000191106179
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00407079275,
+          "amplitude_difference_mv": -2.67028809e-05,
+          "minus_double_phase_deg": 0.00489923945
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00709656655,
+          "amplitude_difference_mv": -3.05175781e-05,
+          "minus_double_phase_deg": 0.00251026173
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": -0.00137969821,
+          "amplitude_difference_mv": -7.2479248e-05,
+          "minus_double_phase_deg": -0.00148779306
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 4.54707623,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 1.90734863e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 0.000362000026,
+          "amplitude_difference_mv": -5.7220459e-05,
+          "minus_double_phase_deg": 0.000313901051
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.0051089815,
+          "amplitude_difference_mv": 9.53674316e-07,
+          "minus_double_phase_deg": 0.00510816861
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00903975537,
+          "amplitude_difference_mv": -1.04904175e-05,
+          "minus_double_phase_deg": 0.00295221386
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 0.00210369826,
+          "amplitude_difference_mv": -7.15255737e-05,
+          "minus_double_phase_deg": -0.000531042566
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.12763309,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": -1.8119812e-05,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 9.56226484e-05,
+          "amplitude_difference_mv": 4.00543213e-05,
+          "minus_double_phase_deg": 4.87648084e-05
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00469233996,
+          "amplitude_difference_mv": -1.04904175e-05,
+          "minus_double_phase_deg": 0.00457639757
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00846260438,
+          "amplitude_difference_mv": 1.90734863e-06,
+          "minus_double_phase_deg": 0.00195129997
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 0.00103477366,
+          "amplitude_difference_mv": -4.29153442e-05,
+          "minus_double_phase_deg": -0.00214820644
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.66034317,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": -1.33514404e-05,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 1.36603784e-05,
+          "amplitude_difference_mv": 4.76837158e-05,
+          "minus_double_phase_deg": 8.70865396e-05
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00456854278,
+          "amplitude_difference_mv": 0,
+          "minus_double_phase_deg": 0.00463211517
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00826623644,
+          "amplitude_difference_mv": 1.33514404e-05,
+          "minus_double_phase_deg": 0.00238413814
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 0.000648867971,
+          "amplitude_difference_mv": -8.01086426e-05,
+          "minus_double_phase_deg": -0.00170622896
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 4.05520868,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 7.62939453e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": -6.65943444e-05,
+          "amplitude_difference_mv": 1.90734863e-06,
+          "minus_double_phase_deg": 0.000261547636
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00392565123,
+          "amplitude_difference_mv": -2.38418579e-05,
+          "minus_double_phase_deg": 0.00488656665
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00713413259,
+          "amplitude_difference_mv": -5.7220459e-06,
+          "minus_double_phase_deg": 0.00272677251
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": -0.00114747178,
+          "amplitude_difference_mv": -2.95639038e-05,
+          "minus_double_phase_deg": -0.000788919188
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.74333715,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 2.86102295e-06,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 0.000177584918,
+          "amplitude_difference_mv": 2.86102295e-05,
+          "minus_double_phase_deg": 0.000199777912
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00476747204,
+          "amplitude_difference_mv": -6.67572021e-06,
+          "minus_double_phase_deg": 0.00454153426
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00860603835,
+          "amplitude_difference_mv": -9.53674316e-06,
+          "minus_double_phase_deg": 0.00250990428
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 0.00124309443,
+          "amplitude_difference_mv": -7.5340271e-05,
+          "minus_double_phase_deg": -0.00148924193
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 3.32270932,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 1.04904175e-05,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 0.000198075486,
+          "amplitude_difference_mv": -9.53674316e-06,
+          "minus_double_phase_deg": 4.10660189e-05
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.00457964184,
+          "amplitude_difference_mv": 8.58306885e-06,
+          "minus_double_phase_deg": 0.00429888622
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00829867984,
+          "amplitude_difference_mv": -2.0980835e-05,
+          "minus_double_phase_deg": 0.00166787815
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 0.000628377404,
+          "amplitude_difference_mv": -7.2479248e-05,
+          "minus_double_phase_deg": -0.0031229367
+        }
+      ]
+    },
+    {
+      "state_bytes": 608,
+      "result_bytes": 176,
+      "residual_mv": 4.25683022,
+      "components": [
+        {
+          "h": 1,
+          "phase_difference_deg": 0,
+          "amplitude_difference_mv": 1.52587891e-05,
+          "minus_double_phase_deg": 0
+        },
+        {
+          "h": 2,
+          "phase_difference_deg": 5.12264188e-05,
+          "amplitude_difference_mv": -5.7220459e-06,
+          "minus_double_phase_deg": 6.0634208e-05
+        },
+        {
+          "h": 5,
+          "phase_difference_deg": 0.0046359909,
+          "amplitude_difference_mv": -5.7220459e-06,
+          "minus_double_phase_deg": 0.00450538333
+        },
+        {
+          "h": 9,
+          "phase_difference_deg": 0.00827989682,
+          "amplitude_difference_mv": -7.62939453e-06,
+          "minus_double_phase_deg": 0.00217139401
+        },
+        {
+          "h": 16,
+          "phase_difference_deg": 0.000778641565,
+          "amplitude_difference_mv": -7.15255737e-05,
+          "minus_double_phase_deg": -0.00178206804
+        }
+      ]
+    }
+  ],
+  "formal_acceptance": false,
+  "note": "32个不连续历史诊断块仅作数值回放，不拼接或复制成256块真实测量窗口。"
+}

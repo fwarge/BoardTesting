@@ -1,0 +1,58 @@
+{
+  "point_id": "C011_CONV_LOW50_H1H2",
+  "port": "COM14",
+  "baud": 921600,
+  "format": "8N1",
+  "started_utc": "2026-12-05T06:50:11.6475433Z",
+  "completed_utc": "2026-12-05T06:50:30.9892085Z",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C011_CONV_LOW50_H1H2_20261205_145011_629.csv",
+  "accepted_records": 32,
+  "usable_records": 32,
+  "requested_usable_records": 32,
+  "discarded_lines": 0,
+  "error": null,
+  "reference_status": "confirmed_by_user_acknowledgment_and_component_check",
+  "dataset_role": "low_frequency_total50mVpp_boundary_amplitude_phase_training_candidate",
+  "eligible_for_main_calibration_fit": true,
+  "confirmed_reference": {
+    "source_waveform": "H1 plus H2 only",
+    "fundamental_hz": 10000,
+    "source_offset_v": 0,
+    "external_interference": false,
+    "source_load_ohm": 50,
+    "impedance_matched": true,
+    "measurement_mode": 1,
+    "analog_chain": [
+      "signal source",
+      "bias module",
+      "filter",
+      "ADC"
+    ],
+    "reference_plane": "signal-source output before bias module and filter",
+    "components": [
+      {
+        "order": 1,
+        "frequency_hz": 10000,
+        "amplitude_mVpp": 50,
+        "amplitude_peak_mv": 25,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 2,
+        "frequency_hz": 20000,
+        "amplitude_mVpp": 10,
+        "amplitude_peak_mv": 5,
+        "sine_phase_deg": 90,
+        "relative_phase_deg": 90
+      }
+    ],
+    "expected_input_vpp_mv": 50,
+    "expected_input_ac_rms_mv": 18.027756377319946,
+    "confirmation": "User replied ok to C011; every frame independently matches H1/H2 and expected fundamental. 51-ohm filter-input termination stays fixed.",
+    "input_termination_ohm": 51,
+    "input_termination_location": "SMA tee shunt at filter-module input",
+    "termination_confirmation": "User explicitly confirmed the 51-ohm resistor remains at filter input and is now firmly connected."
+  },
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C011_CONV_LOW50_H1H2_20261205_145011_629_summary.json"
+}

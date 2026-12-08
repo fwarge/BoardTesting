@@ -1,0 +1,33 @@
+{
+  "total_window_outcomes": 32,
+  "valid_windows": 0,
+  "invalid_windows": 32,
+  "all_outcomes_retained": true,
+  "max_absolute_phase_error_deg": {},
+  "phase_pass_32_windows": false,
+  "formal_coverage_increment": 0,
+  "eligible_for_main_calibration_fit": false,
+  "note": "仅判断本批相位；不代替原始CAL幅度/频率验收，不重新标记历史批次。",
+  "record_metadata": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D114_PHASE_WINDOW_CANDIDATE_C082_20261206_192835_086.json",
+  "csv_sha256": "3ab494b77d9774a78e68eae6d0dbbc6f5dc1cb37ac8db9106f692e877cd12d2c",
+  "flags_counts": {
+    "288": 32
+  },
+  "block_range": [
+    187,
+    188
+  ],
+  "elapsed_ms_range": [
+    2002,
+    2004
+  ],
+  "max_fast_processing_cycles": 1640431,
+  "max_fast_processing_ms": 9.764470238095239,
+  "response_pass": false,
+  "overall_pass": false,
+  "timing_failure_proven": true,
+  "phase_precision_acceptance_performed": false,
+  "diagnostic_only": true,
+  "256_blocks_at_slowest_observed_block_ms_estimate": 2499.704380952381,
+  "estimate_is_not_a_proven_lower_bound": true
+}

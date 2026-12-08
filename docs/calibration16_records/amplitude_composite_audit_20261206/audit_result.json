@@ -1,0 +1,1501 @@
+{
+  "fit_sha256": "604545f9faecdd27e8d3c4add567aa389a628b24fba037480ddf8926476208c9",
+  "fit_not_updated": true,
+  "diagnostics_used_for_fitting": false,
+  "original_training_configurations": 98,
+  "diagnostic_batches": 7,
+  "total_reconstructed_frames": 3360,
+  "new_phase_macros_used_for_both_models": true,
+  "frozen_amplitude_model": "frequency_cubic",
+  "frozen_amplitude_coefficients": [
+    0.005155355813579866,
+    0.09391582078032526,
+    -0.11151379656112519,
+    0.08498385087807012
+  ],
+  "frame_acceptance_unchanged": true,
+  "results": [
+    {
+      "point_id": "C003_CONV_H1H2",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9951020000000028,
+          "rms_max_error_mv": 0.3710293293195406
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7101750000000067,
+          "rms_max_error_mv": 0.2665066293195437
+        }
+      }
+    },
+    {
+      "point_id": "C004_CONV_H1H2",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5538480000000021,
+          "rms_max_error_mv": 0.22015812931954315
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.40939299999999434,
+          "rms_max_error_mv": 0.1512980706804541
+        }
+      }
+    },
+    {
+      "point_id": "C005_CONV_H1H2",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9072720000000061,
+          "rms_max_error_mv": 0.34513522931954554
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6781160000000028,
+          "rms_max_error_mv": 0.25901842931954633
+        }
+      }
+    },
+    {
+      "point_id": "C006_CONV_H1H2",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.37882199999999955,
+          "rms_max_error_mv": 0.16687442931954166
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.4014590000000027,
+          "rms_max_error_mv": 0.09335657068045577
+        }
+      }
+    },
+    {
+      "point_id": "C007_CONV_H1H2",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.4046170000000018,
+          "rms_max_error_mv": 0.16820952931954025
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6334530000000029,
+          "rms_max_error_mv": 0.20428417068045945
+        }
+      }
+    },
+    {
+      "point_id": "C008_CONV_H1H2",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.3996889999999951,
+          "rms_max_error_mv": 0.17194412931954162
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5095830000000063,
+          "rms_max_error_mv": 0.17362927068045764
+        }
+      }
+    },
+    {
+      "point_id": "C009_CONV_H1H2",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6857300000000066,
+          "rms_max_error_mv": 0.26959272931954104
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5200200000000024,
+          "rms_max_error_mv": 0.12041142931954596
+        }
+      }
+    },
+    {
+      "point_id": "C010_CONV_H1H2",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7948379999999986,
+          "rms_max_error_mv": 0.30553862931954257
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.3552320000000009,
+          "rms_max_error_mv": 0.15308812931954208
+        }
+      }
+    },
+    {
+      "point_id": "C011_CONV_LOW50_H1H2",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5231094000000027,
+          "rms_max_error_mv": 0.16503462268005364
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.673870100000002,
+          "rms_max_error_mv": 0.2191289226800528
+        }
+      }
+    },
+    {
+      "point_id": "C012_CONV_HIGH250_H1H2",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.5386959999999874,
+          "rms_max_error_mv": 0.5580704865997319
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7870179999999891,
+          "rms_max_error_mv": 0.2879746865997248
+        }
+      }
+    },
+    {
+      "point_id": "C013_CONV_HIGH250_MID_H1H2",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.6502690000000086,
+          "rms_max_error_mv": 0.5939820865997234
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.116378999999995,
+          "rms_max_error_mv": 0.40447558659973026
+        }
+      }
+    },
+    {
+      "point_id": "C014_CONV_HIGH250_HIGH_H1H2",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 2.5507969999999887,
+          "rms_max_error_mv": 0.9172547865997274
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.5670470000000023,
+          "rms_max_error_mv": 0.5529206865997338
+        }
+      }
+    },
+    {
+      "point_id": "C015_CONV_LOW50_HIGH_H1H2",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.39070130000000347,
+          "rms_max_error_mv": 0.1487039226800526
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.47393799999999686,
+          "rms_max_error_mv": 0.17872552268005393
+        }
+      }
+    },
+    {
+      "point_id": "C016_CONV_LOW50_MID_H1H2",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5532455000000027,
+          "rms_max_error_mv": 0.20121322268005315
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6313553000000027,
+          "rms_max_error_mv": 0.2282308226800538
+        }
+      }
+    },
+    {
+      "point_id": "C017R_CONV_H1_H5_PHASE0",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.2482929535217409,
+          "rms_max_error_mv": 0.3495521593273807
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9667829535217436,
+          "rms_max_error_mv": 0.2644157593273775
+        }
+      }
+    },
+    {
+      "point_id": "C018_CONV_H1_H5_PHASE1",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.2664633654233057,
+          "rms_max_error_mv": 0.3257789593273799
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9847553654232968,
+          "rms_max_error_mv": 0.24051285932737443
+        }
+      }
+    },
+    {
+      "point_id": "C019_CONV_H1_H5_PHASE45",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.4606792844151073,
+          "rms_max_error_mv": 0.38008495932737674
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.1875162844150964,
+          "rms_max_error_mv": 0.29502865932737876
+        }
+      }
+    },
+    {
+      "point_id": "C020_CONV_H1_H5_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.19257804727269,
+          "rms_max_error_mv": 0.32914735932737926
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.941250047272689,
+          "rms_max_error_mv": 0.24394225932737612
+        }
+      }
+    },
+    {
+      "point_id": "C021_CONV_H1_H5_PHASE135",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.005990639437016,
+          "rms_max_error_mv": 0.27022175932737724
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7896126394370242,
+          "rms_max_error_mv": 0.18488695932737897
+        }
+      }
+    },
+    {
+      "point_id": "C022_CONV_H1_H5_PHASE180",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.820916430025818,
+          "rms_max_error_mv": 0.2671279593273752
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5764774300258182,
+          "rms_max_error_mv": 0.18179705932737988
+        }
+      }
+    },
+    {
+      "point_id": "C023_CONV_H1_H5_PHASE225",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9567956394369901,
+          "rms_max_error_mv": 0.2892951593273807
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7401666394369926,
+          "rms_max_error_mv": 0.2039604593273765
+        }
+      }
+    },
+    {
+      "point_id": "C024_CONV_H1_H5_PHASE270",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.0816540472726643,
+          "rms_max_error_mv": 0.28586195932737724
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8301820472726575,
+          "rms_max_error_mv": 0.20053865932737835
+        }
+      }
+    },
+    {
+      "point_id": "C025_CONV_H1_H5_PHASE315",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.2917792844151563,
+          "rms_max_error_mv": 0.3648834593273804
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.0179912844151602,
+          "rms_max_error_mv": 0.27984235932737533
+        }
+      }
+    },
+    {
+      "point_id": "C026_CONV_H1_H5_PHASE359",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.332885365423266,
+          "rms_max_error_mv": 0.3460540593273791
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.0514823654232828,
+          "rms_max_error_mv": 0.26087185932738066
+        }
+      }
+    },
+    {
+      "point_id": "C028R_CONV_H1_H6_H7_H8_H9_PHASE0_STABILITY",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.275019103041842,
+          "rms_max_error_mv": 0.37971875932737476
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.1276501030418444,
+          "rms_max_error_mv": 0.30601505932737894
+        }
+      }
+    },
+    {
+      "point_id": "C029_CONV_H1_H6_H7_H8_H9_PHASE1",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.1109290805515002,
+          "rms_max_error_mv": 0.2830429593273749
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9632550805515052,
+          "rms_max_error_mv": 0.20903775932738
+        }
+      }
+    },
+    {
+      "point_id": "C030_CONV_H1_H6_H7_H8_H9_PHASE45",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8262353359164933,
+          "rms_max_error_mv": 0.2765388593273741
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6791253359164955,
+          "rms_max_error_mv": 0.20264435932737968
+        }
+      }
+    },
+    {
+      "point_id": "C031_CONV_H1_H6_H7_H8_H9_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8649847072961165,
+          "rms_max_error_mv": 0.27462005932737554
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6602577072961253,
+          "rms_max_error_mv": 0.20085145932737447
+        }
+      }
+    },
+    {
+      "point_id": "C032_CONV_H1_H6_H7_H8_H9_PHASE135",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.0158639537451108,
+          "rms_max_error_mv": 0.25667955932738096
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8077639537451091,
+          "rms_max_error_mv": 0.1826438593273778
+        }
+      }
+    },
+    {
+      "point_id": "C033_CONV_H1_H6_H7_H8_H9_PHASE180",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.1495649926336284,
+          "rms_max_error_mv": 0.2995529593273787
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.94038299263363,
+          "rms_max_error_mv": 0.22575755932737707
+        }
+      }
+    },
+    {
+      "point_id": "C034_CONV_H1_H6_H7_H8_H9_PHASE225",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.965005953744992,
+          "rms_max_error_mv": 0.285152459327378
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7567689537449951,
+          "rms_max_error_mv": 0.21130375932737877
+        }
+      }
+    },
+    {
+      "point_id": "C035_CONV_H1_H6_H7_H8_H9_PHASE270",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8819367072962336,
+          "rms_max_error_mv": 0.26698685932737476
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6773477072962351,
+          "rms_max_error_mv": 0.1930503593273798
+        }
+      }
+    },
+    {
+      "point_id": "C036_CONV_H1_H6_H7_H8_H9_PHASE315",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.935076335916591,
+          "rms_max_error_mv": 0.26789855932737794
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7879203359165956,
+          "rms_max_error_mv": 0.1939811593273788
+        }
+      }
+    },
+    {
+      "point_id": "C037_CONV_H1_H6_H7_H8_H9_PHASE359",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.931730080551489,
+          "rms_max_error_mv": 0.297069559327376
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7838420805514943,
+          "rms_max_error_mv": 0.22318265932737802
+        }
+      }
+    },
+    {
+      "point_id": "C039R_CONV_H1_H10_H11_H12_H13_PHASE0",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.938268600100912,
+          "rms_max_error_mv": 0.24438855932737624
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7363646001009272,
+          "rms_max_error_mv": 0.17230225932737397
+        }
+      }
+    },
+    {
+      "point_id": "C040_CONV_H1_H10_H11_H12_H13_PHASE1",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9711816222733489,
+          "rms_max_error_mv": 0.2767677593273774
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7693836222733523,
+          "rms_max_error_mv": 0.20487215932737968
+        }
+      }
+    },
+    {
+      "point_id": "C041_CONV_H1_H10_H11_H12_H13_PHASE45",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8501101092109877,
+          "rms_max_error_mv": 0.25527195932738067
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6485421092110073,
+          "rms_max_error_mv": 0.1833114593273777
+        }
+      }
+    },
+    {
+      "point_id": "C042_CONV_H1_H10_H11_H12_H13_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7452511940216766,
+          "rms_max_error_mv": 0.2523880593273802
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5818141940216606,
+          "rms_max_error_mv": 0.18039705932737604
+        }
+      }
+    },
+    {
+      "point_id": "C043_CONV_H1_H10_H11_H12_H13_PHASE135",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9811107405071198,
+          "rms_max_error_mv": 0.3057556593273745
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8166517405071261,
+          "rms_max_error_mv": 0.23395915932737665
+        }
+      }
+    },
+    {
+      "point_id": "C044_CONV_H1_H10_H11_H12_H13_PHASE180",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8854587470747504,
+          "rms_max_error_mv": 0.25664525932737803
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7205877470747453,
+          "rms_max_error_mv": 0.1846046593273769
+        }
+      }
+    },
+    {
+      "point_id": "C045_CONV_H1_H10_H11_H12_H13_PHASE225",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9885877405069152,
+          "rms_max_error_mv": 0.31056975932737885
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8242347405069381,
+          "rms_max_error_mv": 0.23876195932737687
+        }
+      }
+    },
+    {
+      "point_id": "C046_CONV_H1_H10_H11_H12_H13_PHASE270",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9729271940217359,
+          "rms_max_error_mv": 0.30023575932737856
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.810085194021724,
+          "rms_max_error_mv": 0.22835155932737905
+        }
+      }
+    },
+    {
+      "point_id": "C047_CONV_H1_H10_H11_H12_H13_PHASE315",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9703951092108696,
+          "rms_max_error_mv": 0.2363014593273789
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7689941092108938,
+          "rms_max_error_mv": 0.16419985932737546
+        }
+      }
+    },
+    {
+      "point_id": "C048_CONV_H1_H10_H11_H12_H13_PHASE359",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9820606222734511,
+          "rms_max_error_mv": 0.3134460593273758
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7801716222734569,
+          "rms_max_error_mv": 0.24170685932737968
+        }
+      }
+    },
+    {
+      "point_id": "C050_CONV_H1_H14_H15_H16_PHASE0",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.0411956294234415,
+          "rms_max_error_mv": 0.3372260080801084
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7906916294234634,
+          "rms_max_error_mv": 0.2606383080801038
+        }
+      }
+    },
+    {
+      "point_id": "C051_CONV_H1_H14_H15_H16_PHASE1",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9980984123546364,
+          "rms_max_error_mv": 0.2609549080801088
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7474424123546441,
+          "rms_max_error_mv": 0.1840392080801081
+        }
+      }
+    },
+    {
+      "point_id": "C052_CONV_H1_H14_H15_H16_PHASE45",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9326705701002425,
+          "rms_max_error_mv": 0.2354804080801074
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.68222857010025,
+          "rms_max_error_mv": 0.15849600808010678
+        }
+      }
+    },
+    {
+      "point_id": "C053_CONV_H1_H14_H15_H16_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.026249630257837,
+          "rms_max_error_mv": 0.27607260808010636
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7768286302578247,
+          "rms_max_error_mv": 0.19916450808010921
+        }
+      }
+    },
+    {
+      "point_id": "C054_CONV_H1_H14_H15_H16_PHASE135",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9493834221430717,
+          "rms_max_error_mv": 0.26355270808010545
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.701229422143058,
+          "rms_max_error_mv": 0.1866294080801083
+        }
+      }
+    },
+    {
+      "point_id": "C055_CONV_H1_H14_H15_H16_PHASE180",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9148194540236716,
+          "rms_max_error_mv": 0.25537780808010524
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6850684540236642,
+          "rms_max_error_mv": 0.17851930808010508
+        }
+      }
+    },
+    {
+      "point_id": "C056_CONV_H1_H14_H15_H16_PHASE225",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9354824221431244,
+          "rms_max_error_mv": 0.238978508080109
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6873434221431296,
+          "rms_max_error_mv": 0.16197880808010723
+        }
+      }
+    },
+    {
+      "point_id": "C057_CONV_H1_H14_H15_H16_PHASE270",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.1277196302579,
+          "rms_max_error_mv": 0.2928229080801046
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8785596302578824,
+          "rms_max_error_mv": 0.2159682080801062
+        }
+      }
+    },
+    {
+      "point_id": "C058_CONV_H1_H14_H15_H16_PHASE315",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.0648575701003153,
+          "rms_max_error_mv": 0.28141700808010484
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.814552570100318,
+          "rms_max_error_mv": 0.2045203080801059
+        }
+      }
+    },
+    {
+      "point_id": "C059_CONV_H1_H14_H15_H16_PHASE359",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.1098234123546433,
+          "rms_max_error_mv": 0.3028594080801028
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8594264123546225,
+          "rms_max_error_mv": 0.22611530808010372
+        }
+      }
+    },
+    {
+      "point_id": "C061_CONV_H1_H14_H15_H16_F30K_PHASE0",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9060946294234498,
+          "rms_max_error_mv": 0.24053870808010913
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5350373705765605,
+          "rms_max_error_mv": 0.1464530080801083
+        }
+      }
+    },
+    {
+      "point_id": "C062_CONV_H1_H14_H15_H16_F30K_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.826389630257836,
+          "rms_max_error_mv": 0.23948580808010433
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5943253697421653,
+          "rms_max_error_mv": 0.14530090808010243
+        }
+      }
+    },
+    {
+      "point_id": "C063_CONV_H1_H14_H15_H16_F30K_PHASE180",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.1444644540236624,
+          "rms_max_error_mv": 0.2558776080801053
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7682664540236743,
+          "rms_max_error_mv": 0.16197500808010545
+        }
+      }
+    },
+    {
+      "point_id": "C064_CONV_H1_H14_H15_H16_F30K_PHASE270",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.2883336302578812,
+          "rms_max_error_mv": 0.33271320808010785
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9142496302578991,
+          "rms_max_error_mv": 0.23920730808010404
+        }
+      }
+    },
+    {
+      "point_id": "C065_CONV_H1_H14_H15_H16_F30K_PHASE359",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.2121944123546484,
+          "rms_max_error_mv": 0.27760230808010533
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8363554123546351,
+          "rms_max_error_mv": 0.18390190808010942
+        }
+      }
+    },
+    {
+      "point_id": "C066_CONV_H1_H14_H15_H16_F10K_PHASE0",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6438716294234439,
+          "rms_max_error_mv": 0.1803961080801031
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5040313705765413,
+          "rms_max_error_mv": 0.11761939191989512
+        }
+      }
+    },
+    {
+      "point_id": "C067_CONV_H1_H14_H15_H16_F10K_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7595173697421558,
+          "rms_max_error_mv": 0.14759149191989707
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.0094873697421747,
+          "rms_max_error_mv": 0.22760479191989447
+        }
+      }
+    },
+    {
+      "point_id": "C068_CONV_H1_H14_H15_H16_F10K_PHASE180",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.42380354597634096,
+          "rms_max_error_mv": 0.12235930808010664
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6486715459763275,
+          "rms_max_error_mv": 0.17311179191989368
+        }
+      }
+    },
+    {
+      "point_id": "C069_CONV_H1_H14_H15_H16_F10K_PHASE270",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6075403697421109,
+          "rms_max_error_mv": 0.14978119191989236
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8569443697421093,
+          "rms_max_error_mv": 0.2299851919198943
+        }
+      }
+    },
+    {
+      "point_id": "C070_CONV_H1_H14_H15_H16_F10K_PHASE359",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7154444123546284,
+          "rms_max_error_mv": 0.24172880808010433
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5119265876453767,
+          "rms_max_error_mv": 0.16268830808010648
+        }
+      }
+    },
+    {
+      "point_id": "C071_CONV_H1_H14_H15_H16_F10K_H1_180_PHASE180",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.2147542839593086,
+          "rms_max_error_mv": 0.3817077974588443
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6742572839593208,
+          "rms_max_error_mv": 0.19352879745885332
+        }
+      }
+    },
+    {
+      "point_id": "C072_CONV_H1_H14_H15_H16_F10K_H1_20_PHASE180",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8825602702105328,
+          "rms_max_error_mv": 0.1603802149704734
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9754862702105385,
+          "rms_max_error_mv": 0.18245201497047248
+        }
+      }
+    },
+    {
+      "point_id": "C073_CONV_H1_H3_H16_F20K_MIXED_PHASE45_225",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.015514647936115,
+          "rms_max_error_mv": 0.24790936031583755
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7390636479361206,
+          "rms_max_error_mv": 0.16510756031583895
+        }
+      }
+    },
+    {
+      "point_id": "C074_CONV_H1_H2_H5_H9_H16_F30K_MIXED_HIGH",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.8803640054401,
+          "rms_max_error_mv": 0.6066071104057755
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.3158340054401094,
+          "rms_max_error_mv": 0.44885411040577594
+        }
+      }
+    },
+    {
+      "point_id": "C075R_CONV_H1_H2_H5_H9_H16_F30K_MIXED_LOW",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.133723895119438,
+          "rms_max_error_mv": 0.22492739813279705
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.2147632951194396,
+          "rms_max_error_mv": 0.25100949813279705
+        }
+      }
+    },
+    {
+      "point_id": "C076_CONV_H1_H3_H7_F40K_MIXED_PHASE135_315",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7629996533681549,
+          "rms_max_error_mv": 0.13307583968416736
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.0025626533681589,
+          "rms_max_error_mv": 0.20326633968416274
+        }
+      }
+    },
+    {
+      "point_id": "C077_CONV_H1_H3_H7_F40K_WEAK_H1_PHASE135_315",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.1115826929166133,
+          "rms_max_error_mv": 0.17674233534022932
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.2157544929166164,
+          "rms_max_error_mv": 0.20146533534022737
+        }
+      }
+    },
+    {
+      "point_id": "C078_CONV_H1_H3_H7_F40K_STRONG_H1_PHASE135_315",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 3.5856065275086735,
+          "rms_max_error_mv": 0.9438332318854776
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 4.068715527508658,
+          "rms_max_error_mv": 1.108017731885468
+        }
+      }
+    },
+    {
+      "point_id": "C079_CONV_H1_H2_H9_H16_F30K_MIXED_PHASE90_225_45",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6818404145476791,
+          "rms_max_error_mv": 0.21193431052252976
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6934655854523157,
+          "rms_max_error_mv": 0.11357621052252398
+        }
+      }
+    },
+    {
+      "point_id": "C080_CONV_H1_H2_H9_H16_F30K_MIXED_HIGH",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.2171092632763418,
+          "rms_max_error_mv": 0.4362430168360376
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6048352632763283,
+          "rms_max_error_mv": 0.27058601683604167
+        }
+      }
+    },
+    {
+      "point_id": "C081_CONV_H1_H2_H9_H16_F30K_MIXED_LOW",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7468102648566344,
+          "rms_max_error_mv": 0.15672446819727526
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8326600648566327,
+          "rms_max_error_mv": 0.18717626819727506
+        }
+      }
+    },
+    {
+      "point_id": "C082_CONV_H1_H2_H5_H9_H16_F30K_WEAK_H1",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5841671895857985,
+          "rms_max_error_mv": 0.10672738708164431
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7652133104142109,
+          "rms_max_error_mv": 0.14843391291835673
+        }
+      }
+    },
+    {
+      "point_id": "C083_CONV_H1_H16_F31K25_ENDPOINT_LOW_PHASE359",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.0438251137694436,
+          "rms_max_error_mv": 0.1891102020233646
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9275036137694457,
+          "rms_max_error_mv": 0.15056070202336436
+        }
+      }
+    },
+    {
+      "point_id": "C084_CONV_H1_H16_F31K25_ENDPOINT_HIGH_PHASE359",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 2.8205377560837803,
+          "rms_max_error_mv": 0.8884560405379176
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 2.118388756083789,
+          "rms_max_error_mv": 0.6789681405379042
+        }
+      }
+    },
+    {
+      "point_id": "C085_CONV_H1_H2_F200K_WEAK_H2_6MVPP_PHASE359",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.0218335300573642,
+          "rms_max_error_mv": 0.36202816757193546
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.43653653005736714,
+          "rms_max_error_mv": 0.15485186757193503
+        }
+      }
+    },
+    {
+      "point_id": "C093_CONV_H1_H2_F20K_H2_20MVPP_PHASE359",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7065216107076395,
+          "rms_max_error_mv": 0.2317288546398899
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.4116456107076374,
+          "rms_max_error_mv": 0.13063555463989474
+        }
+      }
+    },
+    {
+      "point_id": "C094_CONV_H1_H2_F10K_TOTAL51_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5944442999999993,
+          "rms_max_error_mv": 0.19405349513365522
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7484436000000017,
+          "rms_max_error_mv": 0.24932089513365696
+        }
+      }
+    },
+    {
+      "point_id": "C095_CONV_H1_H2_F10K_TOTAL75_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6637726000000015,
+          "rms_max_error_mv": 0.2226762340200814
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8911284999999936,
+          "rms_max_error_mv": 0.30428983402008214
+        }
+      }
+    },
+    {
+      "point_id": "C096R_CONV_H1_H2_F10K_TOTAL100_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5945430000000016,
+          "rms_max_error_mv": 0.19861854536010526
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8988650000000007,
+          "rms_max_error_mv": 0.30786384536011013
+        }
+      }
+    },
+    {
+      "point_id": "C097_CONV_H1_H2_F10K_TOTAL150_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5550230000000056,
+          "rms_max_error_mv": 0.1699542680401649
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.0104980000000126,
+          "rms_max_error_mv": 0.3334674680401619
+        }
+      }
+    },
+    {
+      "point_id": "C098_CONV_H1_H2_F10K_TOTAL200_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9369509999999934,
+          "rms_max_error_mv": 0.33276879072020904
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.544875999999988,
+          "rms_max_error_mv": 0.5511448907202094
+        }
+      }
+    },
+    {
+      "point_id": "C099_CONV_H1_H2_F10K_TOTAL249_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.122162000000003,
+          "rms_max_error_mv": 0.3858574648000257
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.878875999999991,
+          "rms_max_error_mv": 0.6577614648000321
+        }
+      }
+    },
+    {
+      "point_id": "C100_CONV_H1_H2_F100K_TOTAL51_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9242477000000022,
+          "rms_max_error_mv": 0.32081017498704156
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.005317699999999,
+          "rms_max_error_mv": 0.3489854749870389
+        }
+      }
+    },
+    {
+      "point_id": "C101_CONV_H1_H2_F100K_TOTAL75_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.1148910999999941,
+          "rms_max_error_mv": 0.4009771340200814
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.255432099999993,
+          "rms_max_error_mv": 0.44992163402008245
+        }
+      }
+    },
+    {
+      "point_id": "C102_CONV_H1_H2_F100K_TOTAL100_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9330669999999941,
+          "rms_max_error_mv": 0.3525950453601112
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.1489409999999936,
+          "rms_max_error_mv": 0.42794674536011
+        }
+      }
+    },
+    {
+      "point_id": "C103_CONV_H1_H2_F100K_TOTAL150_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7470089999999914,
+          "rms_max_error_mv": 0.2771358680401619
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.0710750000000075,
+          "rms_max_error_mv": 0.390878668040159
+        }
+      }
+    },
+    {
+      "point_id": "C104_CONV_H1_H2_F100K_TOTAL200_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.49691799999999375,
+          "rms_max_error_mv": 0.18068439072021647
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9279170000000079,
+          "rms_max_error_mv": 0.3328373907202149
+        }
+      }
+    },
+    {
+      "point_id": "C105_CONV_H1_H2_F100K_TOTAL249_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.4439089999999908,
+          "rms_max_error_mv": 0.16380223519996662
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.8546599999999955,
+          "rms_max_error_mv": 0.30825886480002396
+        }
+      }
+    },
+    {
+      "point_id": "C106_CONV_H1_H2_F250K_TOTAL51_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9231300000000005,
+          "rms_max_error_mv": 0.3098352749870408
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.0122414000000006,
+          "rms_max_error_mv": 0.34186537498704084
+        }
+      }
+    },
+    {
+      "point_id": "C107_CONV_H1_H2_F250K_TOTAL75_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.164710999999997,
+          "rms_max_error_mv": 0.4015340340200808
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.376861599999998,
+          "rms_max_error_mv": 0.4774522340200811
+        }
+      }
+    },
+    {
+      "point_id": "C108_CONV_H1_H2_F250K_TOTAL100_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6222690000000028,
+          "rms_max_error_mv": 0.22931164536010584
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.0112759999999952,
+          "rms_max_error_mv": 0.3683115453601076
+        }
+      }
+    },
+    {
+      "point_id": "C109_CONV_H1_H2_F250K_TOTAL150_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.003783999999996,
+          "rms_max_error_mv": 0.33276563195983755
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9856870000000129,
+          "rms_max_error_mv": 0.37174796804016097
+        }
+      }
+    },
+    {
+      "point_id": "C110_CONV_H1_H2_F250K_TOTAL200_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.1840520000000083,
+          "rms_max_error_mv": 0.428583809279786
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.827697999999998,
+          "rms_max_error_mv": 0.29978689072021325
+        }
+      }
+    },
+    {
+      "point_id": "C111_CONV_H1_H2_F250K_TOTAL249_PHASE90",
+      "role": "original_training",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.218291999999991,
+          "rms_max_error_mv": 0.42372813519996555
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9580080000000066,
+          "rms_max_error_mv": 0.3387993648000247
+        }
+      }
+    },
+    {
+      "point_id": "D116",
+      "role": "diagnostic_not_fit",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6510082895857892,
+          "rms_max_error_mv": 0.09237838708164503
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.49868801041419886,
+          "rms_max_error_mv": 0.08257891291835406
+        }
+      }
+    },
+    {
+      "point_id": "D117",
+      "role": "diagnostic_not_fit",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 2.004897999999997,
+          "rms_max_error_mv": 0.7074881351999665
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.0229799999999898,
+          "rms_max_error_mv": 0.3441458351999671
+        }
+      }
+    },
+    {
+      "point_id": "D117R",
+      "role": "diagnostic_not_fit",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.644408999999996,
+          "rms_max_error_mv": 0.6182929351999746
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6610719999999901,
+          "rms_max_error_mv": 0.2545386351999639
+        }
+      }
+    },
+    {
+      "point_id": "D118",
+      "role": "diagnostic_not_fit",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.375945999999999,
+          "rms_max_error_mv": 0.4795253092797793
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.5863339999999937,
+          "rms_max_error_mv": 0.19046280927977932
+        }
+      }
+    },
+    {
+      "point_id": "D119",
+      "role": "diagnostic_not_fit",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.6416855000000012,
+          "rms_max_error_mv": 0.2319810749870399
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.7297134000000014,
+          "rms_max_error_mv": 0.26362977498704154
+        }
+      }
+    },
+    {
+      "point_id": "D120",
+      "role": "diagnostic_not_fit",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 1.1046910000000025,
+          "rms_max_error_mv": 0.4101935351999657
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.4640809999999931,
+          "rms_max_error_mv": 0.18684476480002843
+        }
+      }
+    },
+    {
+      "point_id": "D121",
+      "role": "diagnostic_not_fit",
+      "models": {
+        "current_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.9397889999999904,
+          "rms_max_error_mv": 0.32644563519997405
+        },
+        "frozen_amplitude_new_phase": {
+          "vpp_max_error_mv": 0.4065400000000068,
+          "rms_max_error_mv": 0.1371222351999677
+        }
+      }
+    }
+  ],
+  "flashed": false,
+  "limitations": "离线按实际FFT重建函数和主机三角替身复核；历史单帧相位噪声仍影响总Upp，不代表新的实板窗口结果。",
+  "current_amplitude_new_phase": {
+    "training_configurations_vpp_within_1mv": 59,
+    "training_max_vpp_error_mv": 3.5856065275086735,
+    "training_max_rms_error_mv": 0.9438332318854776
+  },
+  "frozen_amplitude_new_phase": {
+    "training_configurations_vpp_within_1mv": 75,
+    "training_max_vpp_error_mv": 4.068715527508658,
+    "training_max_rms_error_mv": 1.108017731885468
+  }
+}

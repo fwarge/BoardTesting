@@ -1,0 +1,69 @@
+{
+  "point_id": "C036_CONV_H1_H6_H7_H8_H9_PHASE315",
+  "components": [
+    {
+      "order": 1,
+      "frequency_hz": 20000,
+      "amplitude_mVpp": 80,
+      "amplitude_peak_mv": 40,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 6,
+      "frequency_hz": 120000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 315,
+      "relative_phase_deg": 315
+    },
+    {
+      "order": 7,
+      "frequency_hz": 140000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 315,
+      "relative_phase_deg": 315
+    },
+    {
+      "order": 8,
+      "frequency_hz": 160000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 315,
+      "relative_phase_deg": 315
+    },
+    {
+      "order": 9,
+      "frequency_hz": 180000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 315,
+      "relative_phase_deg": 315
+    }
+  ],
+  "ideal_total_vpp_mv": 132.7484613359166,
+  "ideal_ac_rms_mv": 35.35533905932738,
+  "minimum_mv": -63.99101222806959,
+  "maximum_mv": 68.75744910784701,
+  "stationary_points_checked": 18,
+  "method": "Bracket all derivative sign changes across16384 intervals, bisect55 times, evaluate all extrema and endpoints.",
+  "status": "measured",
+  "source_settings_confirmed": true,
+  "measurement_mode": 1,
+  "source_load_ohm": 50,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "source_offset_v": 0,
+  "external_interference": false,
+  "expected_orders": [
+    1,
+    6,
+    7,
+    8,
+    9
+  ],
+  "expected_component_count": 5,
+  "source_waveform": "H1 plus H6/H7/H8/H9 only",
+  "confirmed_summary": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C036_CONV_H1_H6_H7_H8_H9_PHASE315_20261205_165935_981_summary.json"
+}

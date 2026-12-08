@@ -1,0 +1,22 @@
+{
+  "comparison": [
+    {
+      "point": "D122",
+      "raw_H1_mean_mv": 88.4271780625,
+      "cal_H1_mean_mv": 89.2602705625,
+      "dc_mean_mv": 163.10177046875,
+      "total_vpp_max_error_mv": 1.773371472491334
+    },
+    {
+      "point": "D125",
+      "raw_H1_mean_mv": 88.54516225,
+      "cal_H1_mean_mv": 89.37936634375001,
+      "dc_mean_mv": 181.16553828125,
+      "total_vpp_max_error_mv": 1.4741520000000037
+    }
+  ],
+  "source_H1_same_frequency_amplitude_phase": true,
+  "H1_coherent_frequency_dependence_or_gain_issue_supported_not_proven": true,
+  "unique_physical_cause_not_identified": true,
+  "production_changed": false
+}

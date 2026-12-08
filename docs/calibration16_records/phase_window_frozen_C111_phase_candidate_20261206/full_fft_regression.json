@@ -1,0 +1,285 @@
+[
+  {
+    "name": "grid10k_H2",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 2.823578029165219e-07
+  },
+  {
+    "name": "grid10k_H2",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 3.0799957784211074e-05
+  },
+  {
+    "name": "grid10k_H2",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 7.347042213723398e-06
+  },
+  {
+    "name": "grid20k_five",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 6.313677488378744e-06
+  },
+  {
+    "name": "grid20k_five",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 6.73486774758203e-05
+  },
+  {
+    "name": "grid20k_five",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 6.73486774758203e-05
+  },
+  {
+    "name": "C082_like",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 6.206992594570693e-06
+  },
+  {
+    "name": "C082_like",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 0.00012786316148094556
+  },
+  {
+    "name": "C082_like",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 0.00012786316142410215
+  },
+  {
+    "name": "grid40k_three",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 2.2242448665110715e-05
+  },
+  {
+    "name": "grid40k_three",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 5.27604486819655e-05
+  },
+  {
+    "name": "grid40k_three",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 5.276144861454668e-05
+  },
+  {
+    "name": "grid250k_H2",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 2.3015625743028068e-06
+  },
+  {
+    "name": "grid250k_H2",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 2.0586437415204273e-05
+  },
+  {
+    "name": "grid250k_H2",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 1.2957437434124586e-05
+  },
+  {
+    "name": "endpoint31250_low",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 4.3846741846209625e-06
+  },
+  {
+    "name": "endpoint31250_low",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 0.00013103702582384358
+  },
+  {
+    "name": "endpoint31250_low",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 8.966625813400242e-06
+  },
+  {
+    "name": "endpoint31250_high",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 4.384774172194739e-06
+  },
+  {
+    "name": "endpoint31250_high",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 8.966725829395727e-06
+  },
+  {
+    "name": "endpoint31250_high",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 8.966625813400242e-06
+  },
+  {
+    "name": "nongrid31750_H15",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 1.5407907568487644e-05
+  },
+  {
+    "name": "nongrid31750_H15",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 1.511109243779174e-05
+  },
+  {
+    "name": "nongrid31750_H15",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 1.511009244836714e-05
+  },
+  {
+    "name": "nongrid249750_H2",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 3.634668871654867e-06
+  },
+  {
+    "name": "nongrid249750_H2",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 3.633668853808558e-06
+  },
+  {
+    "name": "nongrid249750_H2",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 1.1264668842159153e-05
+  },
+  {
+    "name": "nongrid10400_H16",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 2.2143880499925217e-05
+  },
+  {
+    "name": "nongrid10400_H16",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 0.00019147911950767593
+  },
+  {
+    "name": "nongrid10400_H16",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 6.940911950437112e-05
+  },
+  {
+    "name": "near_endpoint31200",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 1.4792129604757065e-05
+  },
+  {
+    "name": "near_endpoint31200",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 1.572587041209772e-05
+  },
+  {
+    "name": "near_endpoint31200",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 0.0001063441296196288
+  },
+  {
+    "name": "nongrid11111_H16",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 2.2060501464693516e-05
+  },
+  {
+    "name": "nongrid11111_H16",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 5.257850142470488e-05
+  },
+  {
+    "name": "nongrid11111_H16",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 6.949249853960282e-05
+  },
+  {
+    "name": "grid10k_H2_anti",
+    "anti_all_outputs_identical": true
+  },
+  {
+    "name": "grid20k_five_anti",
+    "anti_all_outputs_identical": true
+  },
+  {
+    "name": "C082_like_anti",
+    "anti_all_outputs_identical": true
+  },
+  {
+    "name": "grid40k_three_anti",
+    "anti_all_outputs_identical": true
+  },
+  {
+    "name": "grid250k_H2_anti",
+    "anti_all_outputs_identical": true
+  },
+  {
+    "name": "endpoint31250_low_anti",
+    "anti_all_outputs_identical": true
+  },
+  {
+    "name": "endpoint31250_high_anti",
+    "anti_all_outputs_identical": true
+  },
+  {
+    "name": "grid10k_H2_noisy",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 2.823578029165219e-07
+  },
+  {
+    "name": "grid10k_H2_noisy",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 2.823578029165219e-07
+  },
+  {
+    "name": "grid10k_H2_noisy",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 7.347042213723398e-06
+  },
+  {
+    "name": "C082_like_noisy",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 2.4724838567635743e-05
+  },
+  {
+    "name": "C082_like_noisy",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 0.00012786316142410215
+  },
+  {
+    "name": "C082_like_noisy",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 9.051007367588682e-06
+  },
+  {
+    "name": "endpoint31250_low_noisy",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 3.4310741625631636e-06
+  },
+  {
+    "name": "endpoint31250_low_noisy",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 8.966625813400242e-06
+  },
+  {
+    "name": "endpoint31250_low_noisy",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 0.00011310357416505212
+  },
+  {
+    "name": "endpoint31250_high_noisy",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 8.966725829395727e-06
+  },
+  {
+    "name": "endpoint31250_high_noisy",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 0.00011310357416505212
+  },
+  {
+    "name": "endpoint31250_high_noisy",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 0.00011310367418104761
+  },
+  {
+    "name": "near_endpoint31200_noisy",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 1.572687040152232e-05
+  },
+  {
+    "name": "near_endpoint31200_noisy",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 0.00010634412956278538
+  },
+  {
+    "name": "near_endpoint31200_noisy",
+    "frequency_amplitude_unchanged": true,
+    "phase_formula_max_delta_deg": 1.572587041209772e-05
+  }
+]

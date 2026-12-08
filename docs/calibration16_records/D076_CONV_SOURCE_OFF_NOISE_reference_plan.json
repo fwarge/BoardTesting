@@ -1,0 +1,74 @@
+{
+  "point_id": "D076_CONV_SOURCE_OFF_NOISE",
+  "status": "measured_diagnostic",
+  "source_settings_confirmed": true,
+  "source_output_enabled": false,
+  "active_signal_components": [],
+  "stored_source_configuration_to_preserve": [
+    {
+      "order": 1,
+      "frequency_hz": 30000,
+      "amplitude_mVpp": 29,
+      "amplitude_peak_mv": 14.5,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 2,
+      "frequency_hz": 60000,
+      "amplitude_mVpp": 17,
+      "amplitude_peak_mv": 8.5,
+      "sine_phase_deg": 45,
+      "relative_phase_deg": 45
+    },
+    {
+      "order": 5,
+      "frequency_hz": 150000,
+      "amplitude_mVpp": 12,
+      "amplitude_peak_mv": 6.0,
+      "sine_phase_deg": 135,
+      "relative_phase_deg": 135
+    },
+    {
+      "order": 9,
+      "frequency_hz": 270000,
+      "amplitude_mVpp": 9,
+      "amplitude_peak_mv": 4.5,
+      "sine_phase_deg": 225,
+      "relative_phase_deg": 225
+    },
+    {
+      "order": 16,
+      "frequency_hz": 480000,
+      "amplitude_mVpp": 8,
+      "amplitude_peak_mv": 4.0,
+      "sine_phase_deg": 315,
+      "relative_phase_deg": 315
+    }
+  ],
+  "previous_source_point": "C075R_CONV_H1_H2_H5_H9_H16_F30K_MIXED_LOW",
+  "source_load_ohm": 50,
+  "source_offset_v": 0,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "input_load_factor": 1.0,
+  "voltage_scale": 1.0,
+  "measurement_mode": 1,
+  "bias_module_powered": true,
+  "filter_powered": true,
+  "external_interference": false,
+  "requested_raw_records": 32,
+  "record_schema_template_csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C075R_CONV_H1_H2_H5_H9_H16_F30K_MIXED_LOW_20261205_223319_080.csv",
+  "dataset_role": "source_off_noise_diagnostic",
+  "eligible_for_main_calibration_fit": false,
+  "formal_coverage_increment": 0,
+  "capture_script": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_capture_diagnostic.ps1",
+  "instructions": "Only disable the signal-source output. Keep stored frequency/amplitude/phase values, cabling, source50ohm display, filter-input51ohm termination, bias/filter power, conventional mode and software factor1.0. Capture only after user acknowledges this source-off setup.",
+  "analysis_objective": "Record ADC mean,min,max and AC RMS, errors, saturation, component count, sample rate and DMA counter. Retain valid=0 rows; no-signal phase is undefined. Compare noise level with source-on residuals to narrow possible sources; input-off also changes firmware signal-processing load, so a decrease alone does not identify a unique cause.",
+  "confirmation": "User replied ok to source-output-OFF setup before this capture.",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D076_CONV_SOURCE_OFF_NOISE_20261206_125502_923.csv",
+  "csv_sha256": "4ed24e4dd450ae1f583d471879714b0f69c51ba8bf04a9f50eb668a1fe0243bf",
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D076_CONV_SOURCE_OFF_NOISE_20261206_125502_923_summary.json",
+  "report_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D076_CONV_SOURCE_OFF_NOISE_20261206_125502_923_report.md",
+  "records": 32
+}

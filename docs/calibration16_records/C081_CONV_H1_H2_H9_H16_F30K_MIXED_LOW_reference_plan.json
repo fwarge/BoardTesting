@@ -1,0 +1,121 @@
+{
+  "point_id": "C081_CONV_H1_H2_H9_H16_F30K_MIXED_LOW",
+  "components": [
+    {
+      "order": 1,
+      "frequency_hz": 30000,
+      "amplitude_mVpp": 34,
+      "amplitude_peak_mv": 17.0,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 2,
+      "frequency_hz": 60000,
+      "amplitude_mVpp": 14,
+      "amplitude_peak_mv": 7.0,
+      "sine_phase_deg": 90,
+      "relative_phase_deg": 90
+    },
+    {
+      "order": 9,
+      "frequency_hz": 270000,
+      "amplitude_mVpp": 10,
+      "amplitude_peak_mv": 5.0,
+      "sine_phase_deg": 225,
+      "relative_phase_deg": 225
+    },
+    {
+      "order": 16,
+      "frequency_hz": 480000,
+      "amplitude_mVpp": 7,
+      "amplitude_peak_mv": 3.5,
+      "sine_phase_deg": 45,
+      "relative_phase_deg": 45
+    }
+  ],
+  "ideal_total_vpp_mv": 51.32146133514337,
+  "ideal_ac_rms_mv": 13.697627531802725,
+  "minimum_mv": -31.116232953299633,
+  "maximum_mv": 20.205228381843735,
+  "stationary_points_checked": 32,
+  "method": "Bracket derivative sign changes across16384 intervals, bisect55 times, evaluate stationary points and endpoints; independently verify with262144 samples.",
+  "dense_grid_total_vpp_mv": 51.32146126189716,
+  "dense_grid_absolute_difference_mv": 7.324620554527428e-08,
+  "status": "measured",
+  "source_settings_confirmed": true,
+  "measurement_mode": 1,
+  "input_load_factor": 1.0,
+  "voltage_scale": 1.0,
+  "source_load_ohm": 50,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "source_offset_v": 0,
+  "external_interference": false,
+  "expected_orders": [
+    1,
+    2,
+    9,
+    16
+  ],
+  "expected_component_count": 4,
+  "source_waveform": "H1 plus H2/H9/H16 only",
+  "base_frequency_hz": 30000,
+  "expected_fundamental_hz": 30000,
+  "coverage_family": "mixed_order_independent_phase_four_components",
+  "planned_dataset_role": "mixed_order_four_component_near_low_boundary_training_candidate",
+  "planned_eligible_for_main_calibration_fit": true,
+  "independent_validation": false,
+  "used_for_fitting": false,
+  "requested_valid_records": 32,
+  "initial_fit_report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_fit_initial_20261205_211400_302987.json",
+  "initial_fit_frozen_through_point": "C070",
+  "new_coefficients_applied": false,
+  "selection_rationale": "Four-component near50mVpp composite lower-bound contrast after C079 medium and C080 high. Keep all frequencies/phases; use integer source mVpp settings34/14/10/7 and recompute the exact composite reference. The ratios are not an exact common scale. Reserved independent acceptance configurations remain unused.",
+  "baseline_reference_plan": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C079_CONV_H1_H2_H9_H16_F30K_MIXED_PHASE90_225_45_reference_plan.json",
+  "high_amplitude_reference_plan": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C080_CONV_H1_H2_H9_H16_F30K_MIXED_HIGH_reference_plan.json",
+  "controlled_change": {
+    "frequencies_unchanged": true,
+    "phases_unchanged": true,
+    "only_component_amplitudes_changed": true,
+    "exact_common_scale": false,
+    "previous_source_amplitudes_mVpp": [
+      160,
+      64,
+      48,
+      32
+    ],
+    "next_source_amplitudes_mVpp": [
+      34,
+      14,
+      10,
+      7
+    ]
+  },
+  "preserve_front_end_bias_setting": true,
+  "front_end_bias_note": "Keep the prior front-end bias control and original chain. Record ADC DC separately and exclude it from AC RMS.",
+  "current_unresolved_issues": "Per-frame1degree phase variation, H16 non-grid endpoint frequency and independent actual-board acceptance remain unresolved; new amplitude/phase coefficients are not applied.",
+  "user_source_confirmation_received": true,
+  "front_end_bias_setting_user_confirmed_unchanged": true,
+  "confirmation": "User replied ok to C081 settings in the current chat before capture.",
+  "confirmation_recorded_at": "2026-12-06T14:25:38.579813+08:00",
+  "source_confirmation_analysis_note": "User acknowledgment recorded; source_settings_confirmed finalized after CAL component and frequency checks.",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C081_CONV_H1_H2_H9_H16_F30K_MIXED_LOW_20261206_142538_658.csv",
+  "csv_sha256": "776c5d0099149576ba915ad0974bc6d612f9cf8c3de6e2434289f54a3b5689c0",
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C081_CONV_H1_H2_H9_H16_F30K_MIXED_LOW_20261206_142538_658_summary.json",
+  "report_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C081_CONV_H1_H2_H9_H16_F30K_MIXED_LOW_20261206_142538_658_report.md",
+  "records": 32,
+  "raw_records": 32,
+  "eligible_for_main_calibration_fit": true,
+  "chain_and_bias_continuity": {
+    "original_chain_retained_after_C076": true,
+    "front_end_bias_control_setting_confirmed_unchanged": true,
+    "source_DC_offset_v": 0,
+    "diagnostic_PC2_ground_short_removed": true,
+    "external_modules_powered": true,
+    "external_low_voltage_common_ground_restored": true,
+    "basis": "User C081 source-setting acknowledgment retaining original chain, bias control and source0V;32 qualified CAL records. No independent wiring/source-voltage measurement."
+  },
+  "observed_ADC_frame_mean_mv": 175.24288075,
+  "observed_ADC_mean_note": "UART finite-frame mean, not independent voltage truth."
+}

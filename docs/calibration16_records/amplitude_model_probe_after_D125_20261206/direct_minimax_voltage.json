@@ -1,0 +1,177 @@
+{
+  "method": "逐次线性化，直接minimize max(abs(component/Upp/RMS residual))；内点LP不调用外部依赖",
+  "coefficients_delta_gain": [
+    0.006024731175410219,
+    0.09629211965611492,
+    -0.09773457784054211,
+    0.07401656768388637
+  ],
+  "training": {
+    "max_voltage_error_mv": 0.9560700000000111,
+    "all_within_1mv": true,
+    "max_by_type": {
+      "peak": 0.9560679974847517,
+      "vpp": 0.9560700000000111,
+      "rms": 0.40926446480003165
+    }
+  },
+  "history": [
+    {
+      "iteration": 0,
+      "actual_max_error_before_mv": 1.007777472491341,
+      "LP_predicted_max_error_mv": 0.9560491949524041,
+      "accepted": true
+    },
+    {
+      "iteration": 1,
+      "actual_max_error_before_mv": 0.9561104724913321,
+      "LP_predicted_max_error_mv": 0.9560680195338743,
+      "accepted": true
+    },
+    {
+      "iteration": 2,
+      "actual_max_error_before_mv": 0.9560700000000111,
+      "LP_predicted_max_error_mv": 0.9560689943989341,
+      "accepted": false
+    }
+  ],
+  "leave_one_configuration_out": [
+    {
+      "configuration": [
+        "D116"
+      ],
+      "max_voltage_error_mv": 0.8813025104142014,
+      "all_within_1mv": true,
+      "max_by_type": {
+        "peak": 0.2798139455758921,
+        "vpp": 0.8813025104142014,
+        "rms": 0.15403391291835433
+      }
+    },
+    {
+      "configuration": [
+        "D117",
+        "D117R"
+      ],
+      "max_voltage_error_mv": 1.0219584334474447,
+      "all_within_1mv": false,
+      "max_by_type": {
+        "peak": 1.0219584334474447,
+        "vpp": 1.0015559999999937,
+        "rms": 0.4342125648000348
+      }
+    },
+    {
+      "configuration": [
+        "D118"
+      ],
+      "max_voltage_error_mv": 0.9178919999999948,
+      "all_within_1mv": true,
+      "max_by_type": {
+        "peak": 0.7909550702540677,
+        "vpp": 0.9178919999999948,
+        "rms": 0.3930714907202173
+      }
+    },
+    {
+      "configuration": [
+        "D119"
+      ],
+      "max_voltage_error_mv": 0.9365195999999969,
+      "all_within_1mv": true,
+      "max_by_type": {
+        "peak": 0.7408184563968545,
+        "vpp": 0.9365195999999969,
+        "rms": 0.33943727498704135
+      }
+    },
+    {
+      "configuration": [
+        "D120"
+      ],
+      "max_voltage_error_mv": 0.6925809999999899,
+      "all_within_1mv": true,
+      "max_by_type": {
+        "peak": 0.4101758658042769,
+        "vpp": 0.6925809999999899,
+        "rms": 0.26947866480003313
+      }
+    },
+    {
+      "configuration": [
+        "D121"
+      ],
+      "max_voltage_error_mv": 0.6517489999999952,
+      "all_within_1mv": true,
+      "max_by_type": {
+        "peak": 0.3242928405373391,
+        "vpp": 0.6517489999999952,
+        "rms": 0.22273336480003536
+      }
+    },
+    {
+      "configuration": [
+        "D122"
+      ],
+      "max_voltage_error_mv": 1.1697794724913422,
+      "all_within_1mv": false,
+      "max_by_type": {
+        "peak": 0.5211543571516444,
+        "vpp": 1.1697794724913422,
+        "rms": 0.36361616811453246
+      }
+    },
+    {
+      "configuration": [
+        "D123"
+      ],
+      "max_voltage_error_mv": 1.0046844000000021,
+      "all_within_1mv": false,
+      "max_by_type": {
+        "peak": 0.48274557085976255,
+        "vpp": 1.0046844000000021,
+        "rms": 0.3621324226800553
+      }
+    },
+    {
+      "configuration": [
+        "D124"
+      ],
+      "max_voltage_error_mv": 1.0108376000000021,
+      "all_within_1mv": false,
+      "max_by_type": {
+        "peak": 0.5049928313854402,
+        "vpp": 1.0108376000000021,
+        "rms": 0.3625829749870384
+      }
+    },
+    {
+      "configuration": [
+        "D125"
+      ],
+      "max_voltage_error_mv": 0.8145749999999907,
+      "all_within_1mv": true,
+      "max_by_type": {
+        "peak": 0.40774400288904644,
+        "vpp": 0.8145749999999907,
+        "rms": 0.2773185583518085
+      }
+    }
+  ],
+  "held_out_max_voltage_error_mv": 1.1697794724913422,
+  "training_gain_extrema_range": [
+    1.0060247311754102,
+    1.0785988406748694
+  ],
+  "physical_configs": 10,
+  "batches": 11,
+  "rows": 352,
+  "D117_repeat_grouped_with_D117": true,
+  "diagnostics_used_for_exploratory_fit": true,
+  "independent_validation": false,
+  "V_points_used": false,
+  "amplitude_acceptance_window_unchanged": true,
+  "production_changed": false,
+  "flash_written": false,
+  "ready_for_staged_build": false
+}

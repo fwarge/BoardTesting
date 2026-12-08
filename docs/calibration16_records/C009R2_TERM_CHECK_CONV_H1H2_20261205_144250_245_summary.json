@@ -1,0 +1,234 @@
+{
+  "point_id": "C009R2_TERM_CHECK_CONV_H1H2",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C009R2_TERM_CHECK_CONV_H1H2_20261205_144250_245.csv",
+  "csv_sha256": "a7c6fcec8c76460feae135e4f93f9dc9656930e49ea645beb55f8e9616abb045",
+  "records": 32,
+  "reference_status": "prior_C009_source_settings_and_current_51ohm_input_termination_confirmed",
+  "dataset_role": "post_frequency_update_retest_with_restored_input_termination",
+  "eligible_for_main_calibration_fit": true,
+  "confirmed_reference": {
+    "source_waveform": "H1 plus H2 only",
+    "fundamental_hz": 245000,
+    "source_offset_v": 0,
+    "external_interference": false,
+    "source_load_ohm": 50,
+    "impedance_matched": true,
+    "measurement_mode": 1,
+    "analog_chain": [
+      "signal source",
+      "bias module",
+      "filter",
+      "ADC"
+    ],
+    "reference_plane": "signal-source output before bias module and filter",
+    "components": [
+      {
+        "order": 1,
+        "frequency_hz": 245000,
+        "amplitude_mVpp": 100,
+        "amplitude_peak_mv": 50,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 2,
+        "frequency_hz": 490000,
+        "amplitude_mVpp": 40,
+        "amplitude_peak_mv": 20,
+        "sine_phase_deg": 90,
+        "relative_phase_deg": 90
+      }
+    ],
+    "expected_input_vpp_mv": 105.625,
+    "expected_input_ac_rms_mv": 38.07886552931954,
+    "confirmation": "Current test uses previously confirmed C009 source settings; user requested recheck and confirmed original input termination restored. All frames match expected mode and harmonic orders.",
+    "input_termination_ohm": 51,
+    "input_termination_location": "SMA tee shunt at filter-module input",
+    "termination_confirmation": "User explicitly confirmed the 51-ohm resistor remains at filter input and is now firmly connected."
+  },
+  "statistics": {
+    "fundamental_raw_hz": {
+      "mean": 244981.578125,
+      "median": 244981.578125,
+      "stddev": 0.0,
+      "minimum": 244981.578125,
+      "maximum": 244981.578125
+    },
+    "fundamental_unsnapped_hz": {
+      "mean": 245000.0,
+      "median": 245000.0,
+      "stddev": 0.0,
+      "minimum": 245000.0,
+      "maximum": 245000.0
+    },
+    "fundamental_frame_hz": {
+      "mean": 245000.0,
+      "median": 245000.0,
+      "stddev": 0.0,
+      "minimum": 245000.0,
+      "maximum": 245000.0
+    },
+    "row0_frequency_calibrated_hz": {
+      "mean": 245000.0,
+      "median": 245000.0,
+      "stddev": 0.0,
+      "minimum": 245000.0,
+      "maximum": 245000.0
+    },
+    "row1_frequency_calibrated_hz": {
+      "mean": 490000.0,
+      "median": 490000.0,
+      "stddev": 0.0,
+      "minimum": 490000.0,
+      "maximum": 490000.0
+    },
+    "vpp_frame_mv": {
+      "mean": 105.46708087500001,
+      "median": 105.4633295,
+      "stddev": 0.17920389484494137,
+      "minimum": 105.047836,
+      "maximum": 105.980095
+    },
+    "rms_frame_mv": {
+      "mean": 37.91731346875,
+      "median": 37.913630999999995,
+      "stddev": 0.053328296728232846,
+      "minimum": 37.808487,
+      "maximum": 38.055225
+    },
+    "row0_amplitude_raw_peak_mv": {
+      "mean": 48.31771453125,
+      "median": 48.324808000000004,
+      "stddev": 0.07733496014384858,
+      "minimum": 48.147465,
+      "maximum": 48.514397
+    },
+    "row0_amplitude_frame_peak_mv": {
+      "mean": 49.79517934375,
+      "median": 49.8024615,
+      "stddev": 0.07936146284283986,
+      "minimum": 49.620464,
+      "maximum": 49.997009
+    },
+    "row1_amplitude_raw_peak_mv": {
+      "mean": 18.69134146875,
+      "median": 18.687991500000003,
+      "stddev": 0.06414283789098119,
+      "minimum": 18.553104,
+      "maximum": 18.8578
+    },
+    "row1_amplitude_frame_peak_mv": {
+      "mean": 19.89674259375,
+      "median": 19.893196000000003,
+      "stddev": 0.06793779986507535,
+      "minimum": 19.750322,
+      "maximum": 20.073044
+    },
+    "adc_ac_rms_mv": {
+      "mean": 36.76012809375,
+      "median": 36.7510585,
+      "stddev": 0.05552092604993687,
+      "minimum": 36.660332,
+      "maximum": 36.922966
+    },
+    "dc_adc_fit_mv": {
+      "mean": 179.6374368125,
+      "median": 179.67778750000002,
+      "stddev": 0.2425573867405731,
+      "minimum": 178.981628,
+      "maximum": 180.205856
+    }
+  },
+  "phase_statistics": {
+    "h1_calibrated": {
+      "circular_mean_deg": 0.0,
+      "circular_stddev_deg": 0.0,
+      "circular_mean_error_deg": 0.0,
+      "maximum_absolute_error_deg": 0.0
+    },
+    "h2_raw": {
+      "circular_mean_deg": 73.15966256409357,
+      "circular_stddev_deg": 0.26241036929934103,
+      "circular_mean_error_deg": -16.840337435906434,
+      "maximum_absolute_error_deg": 17.22126
+    },
+    "h2_calibrated": {
+      "circular_mean_deg": 90.89555112664142,
+      "circular_stddev_deg": 0.26240921603834966,
+      "circular_mean_error_deg": 0.895551126641422,
+      "maximum_absolute_error_deg": 1.7879329999999953
+    }
+  },
+  "current_calibrated_errors_mean": {
+    "fundamental_hz": 0.0,
+    "vpp_mv": -0.15791912499999228,
+    "ac_rms_mv": -0.16155206056954086,
+    "h1_peak_mv": -0.2048206562499999,
+    "h2_peak_mv": -0.10325740624999824,
+    "h2_relative_phase_deg": 0.895551126641422
+  },
+  "current_acceptance_checks": {
+    "fundamental_frame_hz": {
+      "maximum_absolute_error": 0.0,
+      "limit": 500,
+      "pass": true
+    },
+    "row1_frequency_calibrated_hz": {
+      "maximum_absolute_error": 0.0,
+      "limit": 500,
+      "pass": true
+    },
+    "vpp_frame_mv": {
+      "maximum_absolute_error": 0.5771639999999962,
+      "limit": 5,
+      "pass": true
+    },
+    "rms_frame_mv": {
+      "maximum_absolute_error": 0.27037852931954376,
+      "limit": 1,
+      "pass": true
+    },
+    "row0_amplitude_frame_peak_mv": {
+      "maximum_absolute_error": 0.37953600000000165,
+      "limit": 1,
+      "pass": true
+    },
+    "row1_amplitude_frame_peak_mv": {
+      "maximum_absolute_error": 0.2496779999999994,
+      "limit": 1,
+      "pass": true
+    },
+    "h2_phase": {
+      "maximum_absolute_error": 1.7879329999999953,
+      "limit": 1,
+      "pass": false
+    }
+  },
+  "comparison_with_prior_captures": {
+    "vpp_frame_mv": {
+      "prior_C009_mean": 105.60873034375,
+      "suspected_unterminated_capture_mean": 201.38190884375,
+      "restored_capture_mean": 105.46708087500001
+    },
+    "rms_frame_mv": {
+      "prior_C009_mean": 37.92083175,
+      "suspected_unterminated_capture_mean": 72.41527928125001,
+      "restored_capture_mean": 37.91731346875
+    },
+    "row0_amplitude_frame_peak_mv": {
+      "prior_C009_mean": 49.80846953125,
+      "suspected_unterminated_capture_mean": 95.207628125,
+      "restored_capture_mean": 49.79517934375
+    },
+    "row1_amplitude_frame_peak_mv": {
+      "prior_C009_mean": 19.8768984375,
+      "suspected_unterminated_capture_mean": 37.728587125,
+      "restored_capture_mean": 19.89674259375
+    }
+  },
+  "used_for_fitting": false,
+  "fitting_status": "Use restored-termination data for later phase/amplitude fitting. High-frequency phase still requires calibration.",
+  "firmware_directory": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\frequency_initial_20261204_232640",
+  "frequency_coefficient_macro": "1.000075246",
+  "independent_holdout": false
+}

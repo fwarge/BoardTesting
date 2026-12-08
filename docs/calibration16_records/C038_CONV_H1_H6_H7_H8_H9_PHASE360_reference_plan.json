@@ -1,0 +1,73 @@
+{
+  "point_id": "C038_CONV_H1_H6_H7_H8_H9_PHASE360",
+  "components": [
+    {
+      "order": 1,
+      "frequency_hz": 20000,
+      "amplitude_mVpp": 80,
+      "amplitude_peak_mv": 40,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 6,
+      "frequency_hz": 120000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 360,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 7,
+      "frequency_hz": 140000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 360,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 8,
+      "frequency_hz": 160000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 360,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 9,
+      "frequency_hz": 180000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 360,
+      "relative_phase_deg": 0
+    }
+  ],
+  "ideal_total_vpp_mv": 133.53432710304185,
+  "ideal_ac_rms_mv": 35.35533905932738,
+  "minimum_mv": -66.76716355152091,
+  "maximum_mv": 66.76716355152094,
+  "stationary_points_checked": 18,
+  "method": "Bracket all derivative sign changes across16384 intervals, bisect55 times, evaluate all extrema and endpoints.",
+  "status": "measured",
+  "source_settings_confirmed": true,
+  "measurement_mode": 1,
+  "source_load_ohm": 50,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "source_offset_v": 0,
+  "external_interference": false,
+  "expected_orders": [
+    1,
+    6,
+    7,
+    8,
+    9
+  ],
+  "expected_component_count": 5,
+  "source_waveform": "H1 plus H6/H7/H8/H9 only",
+  "phase_endpoint_note": "Source setting360 degrees is physically equivalent to0. Relative references are normalized to0. Automatic readback0 is permitted but actual readback has not been observed. This is an endpoint repeatability check,not an independent physical phase configuration.",
+  "endpoint_repeatability_reference_summary": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C028R_CONV_H1_H6_H7_H8_H9_PHASE0_STABILITY_20261205_161822_444_summary.json",
+  "planned_dataset_role": "phase360_endpoint_same_configuration_repeatability_check",
+  "planned_eligible_for_main_calibration_fit": false,
+  "confirmed_summary": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C038_CONV_H1_H6_H7_H8_H9_PHASE360_20261205_170808_241_summary.json"
+}

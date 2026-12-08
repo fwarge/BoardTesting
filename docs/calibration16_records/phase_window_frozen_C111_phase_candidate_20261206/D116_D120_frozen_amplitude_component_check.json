@@ -1,0 +1,119 @@
+{
+  "prior_fit_not_updated": true,
+  "amplitude_model": "frequency_cubic",
+  "coefficients": [
+    0.005155355813579866,
+    0.09391582078032526,
+    -0.11151379656112519,
+    0.08498385087807012
+  ],
+  "results": [
+    {
+      "point": "D116",
+      "components": [
+        {
+          "order": 1,
+          "frozen_peak_max_error_mv": 0.16437691064196258,
+          "frozen_peak_mean_error_mv": -0.021318310818777775
+        },
+        {
+          "order": 2,
+          "frozen_peak_max_error_mv": 0.1040100982265848,
+          "frozen_peak_mean_error_mv": 0.0018209115369423046
+        },
+        {
+          "order": 5,
+          "frozen_peak_max_error_mv": 0.17723593511974656,
+          "frozen_peak_mean_error_mv": 0.039861089899876134
+        },
+        {
+          "order": 9,
+          "frozen_peak_max_error_mv": 0.14560372940691835,
+          "frozen_peak_mean_error_mv": -0.017314476809485058
+        },
+        {
+          "order": 16,
+          "frozen_peak_max_error_mv": 0.19235824709436145,
+          "frozen_peak_mean_error_mv": 0.08362015035047676
+        }
+      ]
+    },
+    {
+      "point": "D117",
+      "components": [
+        {
+          "order": 1,
+          "frozen_peak_max_error_mv": 0.5129162018541962,
+          "frozen_peak_mean_error_mv": -0.38344375210330384
+        },
+        {
+          "order": 2,
+          "frozen_peak_max_error_mv": 0.3877635749624879,
+          "frozen_peak_mean_error_mv": 0.027949551693506436
+        }
+      ]
+    },
+    {
+      "point": "D117R",
+      "components": [
+        {
+          "order": 1,
+          "frozen_peak_max_error_mv": 0.3306518721069125,
+          "frozen_peak_mean_error_mv": -0.19549381659355447
+        },
+        {
+          "order": 2,
+          "frozen_peak_max_error_mv": 0.8102939385781625,
+          "frozen_peak_mean_error_mv": 0.012027476019156325
+        }
+      ]
+    },
+    {
+      "point": "D118",
+      "components": [
+        {
+          "order": 1,
+          "frozen_peak_max_error_mv": 0.29318140416172866,
+          "frozen_peak_mean_error_mv": -0.07928548159060256
+        },
+        {
+          "order": 2,
+          "frozen_peak_max_error_mv": 0.6741910776670679,
+          "frozen_peak_mean_error_mv": 0.0731916269356816
+        }
+      ]
+    },
+    {
+      "point": "D119",
+      "components": [
+        {
+          "order": 1,
+          "frozen_peak_max_error_mv": 0.3443140936792375,
+          "frozen_peak_mean_error_mv": 0.17886950176555771
+        },
+        {
+          "order": 2,
+          "frozen_peak_max_error_mv": 0.7085771056159196,
+          "frozen_peak_mean_error_mv": 0.07580070494732816
+        }
+      ]
+    },
+    {
+      "point": "D120",
+      "components": [
+        {
+          "order": 1,
+          "frozen_peak_max_error_mv": 0.22522839087962154,
+          "frozen_peak_mean_error_mv": 0.021516064441399863
+        },
+        {
+          "order": 2,
+          "frozen_peak_max_error_mv": 0.4341820243805117,
+          "frozen_peak_mean_error_mv": -0.10313282814279745
+        }
+      ]
+    }
+  ],
+  "not_applied_to_firmware": true,
+  "component_only_not_composite_pass_claim": true
+}

@@ -1,0 +1,139 @@
+{
+  "point_id": "C103_CONV_H1_H2_F100K_TOTAL150_PHASE90",
+  "components": [
+    {
+      "order": 1,
+      "frequency_hz": 100000,
+      "amplitude_mVpp": 150,
+      "amplitude_peak_mv": 75.0,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 2,
+      "frequency_hz": 200000,
+      "amplitude_mVpp": 30.0,
+      "amplitude_peak_mv": 15.0,
+      "sine_phase_deg": 90,
+      "relative_phase_deg": 90
+    }
+  ],
+  "ideal_total_vpp_mv": 150.0,
+  "ideal_ac_rms_mv": 54.08326913195984,
+  "minimum_mv": -90.0,
+  "maximum_mv": 60.0,
+  "stationary_points_checked": 2,
+  "method": "16384 derivative brackets,55 bisections; 262144-sample independent dense check for saved plans.",
+  "dense_grid_total_vpp_mv": 150.0,
+  "dense_grid_absolute_difference_mv": 0.0,
+  "status": "measured",
+  "source_settings_confirmed": true,
+  "measurement_mode": 1,
+  "input_load_factor": 1.0,
+  "voltage_scale": 1.0,
+  "source_load_ohm": 50,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "source_offset_v": 0,
+  "external_interference": false,
+  "expected_orders": [
+    1,
+    2
+  ],
+  "expected_component_count": 2,
+  "source_waveform": "H1 plus H2 only",
+  "base_frequency_hz": 100000,
+  "expected_fundamental_hz": 100000,
+  "coverage_family": "voltage_interior_grid",
+  "planned_dataset_role": "voltage_interior_calibration_candidate",
+  "dataset_role": "voltage_interior_calibration_candidate",
+  "planned_eligible_for_main_calibration_fit": true,
+  "eligible_for_main_calibration_fit": true,
+  "independent_validation": false,
+  "used_for_fitting": false,
+  "requested_base_valid_records_for_capture": 32,
+  "existing_peak_detection_floor_mv": 2.5,
+  "selection_rationale": "Existing remaining voltage-matrix point, now explicitly scheduled on0.5mVpp/500Hz/1degree source-setting grids. H1=150mVpp, H2=30.0mVpp at0/90deg. H2 is the nearest0.5mVpp to0.2*H1, with ties upward. Here H2<=H1/4 so ideal compositeVpp equals H1; AC RMS is recalculated from actual amplitudes rather than forcing the ratio0.2. Both source components>=10mVpp. No phase-accuracy claim.",
+  "controlled_change": {
+    "previous_scheduled_point": "C102_CONV_H1_H2_F100K_TOTAL100_PHASE90",
+    "previous_source_components": [
+      {
+        "order": 1,
+        "frequency_hz": 100000,
+        "amplitude_mVpp": 100,
+        "amplitude_peak_mv": 50.0,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 2,
+        "frequency_hz": 200000,
+        "amplitude_mVpp": 20.0,
+        "amplitude_peak_mv": 10.0,
+        "sine_phase_deg": 90,
+        "relative_phase_deg": 90
+      }
+    ],
+    "next_source_components": [
+      {
+        "order": 1,
+        "frequency_hz": 100000,
+        "amplitude_mVpp": 150,
+        "amplitude_peak_mv": 75.0,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 2,
+        "frequency_hz": 200000,
+        "amplitude_mVpp": 30.0,
+        "amplitude_peak_mv": 15.0,
+        "sine_phase_deg": 90,
+        "relative_phase_deg": 90
+      }
+    ],
+    "other_hardware_settings_unchanged": true
+  },
+  "capture_script": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_capture.ps1",
+  "capture_note": "Normal UART capture retains every accepted schema2 record; formal analysis requires32 fully qualified records containing all planned components. Missing-component rows are retained and not treated as a phase pass.",
+  "analysis_script": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_analyze_mixed_point.py",
+  "analysis_note": "Formal analyzer requires the reference plan status planned_not_measured and source_settings_confirmed=false at entry. After the user acknowledges this point, capture and call with --confirmed-by-user; the analyzer records source confirmation on successful complete-component analysis. Do not use the detection-only analyzer.",
+  "firmware_directory": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\frequency_output_20261206_144716",
+  "firmware_hex_sha256": "dc036d11adcd4553699f804c481d67b567c5918bf11fbc7c894e0c98805f0ede",
+  "firmware_flash_receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\frequency_output_20261206_144716\\flash_receipt.json",
+  "frozen_extended_fit_report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_refit_after_C084_20261206_151338_482518.json",
+  "frozen_extended_fit_cutoff": "C084",
+  "extended_model_applied_to_firmware": false,
+  "preserve_front_end_bias_setting": true,
+  "front_end_bias_note": "Keep original chain/bias control and source offset0V; ADC DC separately recorded and excluded from AC RMS.",
+  "current_unresolved_issues": "Phase1degree and full amplitude acceptance remain unresolved; raising the planned amplitude does not establish accuracy. Frozen models remain offline and independent acceptance incomplete.",
+  "change_instruction": "按剩余清单设H1/H2=100.0/200.0kHz、150/30.0mVpp、0/90°；其余谐波关，源偏置0V/原接线/前级偏置/倍率保持。",
+  "planned_formal_coverage_increment": 1,
+  "requested_fully_qualified_records": 32,
+  "planned_component_source_amplitude_minimum_mVpp": 10,
+  "planned_component_minimum_peak_mv": 15.0,
+  "nominal_composite_target_mVpp": 150,
+  "voltage_grid_reference_base_frequency_hz": 100000,
+  "source_setting_grid": {
+    "component_source_amplitude_step_mVpp": 0.5,
+    "component_frequency_step_hz": 500,
+    "source_phase_step_deg": 1,
+    "scope": "All remaining newly planned settings and final acceptance inputs. User clarified the instrument can program historical10.2mVpp; these are final acceptance-grid constraints, not asserted hard instrument limits.",
+    "reference_rule": "Apply the grid to component source settings; calculate ideal compositeVpp and AC RMS from the actual settings without falsely rounding the ideal reference to the source grid.",
+    "do_not_relax_measurement_accuracy_targets": true,
+    "source_offset_v": 0
+  },
+  "remaining_plan_manifest": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\remaining_measurements_resolution_20261206.json",
+  "remaining_schedule_index_1_based": 9,
+  "planned_phase": "training",
+  "training_analysis_requires_complete_components": true,
+  "amplitude_ratio_H2_to_H1_actual": 0.2,
+  "scheduled_next_point_id": "C104_CONV_H1_H2_F100K_TOTAL200_PHASE90",
+  "confirmation": "User replied ok to C103 settings in the current chat before capture.",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C103_CONV_H1_H2_F100K_TOTAL150_PHASE90_20261206_171300_609.csv",
+  "csv_sha256": "9611e1daa4bd3d4014858052bc76124808577b3504b0336afd1b1565671f13e1",
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C103_CONV_H1_H2_F100K_TOTAL150_PHASE90_20261206_171300_609_summary.json",
+  "report_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C103_CONV_H1_H2_F100K_TOTAL150_PHASE90_20261206_171300_609_report.md",
+  "records": 32,
+  "raw_records": 32
+}

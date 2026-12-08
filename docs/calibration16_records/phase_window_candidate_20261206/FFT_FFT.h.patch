@@ -1,0 +1,54 @@
+--- before/FFT/FFT.h
+
++++ candidate/FFT/FFT.h
+
+@@ -160,4 +160,48 @@
+
+ void FFT_AntiInterferenceCalibration_Print(const float32_t *samples,
+                                            uint32_t block_sequence);// 抗干扰模式校准接口,USART1发送ACAL数据
+ 
++/* 常规模式独立相位窗口。CAL仍为原4096点单帧，PCAL不与CAL混用。 */
++#define FFT_PHASE_WINDOW_MIN_BLOCKS          (256U)
++#define FFT_PHASE_WINDOW_MAX_BLOCKS          (512U)
++#define FFT_PHASE_WINDOW_MIN_MS              (1000U)
++#define FFT_PHASE_WINDOW_MAX_MS              (2000U)
++#define FFT_PHASE_WINDOW_RESET               (1UL << 0)
++#define FFT_PHASE_WINDOW_ADC_ERROR           (1UL << 1)
++#define FFT_PHASE_WINDOW_CLIPPED             (1UL << 2)
++#define FFT_PHASE_WINDOW_MODEL_CHANGED       (1UL << 3)
++#define FFT_PHASE_WINDOW_FIT_FAILED          (1UL << 4)
++#define FFT_PHASE_WINDOW_TIMEOUT             (1UL << 5)
++#define FFT_PHASE_WINDOW_LOW_COHERENCE       (1UL << 6)
++#define FFT_PHASE_WINDOW_BAD_SEQUENCE        (1UL << 7)
++#define FFT_PHASE_WINDOW_INSUFFICIENT         (1UL << 8)
++
++typedef struct
++{
++    uint32_t id, flags, start_sequence, end_sequence, verify_sequence;
++    uint32_t blocks, elapsed_ms, skipped_blocks, overrun_delta, adc_error;
++    uint32_t max_processing_cycles, sample_rate_hz;
++    float32_t raw_fundamental_hz, voltage_scale, max_residual_rms_mv;
++    float32_t raw_phase_deg[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t phase_deg[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t coherence[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t min_peak_mv[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t max_peak_mv[FFT_SIGNAL_COMPONENT_COUNT];
++    uint16_t order[FFT_SIGNAL_COMPONENT_COUNT], count;
++    bool valid;
++} fft_phase_window_result_t;
++
++extern fft_phase_window_result_t FFT_PhaseWindow_Result;
++void FFT_PhaseWindow_Init(void);
++void FFT_PhaseWindow_Reset(void);
++/* true: 本块已由相位热路径处理；false: 必须执行原完整FFT并调用Observe。 */
++bool FFT_PhaseWindow_Process(const float32_t *samples, uint32_t sample_rate_hz,
++                            uint32_t sequence, uint32_t now_ms);
++void FFT_PhaseWindow_ObserveFullFrame(bool valid, const float32_t *samples,
++                                     uint32_t sample_rate_hz,
++                                     uint32_t sequence, uint32_t now_ms);
++void FFT_PhaseWindow_RecordCycles(uint32_t cycles);
++void FFT_PhaseWindow_Print(uint32_t now_ms);
++/* 只替换已完成有效窗口的显示相位，不改CAL或正弦初相位/重建波形。 */
++bool FFT_PhaseWindow_ApplyForDisplay(void);
++
+ #endif /* FFT_H */

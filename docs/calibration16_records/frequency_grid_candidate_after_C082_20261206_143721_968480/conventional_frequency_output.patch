@@ -1,0 +1,21 @@
+--- FFT/FFT.c
++++ FFT/FFT.c
+@@ -1050,12 +1050,16 @@
+         samples,
+         FFT_SpecAnalyzer_Result.every_peak_freq_point[best_peak],
+         &refined_amplitude);
+     FFT_FittedFundamentalBin = refined_bin /
+         (float32_t)FFT_SpecAnalyzer_Result.every_peak_harmonic_order[best_peak];
+-    refined_frequency_hz = FFT_SnapFrequencyToGrid(
+-        FFT_FittedFundamentalBin * FFT_SpecAnalyzer_Result.resolution_hz);
++    refined_frequency_hz =
++        FFT_FittedFundamentalBin * FFT_SpecAnalyzer_Result.resolution_hz;
++    if(CurrentMeasurementMode != MEASUREMENT_MODE_CONVENTIONAL)
++    {
++        refined_frequency_hz = FFT_SnapFrequencyToGrid(refined_frequency_hz);
++    }
+     if(refined_frequency_hz < FFT_SIGNAL_FREQ_MIN_HZ ||
+        refined_frequency_hz > FFT_SIGNAL_FREQ_MAX_HZ)
+     {
+         FFT_FittedFundamentalBin = 0.0f;
+         return false;

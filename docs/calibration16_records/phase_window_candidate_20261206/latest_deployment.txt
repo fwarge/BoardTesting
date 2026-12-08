@@ -1,0 +1,1 @@
+D:\desktop\STM32\HAL\STM32F407VET6\BoardTesting\EIDE\build\BoardTesting\phase_window_final_20261206_191627\deployment_20261206_192549_743707

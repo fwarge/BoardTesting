@@ -1,0 +1,36 @@
+{
+  "regions": [
+    {
+      "name": "ER_IROM1",
+      "bytes": 187452,
+      "limit": 524288
+    },
+    {
+      "name": "RW_CCM",
+      "bytes": 65536,
+      "limit": 65536
+    },
+    {
+      "name": "RW_IRAM1",
+      "bytes": 93144,
+      "limit": 114688
+    },
+    {
+      "name": "RW_IRAM2",
+      "bytes": 16384,
+      "limit": 16384
+    },
+    {
+      "name": "RW_BKPSRAM",
+      "bytes": 748,
+      "limit": 4096
+    }
+  ],
+  "static_max_stack_bytes": 856,
+  "unknown_stack_information_remains": true,
+  "additional_RAM_vs_D114": 0,
+  "all_RAM_symbols_same_as_D114": true,
+  "per_sample_Step_call_removed": true,
+  "target_processing_time_not_measured": true,
+  "flash_written": false
+}

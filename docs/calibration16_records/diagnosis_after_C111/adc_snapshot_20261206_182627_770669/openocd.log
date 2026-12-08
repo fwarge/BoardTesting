@@ -1,0 +1,63 @@
+C075_SNAPSHOT_RESUMED index=0 elapsed_ms=206 capture_code=0 resume_code=0
+C075_SNAPSHOT_RESUMED index=1 elapsed_ms=199 capture_code=0 resume_code=0
+C075_SNAPSHOT_RESUMED index=2 elapsed_ms=195 capture_code=0 resume_code=0
+
+Open On-Chip Debugger 0.12.0-rc2-g7a1adfbec (2022-11-06-10:08)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+swd
+adapter speed: 2000 kHz
+
+none separate
+
+D:/desktop/STM32/HAL/STM32F407VET6/BoardTesting/docs/calibration16_records/diagnosis_after_C111/adc_snapshot_20261206_182627_770669
+3
+Info : Using CMSIS-DAPv2 interface with VID:PID=0x1a86:0x7021, serial=98288F06029D
+Info : CMSIS-DAP: SWD supported
+Info : CMSIS-DAP: JTAG supported
+Info : CMSIS-DAP: Atomic commands supported
+Info : CMSIS-DAP: Test domain timer supported
+Info : CMSIS-DAP: FW Version = 2.1.0
+Info : CMSIS-DAP: Interface Initialised (SWD)
+Info : SWCLK/TCK = 1 SWDIO/TMS = 1 TDI = 0 TDO = 1 nTRST = 0 nRESET = 1
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 2000 kHz
+Info : SWD DPIDR 0x2ba01477
+Info : [stm32f4x.cpu] Cortex-M4 r0p1 processor detected
+Info : [stm32f4x.cpu] target has 6 breakpoints, 4 watchpoints
+Info : gdb port disabled
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x21000000 pc: 0x08000476 msp: 0x20016808
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x81000000 pc: 0x08004184 msp: 0x20016738
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x81000000 pc: 0x08004172 msp: 0x20016738
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+DEPRECATED! use 'read_memory' not 'mem2array'
+shutdown command invoked

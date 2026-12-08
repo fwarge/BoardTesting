@@ -1,0 +1,786 @@
+{
+  "point_id": "C088_CONV_H1_H2_F200K_WEAK_H2_10MVPP_PHASE359",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C088_CONV_H1_H2_F200K_WEAK_H2_10MVPP_PHASE359_20261206_154120_111.csv",
+  "csv_sha256": "993e8e61f2a0b7997775ee79e0c5eebdba176be4787d760d4760d16cf688711f",
+  "raw_records": 32,
+  "records": 32,
+  "confirmed_reference": {
+    "point_id": "C088_CONV_H1_H2_F200K_WEAK_H2_10MVPP_PHASE359",
+    "components": [
+      {
+        "order": 1,
+        "frequency_hz": 200000,
+        "amplitude_mVpp": 200,
+        "amplitude_peak_mv": 100.0,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 2,
+        "frequency_hz": 400000,
+        "amplitude_mVpp": 10,
+        "amplitude_peak_mv": 5.0,
+        "sine_phase_deg": 359,
+        "relative_phase_deg": 359
+      }
+    ],
+    "ideal_total_vpp_mv": 200.98756285062555,
+    "ideal_ac_rms_mv": 70.79901129253147,
+    "minimum_mv": -100.40819765656387,
+    "maximum_mv": 100.57936519406168,
+    "stationary_points_checked": 2,
+    "method": "Derivative roots over16384 brackets,55 bisections, independently checked with262144 samples.",
+    "dense_grid_total_vpp_mv": 200.98756284627927,
+    "dense_grid_absolute_difference_mv": 4.346276227806811e-09,
+    "status": "planned_not_measured",
+    "source_settings_confirmed": true,
+    "measurement_mode": 1,
+    "input_load_factor": 1.0,
+    "voltage_scale": 1.0,
+    "source_load_ohm": 50,
+    "physical_termination_ohm": 51,
+    "physical_termination_location": "filter input",
+    "source_offset_v": 0,
+    "external_interference": false,
+    "expected_orders": [
+      1,
+      2
+    ],
+    "expected_component_count": 2,
+    "source_waveform": "H1 plus H2 only",
+    "base_frequency_hz": 200000,
+    "expected_fundamental_hz": 200000,
+    "coverage_family": "weak_component_detection_recovery_high_frequency",
+    "planned_dataset_role": "weak_H2_above_nominal_detection_floor_recovery_diagnostic_only",
+    "dataset_role": "weak_H2_above_nominal_detection_floor_recovery_diagnostic_only",
+    "planned_eligible_for_main_calibration_fit": false,
+    "eligible_for_main_calibration_fit": false,
+    "formal_coverage_increment": 0,
+    "independent_validation": false,
+    "used_for_fitting": false,
+    "requested_raw_CAL_records": 32,
+    "requested_base_valid_records_for_capture": 32,
+    "minimum_harmonic_peak_reference_mv": 5.0,
+    "existing_peak_detection_floor_mv": 2.5,
+    "selection_rationale": "Complete the planned6/5/4/10mVpp high-frequency weak-H2 comparison: after C0856mVpp detected32/32, C0865mVpp detected1/32 and C0874mVpp detected0/32, only H2 changes4to10mVpp to check detection recovery. Predeclared diagnostic; retain missing rows, do not promote to formal coverage or fit regardless of detections.",
+    "controlled_change": {
+      "component_order": 2,
+      "previous_source_amplitude_mVpp": 4,
+      "next_source_amplitude_mVpp": 10,
+      "all_other_source_settings_unchanged": true
+    },
+    "capture_script": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_capture.ps1",
+    "capture_note": "Capture32 base-valid CAL frames without requiring H2, retain every protocol row. Base-valid does not mean complete H1/H2.",
+    "analysis_script": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_analyze_detection_point.py",
+    "analysis_note": "Detection-completeness diagnostic; do not use the full-component calibration analyzer or wait for32 detected H2 rows. Report conditional detected-only amplitude/phase separately; no formal increment or fit.",
+    "missing_component_policy": "H2 missing means no reported H2 phase; zero unused slots are unavailable values, not a phase pass. Detected-only statistics cannot establish whole-batch accuracy.",
+    "firmware_directory": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\frequency_output_20261206_144716",
+    "firmware_hex_sha256": "dc036d11adcd4553699f804c481d67b567c5918bf11fbc7c894e0c98805f0ede",
+    "firmware_flash_receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\frequency_output_20261206_144716\\flash_receipt.json",
+    "frozen_extended_fit_report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_refit_after_C084_20261206_151338_482518.json",
+    "frozen_extended_fit_cutoff": "C084",
+    "extended_model_applied_to_firmware": false,
+    "preserve_front_end_bias_setting": true,
+    "front_end_bias_note": "Keep original chain/bias control and source offset0V; ADC DC separately recorded and excluded from AC RMS.",
+    "current_unresolved_issues": "Weak-component detection and phase1degree goals remain unresolved; fixed-model candidates are offline, independent acceptance incomplete.",
+    "source_H2_peak_below_nominal_floor": false,
+    "source_H2_peak_above_nominal_floor": true,
+    "user_source_confirmation_received": true,
+    "user_source_confirmation_text": "ok",
+    "front_end_bias_control_unchanged_confirmed": true
+  },
+  "reference_status": "user_confirmed_source_settings_diagnostic_only",
+  "dataset_role": "weak_H2_above_nominal_detection_floor_recovery_diagnostic_only",
+  "eligible_for_main_calibration_fit": false,
+  "used_for_fitting": false,
+  "formal_coverage_increment": 0,
+  "quality": {
+    "raw_records": 32,
+    "base_valid_records": 32,
+    "qualified_base_records": 32,
+    "H2_detected_records": 32,
+    "H2_missing_records": 0,
+    "invalid_base_records": 0,
+    "H2_detection_fraction": 1.0,
+    "H2_missing_fraction": 0.0,
+    "schema_version": 2,
+    "columns": 76,
+    "mode": 1,
+    "scaling_factors": [
+      1,
+      1
+    ],
+    "order_pattern_counts": {
+      "1,2": 32
+    },
+    "saturated_records": 0,
+    "ADC_error_records": 0,
+    "discarded_uart_lines": 0,
+    "unused_slots_all_zero": true,
+    "dma_overrun_start": 1448417,
+    "dma_overrun_end": 1457046,
+    "dma_overrun_delta": 8629
+  },
+  "statistics": {
+    "fundamental_raw_hz": {
+      "count": 32,
+      "mean": 199984.953125,
+      "median": 199984.953125,
+      "stddev": 0.0,
+      "minimum": 199984.953125,
+      "maximum": 199984.953125
+    },
+    "fundamental_frame_hz": {
+      "count": 32,
+      "mean": 200000.0,
+      "median": 200000.0,
+      "stddev": 0.0,
+      "minimum": 200000.0,
+      "maximum": 200000.0
+    },
+    "vpp_frame_mv": {
+      "count": 32,
+      "mean": 200.67050315625,
+      "median": 200.65860750000002,
+      "stddev": 0.15514596022316562,
+      "minimum": 200.258179,
+      "maximum": 200.942062
+    },
+    "rms_frame_mv": {
+      "count": 32,
+      "mean": 70.68685340625,
+      "median": 70.6905595,
+      "stddev": 0.053798987759332964,
+      "minimum": 70.54039,
+      "maximum": 70.77903
+    },
+    "adc_min_mv": {
+      "count": 32,
+      "mean": 55.49011209375,
+      "median": 54.785156,
+      "stddev": 2.303110903967248,
+      "minimum": 51.5625,
+      "maximum": 61.230469
+    },
+    "adc_max_mv": {
+      "count": 32,
+      "mean": 282.53631596875,
+      "median": 282.788086,
+      "stddev": 2.219577904936968,
+      "minimum": 276.342773,
+      "maximum": 286.816406
+    },
+    "adc_mean_mv": {
+      "count": 32,
+      "mean": 170.759883,
+      "median": 170.7674105,
+      "stddev": 0.21986296308141048,
+      "minimum": 170.089233,
+      "maximum": 171.152145
+    },
+    "adc_ac_rms_mv": {
+      "count": 32,
+      "mean": 68.86405346875,
+      "median": 68.86671050000001,
+      "stddev": 0.052518566026088065,
+      "minimum": 68.744408,
+      "maximum": 68.967392
+    },
+    "sample_rate_nominal_hz": {
+      "count": 32,
+      "mean": 2000000.0,
+      "median": 2000000.0,
+      "stddev": 0.0,
+      "minimum": 2000000.0,
+      "maximum": 2000000.0
+    },
+    "sample_rate_calibrated_hz": {
+      "count": 32,
+      "mean": 2000150.5,
+      "median": 2000150.5,
+      "stddev": 0.0,
+      "minimum": 2000150.5,
+      "maximum": 2000150.5
+    }
+  },
+  "per_record_detection": [
+    {
+      "data_record_index_1_based": 1,
+      "block_sequence": 1530383,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 2,
+      "block_sequence": 1530677,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 3,
+      "block_sequence": 1530971,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 4,
+      "block_sequence": 1531265,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 5,
+      "block_sequence": 1531561,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 6,
+      "block_sequence": 1531855,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 7,
+      "block_sequence": 1532149,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 8,
+      "block_sequence": 1532443,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 9,
+      "block_sequence": 1532737,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 10,
+      "block_sequence": 1533031,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 11,
+      "block_sequence": 1533327,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 12,
+      "block_sequence": 1533621,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 13,
+      "block_sequence": 1533915,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 14,
+      "block_sequence": 1534209,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 15,
+      "block_sequence": 1534503,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 16,
+      "block_sequence": 1534799,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 17,
+      "block_sequence": 1535093,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 18,
+      "block_sequence": 1535387,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 19,
+      "block_sequence": 1535681,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 20,
+      "block_sequence": 1535975,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 21,
+      "block_sequence": 1536271,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 22,
+      "block_sequence": 1536565,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 23,
+      "block_sequence": 1536859,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 24,
+      "block_sequence": 1537153,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 25,
+      "block_sequence": 1537447,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 26,
+      "block_sequence": 1537743,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 27,
+      "block_sequence": 1538037,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 28,
+      "block_sequence": 1538331,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 29,
+      "block_sequence": 1538625,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 30,
+      "block_sequence": 1538919,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 31,
+      "block_sequence": 1539213,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    },
+    {
+      "data_record_index_1_based": 32,
+      "block_sequence": 1539509,
+      "reported_orders": [
+        1,
+        2
+      ],
+      "basic_valid": true,
+      "qualified_base": true,
+      "H2_reported": true,
+      "unused_slots_all_zero": true,
+      "reasons": []
+    }
+  ],
+  "qualified_base_indices_1_based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+  ],
+  "H2_detected_indices_1_based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+  ],
+  "H2_missing_indices_1_based": [],
+  "invalid_records": [],
+  "conditional_H2_statistics": {
+    "records": 32,
+    "indices_1_based": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "amplitude_raw_peak_mv": {
+      "count": 32,
+      "mean": 4.7557093125000005,
+      "median": 4.7592295,
+      "stddev": 0.0849800695433337,
+      "minimum": 4.628768,
+      "maximum": 5.013323
+    },
+    "amplitude_frame_peak_mv": {
+      "count": 32,
+      "mean": 5.00241725,
+      "median": 5.006118,
+      "stddev": 0.08930619405974874,
+      "minimum": 4.86901,
+      "maximum": 5.273137
+    },
+    "phase_raw": {
+      "count": 32,
+      "circular_mean_deg": 351.1951262978926,
+      "circular_stddev_deg": 0.731382720027125,
+      "circular_mean_error_deg": -7.804873702107386,
+      "maximum_absolute_error_deg": 9.686126999999999,
+      "minimum_signed_error_deg": -9.686126999999999,
+      "maximum_signed_error_deg": -6.570922999999993
+    },
+    "phase_calibrated": {
+      "count": 32,
+      "circular_mean_deg": 358.5856665794455,
+      "circular_stddev_deg": 0.7313836060829118,
+      "circular_mean_error_deg": -0.41433342055449884,
+      "maximum_absolute_error_deg": 2.2955929999999967,
+      "minimum_signed_error_deg": -2.2955929999999967,
+      "maximum_signed_error_deg": 0.819611000000009
+    },
+    "conditional_on_detection": false,
+    "single_observation_spread_not_informative": false,
+    "scope": "all_captured_records",
+    "establishes_whole_batch_phase_accuracy": false,
+    "note": "All captured records contain H2; diagnostic statistics do not constitute independent formal acceptance."
+  },
+  "phase_statistics": {},
+  "current_acceptance_checks": {},
+  "H2_detection_complete": true,
+  "whole_batch_phase_accuracy_claimed": false,
+  "formal_phase_acceptance_performed": false,
+  "missing_H2_phase_policy": "Unavailable; zero unused-slot fields are not phase0 and not a pass.",
+  "conditional_statistics_scope": "All captured records contain H2; diagnostic only, not independent formal acceptance.",
+  "no_additional_wait_for_detected_H2": true,
+  "firmware_directory": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\frequency_output_20261206_144716",
+  "firmware_hex_sha256": "dc036d11adcd4553699f804c481d67b567c5918bf11fbc7c894e0c98805f0ede",
+  "new_mcu_halt_or_firmware_operation": false,
+  "formal_group_count_unchanged": 83,
+  "formal_records_unchanged": 2656,
+  "next_diagnostic_reference_plan": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C089_CONV_H1_H2_F20K_WEAK_H2_10MVPP_PHASE359_reference_plan.json",
+  "report_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C088_CONV_H1_H2_F200K_WEAK_H2_10MVPP_PHASE359_20261206_154120_111_report.md",
+  "report_sha256": "509ec66014f72e362a6310c32026ca48a2a24f83be994bbff983913052858a2b"
+}

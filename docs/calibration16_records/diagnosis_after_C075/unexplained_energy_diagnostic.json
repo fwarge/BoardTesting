@@ -1,0 +1,169 @@
+[
+  {
+    "point_id": "C068_CONV_H1_H14_H15_H16_F10K_PHASE180",
+    "source_H1_mVpp": 80,
+    "residual_energy_mean_mv2": 9.237531662943539,
+    "residual_energy_min_mv2": 6.50468138067572,
+    "residual_energy_max_mv2": 12.3861940209581,
+    "unexplained_rms_mv": 3.039330791957917,
+    "mean_reconstruction_max_disagreement_mv": 0.0010544630628430696,
+    "phase_comparison_under_white_noise_assumption": {
+      "h14": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 1.3774928454825153,
+        "observed_raw_circular_std_deg": 1.8783327494445583,
+        "observed_to_prediction_ratio": 1.363588025596319
+      },
+      "h15": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 1.4724016591933107,
+        "observed_raw_circular_std_deg": 1.9215405650654744,
+        "observed_to_prediction_ratio": 1.3050383046418428
+      },
+      "h16": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 1.5676186019223333,
+        "observed_raw_circular_std_deg": 1.9975705419484882,
+        "observed_to_prediction_ratio": 1.274270756610642
+      }
+    },
+    "note": "The finite-sample fitted waveform is reconstructed from logged raw amplitudes, absolute phases, raw frequencies and fitted DC. Under exact LS orthogonality, leftover centered energy estimates residual power. With logged precision and different host trig, use this as an approximate diagnostic, not proof of white noise or hardware cause."
+  },
+  {
+    "point_id": "C071_CONV_H1_H14_H15_H16_F10K_H1_180_PHASE180",
+    "source_H1_mVpp": 180,
+    "residual_energy_mean_mv2": 2.024281370253277,
+    "residual_energy_min_mv2": -1.7603338046028512,
+    "residual_energy_max_mv2": 4.692428198990456,
+    "unexplained_rms_mv": 1.4227724239151098,
+    "mean_reconstruction_max_disagreement_mv": 0.00232463844912445,
+    "phase_comparison_under_white_noise_assumption": {
+      "h14": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 0.30822372617121363,
+        "observed_raw_circular_std_deg": 0.9299723036808879,
+        "observed_to_prediction_ratio": 3.017198952310058
+      },
+      "h15": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 0.3268158611271569,
+        "observed_raw_circular_std_deg": 0.9385216590378409,
+        "observed_to_prediction_ratio": 2.871713924168089
+      },
+      "h16": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 0.3456705134157363,
+        "observed_raw_circular_std_deg": 0.8960049695447004,
+        "observed_to_prediction_ratio": 2.5920781055081763
+      }
+    },
+    "note": "The finite-sample fitted waveform is reconstructed from logged raw amplitudes, absolute phases, raw frequencies and fitted DC. Under exact LS orthogonality, leftover centered energy estimates residual power. With logged precision and different host trig, use this as an approximate diagnostic, not proof of white noise or hardware cause."
+  },
+  {
+    "point_id": "C072_CONV_H1_H14_H15_H16_F10K_H1_20_PHASE180",
+    "source_H1_mVpp": 20,
+    "residual_energy_mean_mv2": 10.896833391759227,
+    "residual_energy_min_mv2": 8.610195137400012,
+    "residual_energy_max_mv2": 14.219176002942959,
+    "unexplained_rms_mv": 3.3010352000182044,
+    "mean_reconstruction_max_disagreement_mv": 0.0003104069720336611,
+    "phase_comparison_under_white_noise_assumption": {
+      "h14": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 5.887033654194923,
+        "observed_raw_circular_std_deg": 5.098848931603277,
+        "observed_to_prediction_ratio": 0.8661151321888555
+      },
+      "h15": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 6.306540145710728,
+        "observed_raw_circular_std_deg": 5.458343889244782,
+        "observed_to_prediction_ratio": 0.8655052950003291
+      },
+      "h16": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 6.726169991683921,
+        "observed_raw_circular_std_deg": 5.827436294624377,
+        "observed_to_prediction_ratio": 0.8663825478436142
+      }
+    },
+    "note": "The finite-sample fitted waveform is reconstructed from logged raw amplitudes, absolute phases, raw frequencies and fitted DC. Under exact LS orthogonality, leftover centered energy estimates residual power. With logged precision and different host trig, use this as an approximate diagnostic, not proof of white noise or hardware cause."
+  },
+  {
+    "point_id": "C073_CONV_H1_H3_H16_F20K_MIXED_PHASE45_225",
+    "source_H1_mVpp": 80,
+    "residual_energy_mean_mv2": 10.086747852794609,
+    "residual_energy_min_mv2": 7.730920236735301,
+    "residual_energy_max_mv2": 13.53950865297702,
+    "unexplained_rms_mv": 3.1759640824157014,
+    "mean_reconstruction_max_disagreement_mv": 6.320022259842517e-05,
+    "phase_comparison_under_white_noise_assumption": {
+      "h3": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 0.3672185441097241,
+        "observed_raw_circular_std_deg": 0.3788137255653331,
+        "observed_to_prediction_ratio": 1.0315756969292498
+      },
+      "h16": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 1.6515084811407024,
+        "observed_raw_circular_std_deg": 1.6602041219235766,
+        "observed_to_prediction_ratio": 1.0052652716484194
+      }
+    },
+    "note": "The finite-sample fitted waveform is reconstructed from logged raw amplitudes, absolute phases, raw frequencies and fitted DC. Under exact LS orthogonality, leftover centered energy estimates residual power. With logged precision and different host trig, use this as an approximate diagnostic, not proof of white noise or hardware cause."
+  },
+  {
+    "point_id": "C074_CONV_H1_H2_H5_H9_H16_F30K_MIXED_HIGH",
+    "source_H1_mVpp": 145,
+    "residual_energy_mean_mv2": 3.7215597467270527,
+    "residual_energy_min_mv2": 0.192808422158123,
+    "residual_energy_max_mv2": 6.334493197388838,
+    "unexplained_rms_mv": 1.9291344553262877,
+    "mean_reconstruction_max_disagreement_mv": 0.0015698893106161904,
+    "phase_comparison_under_white_noise_assumption": {
+      "h2": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 0.0901064530884843,
+        "observed_raw_circular_std_deg": 0.18032301283552638,
+        "observed_to_prediction_ratio": 2.0012219619659164
+      },
+      "h5": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 0.19056518658639948,
+        "observed_raw_circular_std_deg": 0.28523352819667813,
+        "observed_to_prediction_ratio": 1.496776684692917
+      },
+      "h9": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 0.3333822395487695,
+        "observed_raw_circular_std_deg": 0.566758598788301,
+        "observed_to_prediction_ratio": 1.700026370797091
+      },
+      "h16": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 0.5748192741333441,
+        "observed_raw_circular_std_deg": 1.0799563444007727,
+        "observed_to_prediction_ratio": 1.8787754569103907
+      }
+    },
+    "note": "The finite-sample fitted waveform is reconstructed from logged raw amplitudes, absolute phases, raw frequencies and fitted DC. Under exact LS orthogonality, leftover centered energy estimates residual power. With logged precision and different host trig, use this as an approximate diagnostic, not proof of white noise or hardware cause."
+  },
+  {
+    "point_id": "C075_CONV_H1_H2_H5_H9_H16_F30K_MIXED_LOW",
+    "source_H1_mVpp": 29,
+    "residual_energy_mean_mv2": 11.282985447458433,
+    "residual_energy_min_mv2": 8.210400803298569,
+    "residual_energy_max_mv2": 14.842341251584884,
+    "unexplained_rms_mv": 3.359015547367775,
+    "mean_reconstruction_max_disagreement_mv": 0.00019940747935720537,
+    "phase_comparison_under_white_noise_assumption": {
+      "h2": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 0.7785533315339644,
+        "observed_raw_circular_std_deg": 0.8974572054722847,
+        "observed_to_prediction_ratio": 1.152724121935291
+      },
+      "h5": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 1.645923295208112,
+        "observed_raw_circular_std_deg": 1.763262689616981,
+        "observed_to_prediction_ratio": 1.0712909251302822
+      },
+      "h9": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 2.8348755038370985,
+        "observed_raw_circular_std_deg": 3.162710820724299,
+        "observed_to_prediction_ratio": 1.1156436381221906
+      },
+      "h16": {
+        "white_independent_sample_noise_phase_std_prediction_deg": 4.864895462392984,
+        "observed_raw_circular_std_deg": 5.224286348210048,
+        "observed_to_prediction_ratio": 1.0738743285637393
+      }
+    },
+    "note": "The finite-sample fitted waveform is reconstructed from logged raw amplitudes, absolute phases, raw frequencies and fitted DC. Under exact LS orthogonality, leftover centered energy estimates residual power. With logged precision and different host trig, use this as an approximate diagnostic, not proof of white noise or hardware cause."
+  }
+]

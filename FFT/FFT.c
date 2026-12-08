@@ -149,6 +149,24 @@ static float32_t FFT_GetConventionalPhaseCalibrationRad(
         frequency_square;
 }
 
+static float32_t FFT_GetAntiInterferencePhaseCalibrationRad(
+    float32_t frequency_hz)
+{
+    float32_t normalized_frequency =
+        frequency_hz / FFT_ANTI_INTERFERENCE_AMPLITUDE_FREQ_HZ;
+    float32_t frequency_square;
+
+    if(normalized_frequency < 0.0f) normalized_frequency = 0.0f;
+    if(normalized_frequency > 1.0f) normalized_frequency = 1.0f;
+    frequency_square = normalized_frequency * normalized_frequency;
+    return FFT_ANTI_INTERFERENCE_PHASE_CAL_C0 +
+        FFT_ANTI_INTERFERENCE_PHASE_CAL_C2 * frequency_square +
+        FFT_ANTI_INTERFERENCE_PHASE_CAL_C3 * frequency_square *
+            normalized_frequency +
+        FFT_ANTI_INTERFERENCE_PHASE_CAL_C4 * frequency_square *
+        frequency_square;
+}
+
 static float32_t FFT_GetAntiInterferenceAmplitudeCalibrationFactor(
     float32_t frequency_hz,
     float32_t amplitude_mv)
@@ -178,8 +196,8 @@ static float32_t FFT_GetAntiInterferenceAmplitudeCalibrationFactor(
         FFT_ANTI_INTERFERENCE_AMPLITUDE_CAL_A2 * frequency_square *
             amplitude_weight;
 
-    if(calibration_factor < 0.98f) calibration_factor = 0.98f;
-    if(calibration_factor > 1.08f) calibration_factor = 1.08f;
+    if(calibration_factor < 0.95f) calibration_factor = 0.95f;
+    if(calibration_factor > 1.10f) calibration_factor = 1.10f;
     return calibration_factor;
 }
 
@@ -921,6 +939,15 @@ static bool FFT_RefitSelectedHarmonicComponents(const float32_t *samples,
 
             FFT_SpecAnalyzer_Result.every_peak_phase_rad[peak] -=
                 FFT_GetConventionalPhaseCalibrationRad(frequency_hz);
+        }
+        else if(CurrentMeasurementMode == MEASUREMENT_MODE_ANTI_INTERFERENCE)
+        {
+            float32_t frequency_hz =
+                FFT_SpecAnalyzer_Result.every_peak_freq_point[peak] *
+                FFT_SpecAnalyzer_Result.resolution_hz;
+
+            FFT_SpecAnalyzer_Result.every_peak_phase_rad[peak] -=
+                FFT_GetAntiInterferencePhaseCalibrationRad(frequency_hz);
         }
     }
     for(peak = 0U; peak < FFT_SpecAnalyzer_Result.peak_count; peak++)
@@ -1887,13 +1914,15 @@ void FFT_Calibration_Print(const float32_t *samples,
     length = snprintf(
         &FFT_CalibrationPrintText[offset],
         sizeof(FFT_CalibrationPrintText) - offset,
-        ",%.3f,%.3f,%.3f,%lu,%lu,%lu\r\n",
+        ",%.3f,%.3f,%.3f,%lu,%lu,%lu,%.3f\r\n",
         (double)minimum,
         (double)maximum,
         (double)(sum / (float32_t)FFT_LEN),
         (unsigned long)saturated_count,
         (unsigned long)ADCs_DMA_OverrunCount,
-        (unsigned long)ADCs_ErrorCode);
+        (unsigned long)ADCs_ErrorCode,
+        (double)(FFT_FittedFundamentalBin *
+                 FFT_CalibrationFrameResult.resolution_hz));
     if(length <= 0) return;
     if(length >= (int)(sizeof(FFT_CalibrationPrintText) - offset))
         length = sizeof(FFT_CalibrationPrintText) - offset - 1U;
@@ -2022,13 +2051,15 @@ void FFT_AntiInterferenceCalibration_Print(const float32_t *samples,
     length = snprintf(
         &FFT_CalibrationPrintText[offset],
         sizeof(FFT_CalibrationPrintText) - offset,
-        ",%.3f,%.3f,%.3f,%lu,%lu,%lu\r\n",
+        ",%.3f,%.3f,%.3f,%lu,%lu,%lu,%.3f\r\n",
         (double)minimum,
         (double)maximum,
         (double)(sum / (float32_t)FFT_LEN),
         (unsigned long)saturated_count,
         (unsigned long)ADCs_DMA_OverrunCount,
-        (unsigned long)ADCs_ErrorCode);
+        (unsigned long)ADCs_ErrorCode,
+        (double)(FFT_FittedFundamentalBin *
+                 FFT_CalibrationFrameResult.resolution_hz));
     if(length <= 0) return;
     if(length >= (int)(sizeof(FFT_CalibrationPrintText) - offset))
         length = sizeof(FFT_CalibrationPrintText) - offset - 1U;

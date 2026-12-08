@@ -1,0 +1,477 @@
+{
+  "method": "Center each harmonic to remove fixed means; project32x4 errors onto order vector[2,5,9,16]. This diagnoses a common factor consistent with fundamental phase-estimation noise, not unique proof of physical origin. Apply the previously frozenC111 model, then calculate nonoverlapping circular block means as a latency/variance feasibility probe.",
+  "common_order_scaled_factor_stddev_deg": 0.3436215755590586,
+  "fraction_of_centered_relative_phase_energy_explained_by_order_scaled_factor": 0.9961780177677558,
+  "correlations": {
+    "2": 0.9619678625449393,
+    "5": 0.9904431972896834,
+    "9": 0.9977277945421282,
+    "16": 0.9996643936337655
+  },
+  "harmonics": {
+    "H2": {
+      "raw_centered_stddev_deg": 0.6639575162792634,
+      "raw_stddev_divided_by_order_deg": 0.3319787581396317,
+      "correlation_with_H16": 0.9611250010279723,
+      "frozen_model_offset_deg": 0.648722453992169,
+      "frozen_model_mean_error_deg": 0.12294806665341663,
+      "frozen_model_single_frame_max_error_deg": 1.3310127716078335,
+      "block_circular_averages": {
+        "1": {
+          "nonoverlapping_outputs": 32,
+          "maximum_absolute_error_deg": 1.3310127716078335,
+          "output_signed_error_deg": [
+            0.616700888207833,
+            -0.14594841559217064,
+            0.47562697340782956,
+            -0.42279561949216804,
+            -0.8694274383921702,
+            -0.675755317892166,
+            -0.9432867700921697,
+            0.2940942056078293,
+            0.6066470771078323,
+            -0.46330547149216755,
+            -0.4836730955921716,
+            0.6843080355078279,
+            0.3844644385078291,
+            -1.0486080596921687,
+            -0.35044023789217027,
+            1.1176683978078281,
+            0.42507355560783333,
+            -0.41285746689216785,
+            0.30262192420782924,
+            -0.7609341522921703,
+            1.3310127716078335,
+            0.45482050960782994,
+            1.1779106663078334,
+            0.10836451400783398,
+            0.40764803550782824,
+            0.9180624948078299,
+            -0.21528399979216806,
+            0.2072415201078308,
+            1.1212898782078278,
+            -0.6613026375921698,
+            0.05009252770782746,
+            0.7042982917078313
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "2": {
+          "nonoverlapping_outputs": 16,
+          "maximum_absolute_error_deg": 0.8929166406078318,
+          "output_signed_error_deg": [
+            0.23537623630783114,
+            0.026415676957830748,
+            -0.772591378142168,
+            -0.3245962822421702,
+            0.07167080280783232,
+            0.10031746995782816,
+            -0.3320718105921698,
+            0.3836140799578289,
+            0.006108044357832741,
+            -0.2291561140421705,
+            0.8929166406078318,
+            0.6431375901578336,
+            0.6628552651578291,
+            -0.0040212398421686215,
+            0.22999362030782905,
+            0.3771954097078294
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "4": {
+          "nonoverlapping_outputs": 8,
+          "maximum_absolute_error_deg": 0.7680280099425966,
+          "output_signed_error_deg": [
+            0.13089640525422988,
+            -0.5486001999657008,
+            0.0859940765564629,
+            0.025770442139217316,
+            -0.11152307400023605,
+            0.7680280099425966,
+            0.32941649212823754,
+            0.30359836815430224
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "8": {
+          "nonoverlapping_outputs": 4,
+          "maximum_absolute_error_deg": 0.32825208095768393,
+          "output_signed_error_deg": [
+            -0.2088503000122575,
+            0.05588303985225115,
+            0.32825208095768393,
+            0.31650771529764454
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "16": {
+          "nonoverlapping_outputs": 2,
+          "maximum_absolute_error_deg": 0.32237983958037875,
+          "output_signed_error_deg": [
+            -0.07648518349660821,
+            0.32237983958037875
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "32": {
+          "nonoverlapping_outputs": 1,
+          "maximum_absolute_error_deg": 0.12294806665341663,
+          "output_signed_error_deg": [
+            0.12294806665341663
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        }
+      }
+    },
+    "H5": {
+      "raw_centered_stddev_deg": 1.6988393145890994,
+      "raw_stddev_divided_by_order_deg": 0.3397678629178199,
+      "correlation_with_H16": 0.9882659725380886,
+      "frozen_model_offset_deg": 1.6741649095518414,
+      "frozen_model_mean_error_deg": 0.6322115830813687,
+      "frozen_model_single_frame_max_error_deg": 4.172812495448149,
+      "block_circular_averages": {
+        "1": {
+          "nonoverlapping_outputs": 32,
+          "maximum_absolute_error_deg": 4.172812495448149,
+          "output_signed_error_deg": [
+            2.066087548448145,
+            0.46326970844814475,
+            1.7452844904481495,
+            -0.6572038145518421,
+            -2.4279779405518345,
+            -2.026636934551839,
+            -1.5108391495518494,
+            0.7140691324481521,
+            1.7593939534481604,
+            -0.6258297955518446,
+            -1.1510867105518445,
+            2.150534754448167,
+            0.7807115154481676,
+            -2.661208410551829,
+            -0.10285268355183796,
+            2.0929584214481523,
+            1.4054247494481515,
+            -0.6397966225518347,
+            2.2179335804481535,
+            -1.4368355305518536,
+            3.321511377448168,
+            1.8626277664481634,
+            4.172812495448149,
+            -0.24666459455183823,
+            1.054803818448171,
+            1.8037058314481627,
+            -0.8294646005518518,
+            1.5027517014481544,
+            3.0236754014481515,
+            -0.3589196635518521,
+            0.6387972594481609,
+            2.1288696214481675
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "2": {
+          "nonoverlapping_outputs": 16,
+          "maximum_absolute_error_deg": 2.5920695719481657,
+          "output_signed_error_deg": [
+            1.264678628448145,
+            0.5440403379481537,
+            -2.2273074375518367,
+            -0.3983850085518487,
+            0.5667820789481579,
+            0.4997240219481612,
+            -0.9402484475518309,
+            0.9950528689481574,
+            0.38281406344815827,
+            0.3905490249481501,
+            2.5920695719481657,
+            1.963073950448155,
+            1.4292548249481667,
+            0.3366435504481513,
+            1.3323778689481498,
+            1.3838334404481643
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "4": {
+          "nonoverlapping_outputs": 8,
+          "maximum_absolute_error_deg": 2.277675995619934,
+          "output_signed_error_deg": [
+            0.9043814577774839,
+            -1.3129296147532303,
+            0.5332563778299737,
+            0.027531674053300457,
+            0.38668086852353445,
+            2.277675995619934,
+            0.8829999325720533,
+            1.3581101724292555
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "8": {
+          "nonoverlapping_outputs": 4,
+          "maximum_absolute_error_deg": 1.3321342237137066,
+          "output_signed_error_deg": [
+            -0.2042485191519991,
+            0.2804122247055308,
+            1.3321342237137066,
+            1.120543111109428
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "16": {
+          "nonoverlapping_outputs": 2,
+          "maximum_absolute_error_deg": 1.226322885985902,
+          "output_signed_error_deg": [
+            0.03808077333062225,
+            1.226322885985902
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "32": {
+          "nonoverlapping_outputs": 1,
+          "maximum_absolute_error_deg": 0.6322115830813687,
+          "output_signed_error_deg": [
+            0.6322115830813687
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        }
+      }
+    },
+    "H9": {
+      "raw_centered_stddev_deg": 3.185321361968224,
+      "raw_stddev_divided_by_order_deg": 0.3539245957742471,
+      "correlation_with_H16": 0.9959152860427366,
+      "frozen_model_offset_deg": 1.2813991322641924,
+      "frozen_model_mean_error_deg": 1.1508211149940344,
+      "frozen_model_single_frame_max_error_deg": 7.420425907735824,
+      "block_circular_averages": {
+        "1": {
+          "nonoverlapping_outputs": 32,
+          "maximum_absolute_error_deg": 7.420425907735823,
+          "output_signed_error_deg": [
+            4.299014432735765,
+            0.4556113197358003,
+            2.4577280507358013,
+            -0.37088892626416614,
+            -4.821461933264169,
+            -3.551427414264191,
+            -3.8586569512642037,
+            1.2183775907357757,
+            3.3406902827358125,
+            -0.7879938932641664,
+            -1.904504653264206,
+            3.453608450735777,
+            1.9786295537358056,
+            -4.901989863264186,
+            -0.20605540026422764,
+            4.844611307735766,
+            2.253507556735775,
+            -1.6008396812641705,
+            4.103863631735812,
+            -2.939994346264194,
+            5.961453332735806,
+            4.162589997735783,
+            7.420425907735823,
+            0.14830175573582108,
+            1.3944541737358294,
+            3.924532235735802,
+            -1.2078825052641888,
+            2.983795140735827,
+            5.323509339735841,
+            -0.8510301642641536,
+            0.4801577667357776,
+            3.6148062647358246
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "2": {
+          "nonoverlapping_outputs": 16,
+          "maximum_absolute_error_deg": 5.062021665235796,
+          "output_signed_error_deg": [
+            2.3773128762357825,
+            1.0434195622358178,
+            -4.18644467376418,
+            -1.3201396802642138,
+            1.276348194735823,
+            0.7745518987357857,
+            -1.4616801547641898,
+            2.3192779537357695,
+            0.32633393773580227,
+            0.5819346427358083,
+            5.062021665235796,
+            3.7843638317358224,
+            2.6594932047358157,
+            0.8879563177358193,
+            2.2362395877358443,
+            2.0474820157358007
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "4": {
+          "nonoverlapping_outputs": 8,
+          "maximum_absolute_error_deg": 4.4237970413511025,
+          "output_signed_error_deg": [
+            1.7102802183562782,
+            -2.7539518441463446,
+            1.0255057923039483,
+            0.4295857517852434,
+            0.454049645075181,
+            4.4237970413511025,
+            1.7739131828924608,
+            2.141809922127945
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "8": {
+          "nonoverlapping_outputs": 4,
+          "maximum_absolute_error_deg": 2.439022171201674,
+          "output_signed_error_deg": [
+            -0.5214639793242016,
+            0.7277023664128666,
+            2.439022171201674,
+            1.9578304139743916
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "16": {
+          "nonoverlapping_outputs": 2,
+          "maximum_absolute_error_deg": 2.198302335912579,
+          "output_signed_error_deg": [
+            0.10312138576322505,
+            2.198302335912579
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "32": {
+          "nonoverlapping_outputs": 1,
+          "maximum_absolute_error_deg": 1.1508211149940344,
+          "output_signed_error_deg": [
+            1.1508211149940344
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        }
+      }
+    },
+    "H16": {
+      "raw_centered_stddev_deg": 5.468854941317335,
+      "raw_stddev_divided_by_order_deg": 0.3418034338323334,
+      "correlation_with_H16": 1.0,
+      "frozen_model_offset_deg": -12.226498184910184,
+      "frozen_model_mean_error_deg": 2.1924893954479017,
+      "frozen_model_single_frame_max_error_deg": 13.233687782410158,
+      "block_circular_averages": {
+        "1": {
+          "nonoverlapping_outputs": 32,
+          "maximum_absolute_error_deg": 13.233687782410158,
+          "output_signed_error_deg": [
+            6.813160612510188,
+            1.101375302110199,
+            4.117727540610161,
+            -0.7311808454898313,
+            -8.0138313451898,
+            -5.4121776800897985,
+            -6.628359572089806,
+            3.196675621610183,
+            5.443328719810182,
+            -1.7505706404898262,
+            -2.165293351489794,
+            5.949419442010168,
+            3.8912931093101686,
+            -8.722987915889831,
+            0.061090877310192575,
+            8.217200705010185,
+            4.414435510110167,
+            -1.944084474089806,
+            7.168325892810201,
+            -4.968752695289794,
+            10.828338310610178,
+            6.701464705510177,
+            13.233687782410158,
+            0.4867935119101787,
+            2.4796988230101817,
+            6.722237134210189,
+            -2.3616560560898,
+            5.074317847910181,
+            8.993689396610165,
+            -1.4949139268898364,
+            1.586855585210202,
+            7.820953201010212
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "2": {
+          "nonoverlapping_outputs": 16,
+          "maximum_absolute_error_deg": 8.764901508060179,
+          "output_signed_error_deg": [
+            3.957267957310194,
+            1.6932733475601651,
+            -6.713004512639798,
+            -1.7158419752398117,
+            1.8463790396601778,
+            1.8920630452601872,
+            -2.415847403289831,
+            4.139145791160189,
+            1.2351755180101802,
+            1.0997865987602038,
+            8.764901508060179,
+            6.860240647160168,
+            4.600967978610186,
+            1.3563308959101907,
+            3.749387734860164,
+            4.703904393110208
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "4": {
+          "nonoverlapping_outputs": 8,
+          "maximum_absolute_error_deg": 7.815214541458055,
+          "output_signed_error_deg": [
+            2.8250740958722647,
+            -4.218701525578869,
+            1.8692149030685359,
+            0.867450136347095,
+            1.1676191325124095,
+            7.815214541458055,
+            2.979802722902382,
+            4.227293766290957
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "8": {
+          "nonoverlapping_outputs": 4,
+          "maximum_absolute_error_deg": 4.491450291603036,
+          "output_signed_error_deg": [
+            -0.6938968794404821,
+            1.3692586357431056,
+            4.491450291603036,
+            3.603213105833883
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "16": {
+          "nonoverlapping_outputs": 2,
+          "maximum_absolute_error_deg": 4.0466968544641375,
+          "output_signed_error_deg": [
+            0.3376062845446387,
+            4.0466968544641375
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        },
+        "32": {
+          "nonoverlapping_outputs": 1,
+          "maximum_absolute_error_deg": 2.1924893954479017,
+          "output_signed_error_deg": [
+            2.1924893954479017
+          ],
+          "note": "Diagnostic aggregation only. Not current firmware measurements, not independent acceptance, and not a substitute for prior single-frame acceptance."
+        }
+      }
+    }
+  },
+  "frozen_fit_report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_refit_after_C111_20261206_180112_285639.json",
+  "new_firmware_changes": false,
+  "independent_acceptance": false,
+  "phase_target_not_redefined": true
+}

@@ -206,8 +206,8 @@ int main(void)
       if(FFT_FreqSpec_Process(ADCs_ConvCpltData_Buf, ADCs_SampleRate_Hz))// 计算频谱
       {
         ADCs_FFT_Result = FFT_SpecAnalyzer_Result;      // 获取频谱分析结果
-        // FFT_Calibration_Print(ADCs_ConvCpltData_Buf, ADCs_BlockSequence); // 常规模式校准接口,串口1发送CAL数据
-        // FFT_AntiInterferenceCalibration_Print(ADCs_ConvCpltData_Buf, ADCs_BlockSequence); // 抗干扰模式校准接口,串口1发送ACAL数据
+        FFT_Calibration_Print(ADCs_ConvCpltData_Buf, ADCs_BlockSequence); // 常规模式校准接口,串口1发送CAL数据
+        FFT_AntiInterferenceCalibration_Print(ADCs_ConvCpltData_Buf, ADCs_BlockSequence); // 抗干扰模式校准接口,串口1发送ACAL数据
         // FFT_Result_Print(&FFT_SpecAnalyzer_Result);// 打印频谱分析结果
       }
       if(FFT_MagSpec_Process(ADCs_ConvCpltData_Buf, FFT_WINDOW_FLAT_TOP)) // 计算幅值谱

@@ -1,0 +1,78 @@
+{
+  "total_window_outcomes": 32,
+  "valid_windows": 32,
+  "invalid_windows": 0,
+  "all_outcomes_retained": true,
+  "max_absolute_phase_error_deg": {
+    "2": 0.14633200000000102
+  },
+  "phase_pass_32_windows": true,
+  "formal_coverage_increment": 0,
+  "eligible_for_main_calibration_fit": false,
+  "note": "仅判断本批相位；不代替原始CAL幅度/频率验收，不重新标记历史批次。",
+  "metadata": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D117R_SAME_SETTINGS_REPEAT_HIGHAMP_20261206_201830_168.json",
+  "csv_sha256": "60182afb82d85491c0c9de8a94cb2c5e6bb333ee60b96ee22b37e067c2cd2dc2",
+  "elapsed_ms_range": [
+    1046,
+    1049
+  ],
+  "blocks_range": [
+    330,
+    331
+  ],
+  "host_interval_s_range": [
+    1.0377718000000002,
+    1.0497236999999995
+  ],
+  "max_processing_cycles": 398248,
+  "max_processing_ms": 2.3705238095238097,
+  "window_id_range": [
+    818,
+    849
+  ],
+  "response_pass": true,
+  "phase_stats": {
+    "1": {
+      "reference_deg": 0,
+      "circular_mean_deg": 0.0,
+      "raw_circular_mean_deg": 0.0,
+      "mean_signed_error_deg": 0.0,
+      "max_absolute_error_deg": 0.0,
+      "std_unwrapped_error_deg": 0.0,
+      "covering_arc_deg": 0.0,
+      "oracle_constant_minimax_floor_deg": 0.0,
+      "oracle_floor_is_not_applied_correction": true,
+      "all32_pass": true
+    },
+    "2": {
+      "reference_deg": 90,
+      "circular_mean_deg": 90.04962577925433,
+      "raw_circular_mean_deg": 71.66148043550437,
+      "mean_signed_error_deg": 0.04962577925431333,
+      "max_absolute_error_deg": 0.14633200000000102,
+      "std_unwrapped_error_deg": 0.03925486293666313,
+      "covering_arc_deg": 0.17364499999996497,
+      "oracle_constant_minimax_floor_deg": 0.08682249999998248,
+      "oracle_floor_is_not_applied_correction": true,
+      "all32_pass": true
+    }
+  },
+  "source_capture_error": null,
+  "independent_validation": false,
+  "original_CAL_records": 32,
+  "original_CAL_invalid_records": 0,
+  "original_CAL_32_complete": true,
+  "original_CAL_all_paired": true,
+  "single_frame_metrics_max_error": {
+    "H1_frequency_hz": 0.0,
+    "H1_peak_mv": 0.8222959999999944,
+    "H2_frequency_hz": 0.0,
+    "H2_peak_mv": 0.7832870000000014,
+    "total_vpp_mv": 1.6465450000000033,
+    "ac_rms_mv": 0.6182930351999687
+  },
+  "amplitude_pass_1mv": false,
+  "frequency_printed_exact": true,
+  "overall_this_configuration_pass": false,
+  "global_accuracy_pass_claim": false
+}

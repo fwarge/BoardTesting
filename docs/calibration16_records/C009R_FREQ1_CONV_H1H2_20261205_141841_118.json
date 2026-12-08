@@ -1,0 +1,62 @@
+{
+  "point_id": "C009R_FREQ1_CONV_H1H2",
+  "port": "COM14",
+  "baud": 921600,
+  "format": "8N1",
+  "started_utc": "2026-12-05T06:18:41.1440554Z",
+  "completed_utc": "2026-12-05T06:19:00.2937963Z",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C009R_FREQ1_CONV_H1H2_20261205_141841_118.csv",
+  "accepted_records": 32,
+  "usable_records": 32,
+  "requested_usable_records": 32,
+  "discarded_lines": 0,
+  "error": null,
+  "reference_status": "suspected_unterminated_input_due_to_poor_51ohm_contact",
+  "dataset_role": "post_initial_frequency_update_same_configuration_retest_pending_reference",
+  "eligible_for_main_calibration_fit": false,
+  "proposed_reference": {
+    "source_waveform": "H1 plus H2 only",
+    "fundamental_hz": 245000,
+    "source_offset_v": 0,
+    "external_interference": false,
+    "source_load_ohm": 50,
+    "impedance_matched": true,
+    "measurement_mode": 1,
+    "analog_chain": [
+      "signal source",
+      "bias module",
+      "filter",
+      "ADC"
+    ],
+    "reference_plane": "signal-source output before bias module and filter",
+    "components": [
+      {
+        "order": 1,
+        "frequency_hz": 245000,
+        "amplitude_mVpp": 100,
+        "amplitude_peak_mv": 50,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 2,
+        "frequency_hz": 490000,
+        "amplitude_mVpp": 40,
+        "amplitude_peak_mv": 20,
+        "sine_phase_deg": 90,
+        "relative_phase_deg": 90
+      }
+    ],
+    "expected_input_vpp_mv": 105.625,
+    "expected_input_ac_rms_mv": 38.07886552931954,
+    "confirmation": "User replied ok to C009; every frame independently matches H1/H2 and expected fundamental."
+  },
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C009R_FREQ1_CONV_H1H2_20261205_141841_118_summary.json",
+  "termination_user_report": {
+    "user_report": "Input 51-ohm shunt on an SMA tee at the source-to-filter input may have had a bad contact, so physical termination was not achieved.",
+    "certainty": "User suspects poor contact; exact circuit and load still need verification.",
+    "proposed_change": "Move the shunt after bias module, before ADC; not performed or approved as an equivalent match.",
+    "required_information": "Bias-module or output op-amp model, DC output bias, input/output impedance and existing termination.",
+    "calibration_action": "Keep this retest excluded from amplitude/phase fitting; restore and verify a stable hardware termination before recapturing."
+  }
+}

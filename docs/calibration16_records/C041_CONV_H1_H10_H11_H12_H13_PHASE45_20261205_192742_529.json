@@ -1,0 +1,82 @@
+{
+  "point_id": "C041_CONV_H1_H10_H11_H12_H13_PHASE45",
+  "port": "COM14",
+  "baud": 921600,
+  "format": "8N1",
+  "started_utc": "2026-12-05T11:27:42.5443138Z",
+  "completed_utc": "2026-12-05T11:28:19.1540066Z",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C041_CONV_H1_H10_H11_H12_H13_PHASE45_20261205_192742_529.csv",
+  "accepted_records": 32,
+  "usable_records": 32,
+  "requested_usable_records": 32,
+  "discarded_lines": 0,
+  "error": null,
+  "reference_status": "confirmed_by_user_acknowledgment_and_component_check",
+  "dataset_role": "five_component_H1_H10_H11_H12_H13_phase45_training_candidate",
+  "eligible_for_main_calibration_fit": true,
+  "confirmed_reference": {
+    "source_waveform": "H1 plus H10/H11/H12/H13 only",
+    "fundamental_hz": 20000,
+    "source_offset_v": 0,
+    "external_interference": false,
+    "source_load_ohm": 50,
+    "impedance_matched": true,
+    "measurement_mode": 1,
+    "analog_chain": [
+      "signal source",
+      "bias module",
+      "filter",
+      "ADC"
+    ],
+    "reference_plane": "signal-source output before bias module and filter",
+    "components": [
+      {
+        "order": 1,
+        "frequency_hz": 20000,
+        "amplitude_mVpp": 80,
+        "amplitude_peak_mv": 40,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 10,
+        "frequency_hz": 200000,
+        "amplitude_mVpp": 30,
+        "amplitude_peak_mv": 15,
+        "sine_phase_deg": 45,
+        "relative_phase_deg": 45
+      },
+      {
+        "order": 11,
+        "frequency_hz": 220000,
+        "amplitude_mVpp": 30,
+        "amplitude_peak_mv": 15,
+        "sine_phase_deg": 45,
+        "relative_phase_deg": 45
+      },
+      {
+        "order": 12,
+        "frequency_hz": 240000,
+        "amplitude_mVpp": 30,
+        "amplitude_peak_mv": 15,
+        "sine_phase_deg": 45,
+        "relative_phase_deg": 45
+      },
+      {
+        "order": 13,
+        "frequency_hz": 260000,
+        "amplitude_mVpp": 30,
+        "amplitude_peak_mv": 15,
+        "sine_phase_deg": 45,
+        "relative_phase_deg": 45
+      }
+    ],
+    "expected_input_vpp_mv": 137.914487109211,
+    "expected_input_ac_rms_mv": 35.35533905932738,
+    "confirmation": "User confirmed this configuration was set and ready,after the explicit C041_CONV_H1_H10_H11_H12_H13_PHASE45 settings: H1 phase0 degrees,high-order harmonics phase45 degrees,frequencies and amplitudes unchanged. The instruction was to wait for stable output and hold settings during capture. References are acknowledged source settings,not inferred from measured output. Every usable record matches expected frequencies and orders.",
+    "input_termination_ohm": 51,
+    "input_termination_location": "SMA tee shunt at filter-module input",
+    "termination_confirmation": "User acknowledged keeping the50-ohm source setting and firmly connected51-ohm termination at filter input unchanged from the restored C039R setup."
+  },
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C041_CONV_H1_H10_H11_H12_H13_PHASE45_20261205_192742_529_summary.json"
+}

@@ -1,0 +1,22 @@
+{
+  "checks": 11,
+  "passed": true,
+  "serial_opened": false,
+  "old_firmware_receipt_rejected": true,
+  "replay_summary": {
+    "total_window_outcomes": 1,
+    "valid_windows": 1,
+    "invalid_windows": 0,
+    "all_outcomes_retained": true,
+    "max_absolute_phase_error_deg": {
+      "2": 45.82955900000002,
+      "5": 2.400207999999992,
+      "9": 2.7833249999999907,
+      "16": 10.331726000000003
+    },
+    "phase_pass_32_windows": false,
+    "formal_coverage_increment": 0,
+    "eligible_for_main_calibration_fit": false,
+    "note": "仅判断本批相位；不代替原始CAL幅度/频率验收，不重新标记历史批次。"
+  }
+}

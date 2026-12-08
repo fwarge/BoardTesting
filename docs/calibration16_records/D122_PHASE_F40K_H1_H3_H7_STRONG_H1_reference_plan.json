@@ -1,0 +1,69 @@
+{
+  "components": [
+    {
+      "order": 1,
+      "frequency_hz": 40000,
+      "amplitude_mVpp": 180,
+      "amplitude_peak_mv": 90.0,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 3,
+      "frequency_hz": 120000,
+      "amplitude_mVpp": 40,
+      "amplitude_peak_mv": 20.0,
+      "sine_phase_deg": 135,
+      "relative_phase_deg": 135
+    },
+    {
+      "order": 7,
+      "frequency_hz": 280000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15.0,
+      "sine_phase_deg": 315,
+      "relative_phase_deg": 315
+    }
+  ],
+  "ideal_total_vpp_mv": 217.27071647249133,
+  "ideal_ac_rms_mv": 66.04922406811453,
+  "minimum_mv": -108.6353582362457,
+  "maximum_mv": 108.63535823624564,
+  "base_frequency_hz": 40000,
+  "measurement_mode": 1,
+  "input_load_factor": 1.0,
+  "voltage_scale": 1.0,
+  "source_load_ohm": 50,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "source_offset_v": 0,
+  "external_interference": false,
+  "expected_orders": [
+    1,
+    3,
+    7
+  ],
+  "expected_component_count": 3,
+  "point_id": "D122_PHASE_F40K_H1_H3_H7_STRONG_H1",
+  "status": "measured_diagnostic_phase_response_pass_total_vpp_fail",
+  "source_settings_confirmed": true,
+  "dataset_role": "already_trained_sparse_three_tone_composite_diagnostic",
+  "eligible_for_main_calibration_fit": false,
+  "independent_validation": false,
+  "formal_coverage_increment": 0,
+  "source_configuration_already_trained_as": "C078_CONV_H1_H3_H7_F40K_STRONG_H1_PHASE135_315",
+  "preserve_front_end_bias_setting": true,
+  "firmware_directory": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\phase_window_frozen_C111_20261206_195548",
+  "firmware_hex_sha256": "7808840fd77b85f2d958a361093042a41deccbf5b037171bfb2f58a068685bfd",
+  "windows_requested": 32,
+  "retain_all_invalid_outcomes": true,
+  "target_response_seconds": [
+    1,
+    2
+  ],
+  "phase_tolerance_deg": 1,
+  "user_source_confirmation": "ok",
+  "runtime_result": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\phase_window_frozen_C111_phase_candidate_20261206\\D122_runtime_result.json",
+  "outcomes_collected": 32,
+  "valid_windows": 32
+}

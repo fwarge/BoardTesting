@@ -1,0 +1,82 @@
+{
+  "point_id": "C071_CONV_H1_H14_H15_H16_F10K_H1_180_PHASE180",
+  "components": [
+    {
+      "order": 1,
+      "frequency_hz": 10000,
+      "amplitude_mVpp": 180,
+      "amplitude_peak_mv": 90,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 14,
+      "frequency_hz": 140000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 180,
+      "relative_phase_deg": 180
+    },
+    {
+      "order": 15,
+      "frequency_hz": 150000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 180,
+      "relative_phase_deg": 180
+    },
+    {
+      "order": 16,
+      "frequency_hz": 160000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 180,
+      "relative_phase_deg": 180
+    }
+  ],
+  "ideal_total_vpp_mv": 218.85602028395948,
+  "ideal_ac_rms_mv": 66.23820649745885,
+  "method": "16384 derivative brackets, 32 bisections per sign-change root; independently checked with 262144 uniform samples.",
+  "reference_vpp_numerical_upper_bound_mv": 218.8562530417477,
+  "dense_grid_total_vpp_mv": 218.85601981202223,
+  "status": "measured",
+  "source_settings_confirmed": true,
+  "measurement_mode": 1,
+  "source_load_ohm": 50,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "source_offset_v": 0,
+  "external_interference": false,
+  "expected_orders": [
+    1,
+    14,
+    15,
+    16
+  ],
+  "expected_component_count": 4,
+  "source_waveform": "H1 plus H14/H15/H16 only",
+  "base_frequency_hz": 10000,
+  "expected_fundamental_hz": 10000,
+  "coverage_family": "fundamental_strength_control",
+  "planned_dataset_role": "strong_fundamental_control_training_candidate",
+  "planned_eligible_for_main_calibration_fit": true,
+  "control_reference_point_id": "C068_CONV_H1_H14_H15_H16_F10K_PHASE180",
+  "intentionally_changed_parameters": {
+    "H1_amplitude_mVpp": {
+      "control": 80,
+      "planned": 180
+    }
+  },
+  "selection_rationale": "C068 H16 fixed-offset residual lower bound is the largest observed. High-order centered phase fluctuations strongly share an order-scaled common mode. Increase H1 only to test reference-phase stability; correlation does not establish a hardware cause.",
+  "initial_fit_report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_fit_initial_20261205_211400_302987.json",
+  "independent_validation": false,
+  "confirmation": "User replied ok to C071 settings in the current chat before capture.",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C071_CONV_H1_H14_H15_H16_F10K_H1_180_PHASE180_20261205_212255_851.csv",
+  "csv_sha256": "de9473541542032b34996de18eed03f9d19ab3d8425eddf9fbe78d65b5b11a98",
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C071_CONV_H1_H14_H15_H16_F10K_H1_180_PHASE180_20261205_212255_851_summary.json",
+  "report_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C071_CONV_H1_H14_H15_H16_F10K_H1_180_PHASE180_20261205_212255_851_report.md",
+  "records": 32,
+  "raw_records": 32,
+  "eligible_for_main_calibration_fit": true,
+  "used_for_fitting": false
+}

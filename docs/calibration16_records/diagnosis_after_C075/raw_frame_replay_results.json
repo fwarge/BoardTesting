@@ -1,0 +1,856 @@
+{
+  "receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\adc_snapshot_20261205_222518_598075\\receipt.json",
+  "compile_command": [
+    "E:\\mingw64\\bin\\gcc.exe",
+    "-B",
+    "E:/mingw64/bin/",
+    "-std=c99",
+    "-O2",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-I",
+    "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\frequency_initial_20261204_232640\\native_tests",
+    "-I",
+    "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\FFT",
+    "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\fft_raw_replay.c",
+    "-lm",
+    "-o",
+    "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\fft_raw_replay.exe"
+  ],
+  "method": "actual current FFT.c included; host double RFFT and libm trig adapters; float32 original LS compared against direct double fixed-frequency LS on the same raw samples",
+  "results": [
+    {
+      "valid": true,
+      "count": 5,
+      "centered": 0,
+      "raw_fundamental_hz": 29997.7441406,
+      "output_fundamental_hz": 30000,
+      "reference_dc_mv": 179.186899131,
+      "reference_residual_rms_mv": 3.76764012576,
+      "components": [
+        {
+          "order": 1,
+          "raw_peak_mv": 15.0122556686,
+          "raw_relative_phase_deg": 0,
+          "calibrated_relative_phase_deg": 0,
+          "calibrated_phase_error_deg": 0,
+          "double_reference_peak_mv": 15.012221832,
+          "double_reference_relative_phase_deg": 0,
+          "single_minus_double_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "raw_peak_mv": 8.73651218414,
+          "raw_relative_phase_deg": 46.0469428935,
+          "calibrated_relative_phase_deg": 45.217250824,
+          "calibrated_phase_error_deg": 0.217250823975,
+          "double_reference_peak_mv": 8.73650522499,
+          "double_reference_relative_phase_deg": 46.0466348214,
+          "single_minus_double_phase_deg": 0.00030807208941
+        },
+        {
+          "order": 5,
+          "raw_peak_mv": 6.1568365097,
+          "raw_relative_phase_deg": 136.703835199,
+          "calibrated_relative_phase_deg": 134.298950195,
+          "calibrated_phase_error_deg": -0.701049804688,
+          "double_reference_peak_mv": 6.15683769556,
+          "double_reference_relative_phase_deg": 136.70307784,
+          "single_minus_double_phase_deg": 0.000757358907663
+        },
+        {
+          "order": 9,
+          "raw_peak_mv": 4.47919893265,
+          "raw_relative_phase_deg": -135.36950037,
+          "calibrated_relative_phase_deg": 221.844848633,
+          "calibrated_phase_error_deg": -3.15515136719,
+          "double_reference_peak_mv": 4.47920221405,
+          "double_reference_relative_phase_deg": -135.364637863,
+          "single_minus_double_phase_deg": -0.00486250697418
+        },
+        {
+          "order": 16,
+          "raw_peak_mv": 3.92689561844,
+          "raw_relative_phase_deg": -56.4213076607,
+          "calibrated_relative_phase_deg": 313.912109375,
+          "calibrated_phase_error_deg": -1.087890625,
+          "double_reference_peak_mv": 3.92688183066,
+          "double_reference_relative_phase_deg": -56.4210164284,
+          "single_minus_double_phase_deg": -0.000291232269319
+        }
+      ],
+      "residual_cohorts": {
+        "2": [
+          {
+            "count": 2048,
+            "mean_mv": 0.182073896383,
+            "std_mv": 3.84471173991
+          },
+          {
+            "count": 2048,
+            "mean_mv": -0.182073896383,
+            "std_mv": 3.6799611498
+          }
+        ],
+        "3": [
+          {
+            "count": 1366,
+            "mean_mv": -0.0120869176579,
+            "std_mv": 3.68708019661
+          },
+          {
+            "count": 1365,
+            "mean_mv": 0.0199465299975,
+            "std_mv": 3.79001065893
+          },
+          {
+            "count": 1365,
+            "mean_mv": -0.00785075745477,
+            "std_mv": 3.82445152228
+          }
+        ],
+        "6": [
+          {
+            "count": 683,
+            "mean_mv": 0.114317141921,
+            "std_mv": 3.85830506351
+          },
+          {
+            "count": 683,
+            "mean_mv": -0.185492011489,
+            "std_mv": 3.92366983144
+          },
+          {
+            "count": 683,
+            "mean_mv": 0.206282100391,
+            "std_mv": 4.02523472888
+          },
+          {
+            "count": 683,
+            "mean_mv": -0.138490977237,
+            "std_mv": 3.50294830347
+          },
+          {
+            "count": 682,
+            "mean_mv": 0.225686301017,
+            "std_mv": 3.63965234265
+          },
+          {
+            "count": 682,
+            "mean_mv": -0.222297593098,
+            "std_mv": 3.59946186748
+          }
+        ]
+      },
+      "residual_kurtosis": 9.28723846748,
+      "maximum_residual_mv": 21.7062279018,
+      "residual_lag_correlation": [
+        -0.00159922849816,
+        -0.0176205728755,
+        0.0445205902134,
+        -0.0336703715841,
+        -0.0297505247477,
+        -0.00322218969643,
+        -0.0718549134439,
+        0.0441339103358
+      ],
+      "frame_index": 0,
+      "binary_sha256": "7660a8707a280d13cbeb92c6a4282a9c231f28d126eebb53fe4c19dc59f70eda",
+      "spectrum_csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\adc_snapshot_20261205_222518_598075\\frame_0_spectrum.csv"
+    },
+    {
+      "valid": true,
+      "count": 5,
+      "centered": 1,
+      "raw_fundamental_hz": 29997.7441406,
+      "output_fundamental_hz": 30000,
+      "reference_dc_mv": -0.0151272363043,
+      "reference_residual_rms_mv": 3.76764012576,
+      "components": [
+        {
+          "order": 1,
+          "raw_peak_mv": 15.0122642517,
+          "raw_relative_phase_deg": 0,
+          "calibrated_relative_phase_deg": 0,
+          "calibrated_phase_error_deg": 0,
+          "double_reference_peak_mv": 15.012221832,
+          "double_reference_relative_phase_deg": 0,
+          "single_minus_double_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "raw_peak_mv": 8.73652458191,
+          "raw_relative_phase_deg": 46.0468404407,
+          "calibrated_relative_phase_deg": 45.2171478271,
+          "calibrated_phase_error_deg": 0.217147827148,
+          "double_reference_peak_mv": 8.73650522499,
+          "double_reference_relative_phase_deg": 46.0466348214,
+          "single_minus_double_phase_deg": 0.000205619252
+        },
+        {
+          "order": 5,
+          "raw_peak_mv": 6.15684080124,
+          "raw_relative_phase_deg": 136.703575652,
+          "calibrated_relative_phase_deg": 134.298675537,
+          "calibrated_phase_error_deg": -0.701324462891,
+          "double_reference_peak_mv": 6.15683769556,
+          "double_reference_relative_phase_deg": 136.70307784,
+          "single_minus_double_phase_deg": 0.000497811719583
+        },
+        {
+          "order": 9,
+          "raw_peak_mv": 4.47919797897,
+          "raw_relative_phase_deg": -135.369968238,
+          "calibrated_relative_phase_deg": 221.844360352,
+          "calibrated_phase_error_deg": -3.15563964844,
+          "double_reference_peak_mv": 4.47920221405,
+          "double_reference_relative_phase_deg": -135.364637863,
+          "single_minus_double_phase_deg": -0.00533037493176
+        },
+        {
+          "order": 16,
+          "raw_peak_mv": 3.92689752579,
+          "raw_relative_phase_deg": -56.4221819249,
+          "calibrated_relative_phase_deg": 313.911254883,
+          "calibrated_phase_error_deg": -1.08874511719,
+          "double_reference_peak_mv": 3.92688183066,
+          "double_reference_relative_phase_deg": -56.4210164284,
+          "single_minus_double_phase_deg": -0.00116549648192
+        }
+      ],
+      "residual_cohorts": {
+        "2": [
+          {
+            "count": 2048,
+            "mean_mv": 0.182073896383,
+            "std_mv": 3.84471173991
+          },
+          {
+            "count": 2048,
+            "mean_mv": -0.182073896383,
+            "std_mv": 3.6799611498
+          }
+        ],
+        "3": [
+          {
+            "count": 1366,
+            "mean_mv": -0.012086917658,
+            "std_mv": 3.68708019661
+          },
+          {
+            "count": 1365,
+            "mean_mv": 0.0199465299975,
+            "std_mv": 3.79001065893
+          },
+          {
+            "count": 1365,
+            "mean_mv": -0.00785075745478,
+            "std_mv": 3.82445152228
+          }
+        ],
+        "6": [
+          {
+            "count": 683,
+            "mean_mv": 0.114317141921,
+            "std_mv": 3.85830506351
+          },
+          {
+            "count": 683,
+            "mean_mv": -0.185492011489,
+            "std_mv": 3.92366983144
+          },
+          {
+            "count": 683,
+            "mean_mv": 0.206282100391,
+            "std_mv": 4.02523472888
+          },
+          {
+            "count": 683,
+            "mean_mv": -0.138490977237,
+            "std_mv": 3.50294830347
+          },
+          {
+            "count": 682,
+            "mean_mv": 0.225686301017,
+            "std_mv": 3.63965234265
+          },
+          {
+            "count": 682,
+            "mean_mv": -0.222297593098,
+            "std_mv": 3.59946186748
+          }
+        ]
+      },
+      "residual_kurtosis": 9.28723846748,
+      "maximum_residual_mv": 21.7062279018,
+      "residual_lag_correlation": [
+        -0.00159922849816,
+        -0.0176205728755,
+        0.0445205902134,
+        -0.0336703715841,
+        -0.0297505247477,
+        -0.00322218969643,
+        -0.0718549134439,
+        0.0441339103358
+      ],
+      "frame_index": 0,
+      "binary_sha256": "7660a8707a280d13cbeb92c6a4282a9c231f28d126eebb53fe4c19dc59f70eda"
+    },
+    {
+      "valid": true,
+      "count": 5,
+      "centered": 0,
+      "raw_fundamental_hz": 29997.7441406,
+      "output_fundamental_hz": 30000,
+      "reference_dc_mv": 179.212811316,
+      "reference_residual_rms_mv": 3.88573391476,
+      "components": [
+        {
+          "order": 1,
+          "raw_peak_mv": 15.0340681076,
+          "raw_relative_phase_deg": 0,
+          "calibrated_relative_phase_deg": 0,
+          "calibrated_phase_error_deg": 0,
+          "double_reference_peak_mv": 15.0340839043,
+          "double_reference_relative_phase_deg": 0,
+          "single_minus_double_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "raw_peak_mv": 8.88317489624,
+          "raw_relative_phase_deg": 45.9923596502,
+          "calibrated_relative_phase_deg": 45.1626777649,
+          "calibrated_phase_error_deg": 0.162677764893,
+          "double_reference_peak_mv": 8.88317211607,
+          "double_reference_relative_phase_deg": 45.9921297104,
+          "single_minus_double_phase_deg": 0.000229939794281
+        },
+        {
+          "order": 5,
+          "raw_peak_mv": 6.18250846863,
+          "raw_relative_phase_deg": 137.245669744,
+          "calibrated_relative_phase_deg": 134.84085083,
+          "calibrated_phase_error_deg": -0.159149169922,
+          "double_reference_peak_mv": 6.1825065805,
+          "double_reference_relative_phase_deg": 137.245258893,
+          "single_minus_double_phase_deg": 0.000410850689832
+        },
+        {
+          "order": 9,
+          "raw_peak_mv": 4.58800458908,
+          "raw_relative_phase_deg": -131.559546011,
+          "calibrated_relative_phase_deg": 225.654846191,
+          "calibrated_phase_error_deg": 0.654846191406,
+          "double_reference_peak_mv": 4.5880149152,
+          "double_reference_relative_phase_deg": -131.554109771,
+          "single_minus_double_phase_deg": -0.00543624031059
+        },
+        {
+          "order": 16,
+          "raw_peak_mv": 3.88281011581,
+          "raw_relative_phase_deg": -55.7229696548,
+          "calibrated_relative_phase_deg": 314.610595703,
+          "calibrated_phase_error_deg": -0.389404296875,
+          "double_reference_peak_mv": 3.88279311285,
+          "double_reference_relative_phase_deg": -55.7216141785,
+          "single_minus_double_phase_deg": -0.00135547629355
+        }
+      ],
+      "residual_cohorts": {
+        "2": [
+          {
+            "count": 2048,
+            "mean_mv": -0.0222313152803,
+            "std_mv": 3.95834222175
+          },
+          {
+            "count": 2048,
+            "mean_mv": 0.0222313152804,
+            "std_mv": 3.81161311066
+          }
+        ],
+        "3": [
+          {
+            "count": 1366,
+            "mean_mv": 0.0094050393022,
+            "std_mv": 3.89653702228
+          },
+          {
+            "count": 1365,
+            "mean_mv": 0.084944532287,
+            "std_mv": 3.92522502569
+          },
+          {
+            "count": 1365,
+            "mean_mv": -0.0943564617278,
+            "std_mv": 3.83276963486
+          }
+        ],
+        "6": [
+          {
+            "count": 683,
+            "mean_mv": 0.0124892010787,
+            "std_mv": 4.06701154994
+          },
+          {
+            "count": 683,
+            "mean_mv": 0.168855571092,
+            "std_mv": 3.88541048268
+          },
+          {
+            "count": 683,
+            "mean_mv": -0.0800597211524,
+            "std_mv": 3.84123598546
+          },
+          {
+            "count": 683,
+            "mean_mv": 0.00632087752574,
+            "std_mv": 3.71825221851
+          },
+          {
+            "count": 682,
+            "mean_mv": 0.000910456768685,
+            "std_mv": 3.96291701289
+          },
+          {
+            "count": 682,
+            "mean_mv": -0.108674165266,
+            "std_mv": 3.82421852063
+          }
+        ]
+      },
+      "residual_kurtosis": 9.42144157607,
+      "maximum_residual_mv": 23.4724797426,
+      "residual_lag_correlation": [
+        -0.00423256384185,
+        -0.0134714418724,
+        0.00474477614678,
+        -0.0366836018767,
+        -0.0471754601246,
+        -0.0121896499527,
+        -0.0789037182482,
+        0.0531089428294
+      ],
+      "frame_index": 1,
+      "binary_sha256": "67984a2e2d509c7c75731c60235a44ca3dbb7cb310f723e4b34fde68ca324af5",
+      "spectrum_csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\adc_snapshot_20261205_222518_598075\\frame_1_spectrum.csv"
+    },
+    {
+      "valid": true,
+      "count": 5,
+      "centered": 1,
+      "raw_fundamental_hz": 29997.7441406,
+      "output_fundamental_hz": 30000,
+      "reference_dc_mv": -0.0730163208347,
+      "reference_residual_rms_mv": 3.88573391476,
+      "components": [
+        {
+          "order": 1,
+          "raw_peak_mv": 15.0340738297,
+          "raw_relative_phase_deg": 0,
+          "calibrated_relative_phase_deg": 0,
+          "calibrated_phase_error_deg": 0,
+          "double_reference_peak_mv": 15.0340839043,
+          "double_reference_relative_phase_deg": 0,
+          "single_minus_double_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "raw_peak_mv": 8.88318157196,
+          "raw_relative_phase_deg": 45.9922089591,
+          "calibrated_relative_phase_deg": 45.162525177,
+          "calibrated_phase_error_deg": 0.162525177002,
+          "double_reference_peak_mv": 8.88317211607,
+          "double_reference_relative_phase_deg": 45.9921297104,
+          "single_minus_double_phase_deg": 7.92487455783e-05
+        },
+        {
+          "order": 5,
+          "raw_peak_mv": 6.18250608444,
+          "raw_relative_phase_deg": 137.245738686,
+          "calibrated_relative_phase_deg": 134.840911865,
+          "calibrated_phase_error_deg": -0.159088134766,
+          "double_reference_peak_mv": 6.1825065805,
+          "double_reference_relative_phase_deg": 137.245258893,
+          "single_minus_double_phase_deg": 0.000479792911733
+        },
+        {
+          "order": 9,
+          "raw_peak_mv": 4.58800888062,
+          "raw_relative_phase_deg": -131.559675998,
+          "calibrated_relative_phase_deg": 225.654724121,
+          "calibrated_phase_error_deg": 0.654724121094,
+          "double_reference_peak_mv": 4.5880149152,
+          "double_reference_relative_phase_deg": -131.554109771,
+          "single_minus_double_phase_deg": -0.00556622734834
+        },
+        {
+          "order": 16,
+          "raw_peak_mv": 3.88281059265,
+          "raw_relative_phase_deg": -55.7230686925,
+          "calibrated_relative_phase_deg": 314.61050415,
+          "calibrated_phase_error_deg": -0.389495849609,
+          "double_reference_peak_mv": 3.88279311285,
+          "double_reference_relative_phase_deg": -55.7216141785,
+          "single_minus_double_phase_deg": -0.00145451403677
+        }
+      ],
+      "residual_cohorts": {
+        "2": [
+          {
+            "count": 2048,
+            "mean_mv": -0.0222313152804,
+            "std_mv": 3.95834222175
+          },
+          {
+            "count": 2048,
+            "mean_mv": 0.0222313152804,
+            "std_mv": 3.81161311066
+          }
+        ],
+        "3": [
+          {
+            "count": 1366,
+            "mean_mv": 0.00940503930215,
+            "std_mv": 3.89653702228
+          },
+          {
+            "count": 1365,
+            "mean_mv": 0.084944532287,
+            "std_mv": 3.92522502569
+          },
+          {
+            "count": 1365,
+            "mean_mv": -0.0943564617278,
+            "std_mv": 3.83276963486
+          }
+        ],
+        "6": [
+          {
+            "count": 683,
+            "mean_mv": 0.0124892010786,
+            "std_mv": 4.06701154994
+          },
+          {
+            "count": 683,
+            "mean_mv": 0.168855571092,
+            "std_mv": 3.88541048268
+          },
+          {
+            "count": 683,
+            "mean_mv": -0.0800597211524,
+            "std_mv": 3.84123598546
+          },
+          {
+            "count": 683,
+            "mean_mv": 0.00632087752569,
+            "std_mv": 3.71825221851
+          },
+          {
+            "count": 682,
+            "mean_mv": 0.000910456768637,
+            "std_mv": 3.96291701289
+          },
+          {
+            "count": 682,
+            "mean_mv": -0.108674165266,
+            "std_mv": 3.82421852063
+          }
+        ]
+      },
+      "residual_kurtosis": 9.42144157607,
+      "maximum_residual_mv": 23.4724797426,
+      "residual_lag_correlation": [
+        -0.00423256384185,
+        -0.0134714418724,
+        0.00474477614678,
+        -0.0366836018767,
+        -0.0471754601246,
+        -0.0121896499527,
+        -0.0789037182482,
+        0.0531089428294
+      ],
+      "frame_index": 1,
+      "binary_sha256": "67984a2e2d509c7c75731c60235a44ca3dbb7cb310f723e4b34fde68ca324af5"
+    },
+    {
+      "valid": true,
+      "count": 5,
+      "centered": 0,
+      "raw_fundamental_hz": 29997.7441406,
+      "output_fundamental_hz": 30000,
+      "reference_dc_mv": 179.237880734,
+      "reference_residual_rms_mv": 3.18740068899,
+      "components": [
+        {
+          "order": 1,
+          "raw_peak_mv": 15.006234169,
+          "raw_relative_phase_deg": 0,
+          "calibrated_relative_phase_deg": 0,
+          "calibrated_phase_error_deg": 0,
+          "double_reference_peak_mv": 15.0062211128,
+          "double_reference_relative_phase_deg": 0,
+          "single_minus_double_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "raw_peak_mv": 8.80043029785,
+          "raw_relative_phase_deg": 45.8036342524,
+          "calibrated_relative_phase_deg": 44.9739379883,
+          "calibrated_phase_error_deg": -0.0260620117188,
+          "double_reference_peak_mv": 8.80042539672,
+          "double_reference_relative_phase_deg": 45.8035870747,
+          "single_minus_double_phase_deg": 4.71777144639e-05
+        },
+        {
+          "order": 5,
+          "raw_peak_mv": 6.22017621994,
+          "raw_relative_phase_deg": 137.777544124,
+          "calibrated_relative_phase_deg": 135.372680664,
+          "calibrated_phase_error_deg": 0.372680664063,
+          "double_reference_peak_mv": 6.22018147507,
+          "double_reference_relative_phase_deg": 137.777467469,
+          "single_minus_double_phase_deg": 7.66548344018e-05
+        },
+        {
+          "order": 9,
+          "raw_peak_mv": 4.54954004288,
+          "raw_relative_phase_deg": -130.922726656,
+          "calibrated_relative_phase_deg": 226.291625977,
+          "calibrated_phase_error_deg": 1.29162597656,
+          "double_reference_peak_mv": 4.54954658353,
+          "double_reference_relative_phase_deg": -130.91696133,
+          "single_minus_double_phase_deg": -0.00576532604578
+        },
+        {
+          "order": 16,
+          "raw_peak_mv": 3.86843729019,
+          "raw_relative_phase_deg": -53.8756765759,
+          "calibrated_relative_phase_deg": 316.457763672,
+          "calibrated_phase_error_deg": 1.45776367188,
+          "double_reference_peak_mv": 3.8684236034,
+          "double_reference_relative_phase_deg": -53.8735410529,
+          "single_minus_double_phase_deg": -0.00213552302557
+        }
+      ],
+      "residual_cohorts": {
+        "2": [
+          {
+            "count": 2048,
+            "mean_mv": -0.0621030736088,
+            "std_mv": 3.35754117334
+          },
+          {
+            "count": 2048,
+            "mean_mv": 0.0621030736088,
+            "std_mv": 3.00636823928
+          }
+        ],
+        "3": [
+          {
+            "count": 1366,
+            "mean_mv": 0.152585528436,
+            "std_mv": 3.21293261996
+          },
+          {
+            "count": 1365,
+            "mean_mv": -0.0822339029515,
+            "std_mv": 3.07461569981
+          },
+          {
+            "count": 1365,
+            "mean_mv": -0.0704634097544,
+            "std_mv": 3.26607181661
+          }
+        ],
+        "6": [
+          {
+            "count": 683,
+            "mean_mv": 0.112557959292,
+            "std_mv": 3.36711615395
+          },
+          {
+            "count": 683,
+            "mean_mv": -0.0800590701491,
+            "std_mv": 3.0355585612
+          },
+          {
+            "count": 683,
+            "mean_mv": -0.214487918492,
+            "std_mv": 3.56833151684
+          },
+          {
+            "count": 683,
+            "mean_mv": 0.19261309758,
+            "std_mv": 3.05044200633
+          },
+          {
+            "count": 682,
+            "mean_mv": -0.0844119246583,
+            "std_mv": 3.11323755352
+          },
+          {
+            "count": 682,
+            "mean_mv": 0.0737722786152,
+            "std_mv": 2.92521008133
+          }
+        ]
+      },
+      "residual_kurtosis": 12.2902834005,
+      "maximum_residual_mv": 21.2172747261,
+      "residual_lag_correlation": [
+        -0.0547670490409,
+        0.0224778795636,
+        -0.00509089829757,
+        0.0264597749332,
+        0.0287413504721,
+        0.0415410595985,
+        -0.038841033346,
+        0.0766823322173
+      ],
+      "frame_index": 2,
+      "binary_sha256": "4d6860a0313f4ee7d01436c13b0cdefe848447fb43c532fd89267d3c159a989c",
+      "spectrum_csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\adc_snapshot_20261205_222518_598075\\frame_2_spectrum.csv"
+    },
+    {
+      "valid": true,
+      "count": 5,
+      "centered": 1,
+      "raw_fundamental_hz": 29997.7441406,
+      "output_fundamental_hz": 30000,
+      "reference_dc_mv": 0.0795097620554,
+      "reference_residual_rms_mv": 3.18740068899,
+      "components": [
+        {
+          "order": 1,
+          "raw_peak_mv": 15.006228447,
+          "raw_relative_phase_deg": 0,
+          "calibrated_relative_phase_deg": 0,
+          "calibrated_phase_error_deg": 0,
+          "double_reference_peak_mv": 15.0062211128,
+          "double_reference_relative_phase_deg": 0,
+          "single_minus_double_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "raw_peak_mv": 8.80042552948,
+          "raw_relative_phase_deg": 45.8036752336,
+          "calibrated_relative_phase_deg": 44.9739685059,
+          "calibrated_phase_error_deg": -0.0260314941406,
+          "double_reference_peak_mv": 8.80042539672,
+          "double_reference_relative_phase_deg": 45.8035870747,
+          "single_minus_double_phase_deg": 8.81588495076e-05
+        },
+        {
+          "order": 5,
+          "raw_peak_mv": 6.22017431259,
+          "raw_relative_phase_deg": 137.777578275,
+          "calibrated_relative_phase_deg": 135.372741699,
+          "calibrated_phase_error_deg": 0.372741699219,
+          "double_reference_peak_mv": 6.22018147507,
+          "double_reference_relative_phase_deg": 137.777467469,
+          "single_minus_double_phase_deg": 0.000110805780196
+        },
+        {
+          "order": 9,
+          "raw_peak_mv": 4.54954385757,
+          "raw_relative_phase_deg": -130.922576392,
+          "calibrated_relative_phase_deg": 226.291748047,
+          "calibrated_phase_error_deg": 1.29174804688,
+          "double_reference_peak_mv": 4.54954658353,
+          "double_reference_relative_phase_deg": -130.91696133,
+          "single_minus_double_phase_deg": -0.0056150618841
+        },
+        {
+          "order": 16,
+          "raw_peak_mv": 3.86843776703,
+          "raw_relative_phase_deg": -53.8754375193,
+          "calibrated_relative_phase_deg": 316.458007813,
+          "calibrated_phase_error_deg": 1.4580078125,
+          "double_reference_peak_mv": 3.8684236034,
+          "double_reference_relative_phase_deg": -53.8735410529,
+          "single_minus_double_phase_deg": -0.00189646640501
+        }
+      ],
+      "residual_cohorts": {
+        "2": [
+          {
+            "count": 2048,
+            "mean_mv": -0.0621030736088,
+            "std_mv": 3.35754117334
+          },
+          {
+            "count": 2048,
+            "mean_mv": 0.0621030736088,
+            "std_mv": 3.00636823928
+          }
+        ],
+        "3": [
+          {
+            "count": 1366,
+            "mean_mv": 0.152585528436,
+            "std_mv": 3.21293261996
+          },
+          {
+            "count": 1365,
+            "mean_mv": -0.0822339029515,
+            "std_mv": 3.07461569981
+          },
+          {
+            "count": 1365,
+            "mean_mv": -0.0704634097544,
+            "std_mv": 3.26607181661
+          }
+        ],
+        "6": [
+          {
+            "count": 683,
+            "mean_mv": 0.112557959292,
+            "std_mv": 3.36711615395
+          },
+          {
+            "count": 683,
+            "mean_mv": -0.0800590701491,
+            "std_mv": 3.0355585612
+          },
+          {
+            "count": 683,
+            "mean_mv": -0.214487918492,
+            "std_mv": 3.56833151684
+          },
+          {
+            "count": 683,
+            "mean_mv": 0.19261309758,
+            "std_mv": 3.05044200633
+          },
+          {
+            "count": 682,
+            "mean_mv": -0.0844119246583,
+            "std_mv": 3.11323755352
+          },
+          {
+            "count": 682,
+            "mean_mv": 0.0737722786152,
+            "std_mv": 2.92521008133
+          }
+        ]
+      },
+      "residual_kurtosis": 12.2902834005,
+      "maximum_residual_mv": 21.2172747261,
+      "residual_lag_correlation": [
+        -0.0547670490409,
+        0.0224778795636,
+        -0.00509089829757,
+        0.0264597749332,
+        0.0287413504721,
+        0.0415410595985,
+        -0.038841033346,
+        0.0766823322173
+      ],
+      "frame_index": 2,
+      "binary_sha256": "4d6860a0313f4ee7d01436c13b0cdefe848447fb43c532fd89267d3c159a989c"
+    }
+  ],
+  "reference_status_note": "User requested remeasurement after adjusting source. Exact source truth during these earlier snapshots is not newly established by C075R. Treat computed absolute phase errors as diagnostic comparisons to the formerly stated settings, not acceptance or calibration truth.",
+  "eligible_for_main_calibration_fit": false
+}

@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "centered": 0,
+      "refined": 1,
+      "noise_rms_mv": 0,
+      "quantization_step_mv": 0,
+      "frames": 128,
+      "h16_mean_error_deg": -0.00178147875,
+      "h16_stddev_deg": 0.000719661008,
+      "h16_maximum_error_deg": 0.00337331482,
+      "h16_error_floor_deg": 0.00191290771,
+      "maximum_fundamental_error_hz": 0.000474827972,
+      "maximum_amplitude_error_mv": 5.77450562e-05,
+      "grid_endpoint_original_h16_hz": 504000,
+      "grid_endpoint_continuous_candidate_h16_hz": 500000
+    },
+    {
+      "centered": 0,
+      "refined": 1,
+      "noise_rms_mv": 0,
+      "quantization_step_mv": 0.805664063,
+      "frames": 128,
+      "h16_mean_error_deg": -0.524613543,
+      "h16_stddev_deg": 0.178047486,
+      "h16_maximum_error_deg": 0.971577222,
+      "h16_error_floor_deg": 0.407939878,
+      "maximum_fundamental_error_hz": 0.000474827972,
+      "maximum_amplitude_error_mv": 0.0157122546,
+      "grid_endpoint_original_h16_hz": 504000,
+      "grid_endpoint_continuous_candidate_h16_hz": 500000
+    },
+    {
+      "centered": 0,
+      "refined": 0,
+      "noise_rms_mv": 4,
+      "quantization_step_mv": 0.805664063,
+      "frames": 128,
+      "h16_mean_error_deg": 0.0403809655,
+      "h16_stddev_deg": 5.47622357,
+      "h16_maximum_error_deg": 15.7746756,
+      "h16_error_floor_deg": 13.9887049,
+      "maximum_fundamental_error_hz": 0.000474827972,
+      "maximum_amplitude_error_mv": 0.263710547,
+      "grid_endpoint_original_h16_hz": 504000,
+      "grid_endpoint_continuous_candidate_h16_hz": 500000
+    }
+  ],
+  "limits": "Host libm, synthetic fixed signal, selected coarse peak preset to its known center; no target CMSIS or realADC replay."
+}

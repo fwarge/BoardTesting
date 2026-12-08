@@ -1,0 +1,99 @@
+{
+  "context": {
+    "source_fft_c_sha256": "11b8ab00bb0e83ded8f654c409c479e1ad70e5842f38325506e3373140c7b5ce",
+    "fft_length": 4096,
+    "sample_rate_nominal_hz": 2000000.0,
+    "raw_fundamental_hz": 29997.744141,
+    "dc_mv": 179.99714665625,
+    "raw_amplitudes_mv": [
+      14.376154375,
+      8.40345346875,
+      5.88995825,
+      4.36720328125,
+      3.7813878125000002
+    ],
+    "synthetic_relative_phases_deg": [
+      0,
+      45,
+      135,
+      225,
+      315
+    ],
+    "note": "Synthetic numeric probes use measured scale only to reproduce numeric conditioning, not to define calibration truth. Fit functions are extracted verbatim from current FFT.c. Host arm_sin/cos/sqrt adapters use libm and are not the target CMSIS implementation."
+  },
+  "compile_command": [
+    "E:\\mingw64\\bin\\gcc.exe",
+    "-B",
+    "E:/mingw64/bin/",
+    "-std=c99",
+    "-O2",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\fft_kernel_probe.c",
+    "-lm",
+    "-o",
+    "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\fft_kernel_probe.exe"
+  ],
+  "cases": [
+    {
+      "centered": 0,
+      "refined": 0,
+      "noise_rms_mv": 0,
+      "quantization_step_mv": 0,
+      "frames": 128,
+      "h16_mean_error_deg": -0.00178147875,
+      "h16_stddev_deg": 0.000719661008,
+      "h16_maximum_error_deg": 0.00337331482,
+      "h16_error_floor_deg": 0.00191290771,
+      "maximum_fundamental_error_hz": 0.000474827972,
+      "maximum_amplitude_error_mv": 5.77450562e-05,
+      "grid_endpoint_original_h16_hz": 504000,
+      "grid_endpoint_continuous_candidate_h16_hz": 500000
+    },
+    {
+      "centered": 1,
+      "refined": 0,
+      "noise_rms_mv": 0,
+      "quantization_step_mv": 0,
+      "frames": 128,
+      "h16_mean_error_deg": -0.00180939982,
+      "h16_stddev_deg": 0.000679482567,
+      "h16_maximum_error_deg": 0.0035610336,
+      "h16_error_floor_deg": 0.00178137086,
+      "maximum_fundamental_error_hz": 0.000474827972,
+      "maximum_amplitude_error_mv": 4.72546387e-05,
+      "grid_endpoint_original_h16_hz": 504000,
+      "grid_endpoint_continuous_candidate_h16_hz": 500000
+    },
+    {
+      "centered": 0,
+      "refined": 0,
+      "noise_rms_mv": 0,
+      "quantization_step_mv": 0.805664063,
+      "frames": 128,
+      "h16_mean_error_deg": -0.524613543,
+      "h16_stddev_deg": 0.178047486,
+      "h16_maximum_error_deg": 0.971577222,
+      "h16_error_floor_deg": 0.407939878,
+      "maximum_fundamental_error_hz": 0.000474827972,
+      "maximum_amplitude_error_mv": 0.0157122546,
+      "grid_endpoint_original_h16_hz": 504000,
+      "grid_endpoint_continuous_candidate_h16_hz": 500000
+    },
+    {
+      "centered": 1,
+      "refined": 0,
+      "noise_rms_mv": 0,
+      "quantization_step_mv": 0.805664063,
+      "frames": 128,
+      "h16_mean_error_deg": -0.524592226,
+      "h16_stddev_deg": 0.177975553,
+      "h16_maximum_error_deg": 0.971379146,
+      "h16_error_floor_deg": 0.408708275,
+      "maximum_fundamental_error_hz": 0.000474827972,
+      "maximum_amplitude_error_mv": 0.0157110625,
+      "grid_endpoint_original_h16_hz": 504000,
+      "grid_endpoint_continuous_candidate_h16_hz": 500000
+    }
+  ]
+}

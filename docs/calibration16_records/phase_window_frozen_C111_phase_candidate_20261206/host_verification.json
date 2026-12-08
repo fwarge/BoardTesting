@@ -1,0 +1,32 @@
+{
+  "state_tests": {
+    "checks": 4590,
+    "passed": true,
+    "state_bytes": 608,
+    "result_bytes": 176
+  },
+  "synthetic_numeric": {
+    "cases": 48,
+    "max_minus_truth_phase_deg": 0.010056370843,
+    "max_minus_old_phase_deg": 0.0215287562639,
+    "max_amplitude_error_mv": 0.000167846679688
+  },
+  "raw_replay_frames": 32,
+  "full_fft_cases": 58,
+  "anti_identical_cases": 7,
+  "normal_frequency_amplitude_unchanged": true,
+  "phase_formula_verified": true,
+  "composite_reconstruction": {
+    "new_vpp_max_error_mv": 0.7843936104141989,
+    "new_rms_max_error_mv": 0.2051069129183567,
+    "rms_bit_identical_between_models": true,
+    "new_vs_old_vpp_max_change_mv": 0.09118650000000628,
+    "host_original_vs_board_vpp_max_delta_mv": 0.0016249999999899956
+  },
+  "candidate_fft_sha256": "5044a0ed2bd286e0f2c0d9702c3cc8a5eb9dfb677414660d111ecb38941ec619",
+  "candidate_header_sha256": "2c48742df28e0a40b1cb7bc0ba4285f03babb9c205789087d3644c169aa437b6",
+  "production_header_unchanged": true,
+  "new_data_used_to_fit": false,
+  "flash_written": false,
+  "global_accuracy_pass_claim": false
+}

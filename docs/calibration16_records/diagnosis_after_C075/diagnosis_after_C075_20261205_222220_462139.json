@@ -1,0 +1,59 @@
+{
+  "formal_groups": 73,
+  "formal_valid_records": 2336,
+  "formal_count_includes_four_0_360_physical_repeats": true,
+  "new_configuration_frames": 160,
+  "new_configurations_used_in_frozen_C070_fit": false,
+  "frozen_C070_fit": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_fit_initial_20261205_211400_302987.json",
+  "frozen_amplitude_prediction_maximum_error_mv": 0.4369336632132388,
+  "phase_target_deg": 1,
+  "phase_target_met": false,
+  "live_feedback_command": [
+    "E:\\python\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_phase_feedback.py",
+    "--frames",
+    "8"
+  ],
+  "live_feedback_loops": [
+    {
+      "record": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D075_PHASE_LOOP_20261205_215443_849_phase_feedback.json",
+      "maximum_error_deg": 6.4455259999999726,
+      "frames": 8
+    },
+    {
+      "record": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D075_PHASE_LOOP_20261205_215542_903_phase_feedback.json",
+      "maximum_error_deg": 4.219726999999978,
+      "frames": 8
+    }
+  ],
+  "diagnostic_records_excluded_from_formal_count": 16,
+  "hypotheses": {
+    "largeDC_float32": "Not supported as the dominant cause by the selected host kernel probes; centering barely changes the errors.",
+    "target_CMSIS_rotation": "Unresolved because host adapters use libm instead of target CMSIS.",
+    "frequency_refinement": "No added error in the selected known-centered synthetic cases; other coarse errors and actual ADC remain untested.",
+    "input_noise_or_spurs": "Consistent with low-amplitude unexplained energy and injected-noise spread, not proven. Strong-signal negative residual estimates show the logged aggregate approximation is not exact."
+  },
+  "host_probe_context": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\probe_context.json",
+  "host_dc_results": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\dc_conditioning_probe_results.json",
+  "host_frequency_noise_results": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\frequency_and_noise_probe_results.json",
+  "logged_energy_diagnostic": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\unexplained_energy_diagnostic.json",
+  "limits": "Actual FFT kernels extracted verbatim; host libm and synthetic input only. Logged finite-frame reconstruction is approximate and cannot establish a physical white-noise cause. Raw ADC replay is pending.",
+  "H16_non_grid_endpoint": {
+    "source_fundamental_hz": 31250,
+    "source_H16_hz": 500000,
+    "current_snap_H16_hz": 504000,
+    "absolute_error_hz": 4000,
+    "fixed": false
+  },
+  "snapshot_plan": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\adc_snapshot_plan.json",
+  "snapshot_preapproval_checks": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\snapshot_preapproval_validation.json",
+  "next_action_status": "awaiting_user_approval",
+  "raw_snapshots_executed": 0,
+  "firmware_modified_or_flashed": false,
+  "independent_board_acceptance_complete": false,
+  "report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\diagnosis_after_C075_20261205_222220_462139.md",
+  "report_sha256": "54965e621d7ff31a0dd8862c476aabb915530c2d9362ef4e6ef028d7015c9271"
+}

@@ -1,0 +1,200 @@
+{
+  "point_id": "C005_CONV_H1H2",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C005_CONV_H1H2_20261204_225957_504.csv",
+  "csv_sha256": "997da2d4c869b94fef3b15b7e58e0a6d4f60bafa2b9a5145129fdd72b1931b85",
+  "records": 32,
+  "reference_status": "confirmed_by_user_and_component_check",
+  "dataset_role": "multi_tone_calibration_training_candidate",
+  "eligible_for_main_calibration_fit": true,
+  "confirmed_reference": {
+    "source_waveform": "H1 plus H2 only",
+    "fundamental_hz": 50000,
+    "source_offset_v": 0,
+    "external_interference": false,
+    "source_load_ohm": 50,
+    "impedance_matched": true,
+    "measurement_mode": 1,
+    "analog_chain": [
+      "signal source",
+      "bias module",
+      "filter",
+      "ADC"
+    ],
+    "reference_plane": "signal-source output before bias module and filter",
+    "components": [
+      {
+        "order": 1,
+        "frequency_hz": 50000,
+        "amplitude_mVpp": 100,
+        "amplitude_peak_mv": 50,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 2,
+        "frequency_hz": 100000,
+        "amplitude_mVpp": 40,
+        "amplitude_peak_mv": 20,
+        "sine_phase_deg": 90,
+        "relative_phase_deg": 90
+      }
+    ],
+    "expected_input_vpp_mv": 105.625,
+    "expected_input_ac_rms_mv": 38.07886552931954,
+    "confirmation": "User explicitly said C005 is set; all 32 records match H1/H2 and expected fundamental."
+  },
+  "statistics": {
+    "fundamental_raw_hz": {
+      "mean": 49989.539062,
+      "median": 49989.539062,
+      "stddev": 0.0,
+      "minimum": 49989.539062,
+      "maximum": 49989.539062
+    },
+    "fundamental_frame_hz": {
+      "mean": 50500.0,
+      "median": 50500.0,
+      "stddev": 0.0,
+      "minimum": 50500.0,
+      "maximum": 50500.0
+    },
+    "vpp_frame_mv": {
+      "mean": 105.16965440625,
+      "median": 105.15192049999999,
+      "stddev": 0.19931674740842661,
+      "minimum": 104.776634,
+      "maximum": 105.497757
+    },
+    "rms_frame_mv": {
+      "mean": 37.86622084375,
+      "median": 37.883359999999996,
+      "stddev": 0.05648874693995002,
+      "minimum": 37.73373,
+      "maximum": 37.938564
+    },
+    "row0_amplitude_raw_peak_mv": {
+      "mean": 49.152118375,
+      "median": 49.163082,
+      "stddev": 0.06960213033852655,
+      "minimum": 49.009754,
+      "maximum": 49.276047
+    },
+    "row0_amplitude_frame_peak_mv": {
+      "mean": 49.6997146875,
+      "median": 49.7107945,
+      "stddev": 0.07034280202736004,
+      "minimum": 49.555832,
+      "maximum": 49.824959
+    },
+    "row1_amplitude_raw_peak_mv": {
+      "mean": 19.571975625,
+      "median": 19.5653515,
+      "stddev": 0.08945770688007774,
+      "minimum": 19.400309,
+      "maximum": 19.738031
+    },
+    "row1_amplitude_frame_peak_mv": {
+      "mean": 19.94073825,
+      "median": 19.933993,
+      "stddev": 0.09109995729611954,
+      "minimum": 19.765919,
+      "maximum": 20.109842
+    },
+    "dc_adc_fit_mv": {
+      "mean": 189.127223375,
+      "median": 189.14437850000002,
+      "stddev": 0.21205594353176221,
+      "minimum": 188.485718,
+      "maximum": 189.494034
+    }
+  },
+  "phase_statistics": {
+    "h1_calibrated": {
+      "circular_mean_deg": 0.0,
+      "circular_stddev_deg": 0.0,
+      "circular_mean_error_deg": 0.0,
+      "maximum_absolute_error_deg": 0.0
+    },
+    "h2_raw": {
+      "circular_mean_deg": 90.23516712626778,
+      "circular_stddev_deg": 0.24507780129739967,
+      "circular_mean_error_deg": 0.23516712626778258,
+      "maximum_absolute_error_deg": 0.7040410000000037
+    },
+    "h2_calibrated": {
+      "circular_mean_deg": 89.72467343873497,
+      "circular_stddev_deg": 0.24507543720732974,
+      "circular_mean_error_deg": -0.2753265612650324,
+      "maximum_absolute_error_deg": 0.7931820000000016
+    }
+  },
+  "current_calibrated_errors_mean": {
+    "fundamental_hz": 500.0,
+    "vpp_mv": -0.45534559374999617,
+    "ac_rms_mv": -0.2126446855695434,
+    "h1_peak_mv": -0.30028531250000157,
+    "h2_peak_mv": -0.059261750000001,
+    "h2_relative_phase_deg": -0.2753265612650324
+  },
+  "acceptance_targets": {
+    "vpp_absolute_error_mv": 5,
+    "ac_rms_absolute_error_mv": 1,
+    "component_peak_amplitude_absolute_error_mv": 1,
+    "fundamental_absolute_error_hz": 500,
+    "relative_phase_absolute_error_deg": 1
+  },
+  "phase_acceptance_in_this_capture": {
+    "h2_max_error_le_1_deg": true,
+    "scope": "All 32 valid captured frames; not a full-range pass claim."
+  },
+  "used_for_fitting": true,
+  "fitting_status": "已参与截至C111的扩展幅相离线拟合；新参数未写入固件，逐帧1°和独立实板验收未完成。初始频率/幅相的历史角色按fit_usage各项分别保留。",
+  "firmware_directory": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\conventional_startup_20261204_222459",
+  "fit_usage": {
+    "initial_frequency_fit_report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\frequency_fit_initial_20261204_232402.json",
+    "amplitude_fitted": true,
+    "phase_fitted": true,
+    "amplitude_initial_fit": {
+      "report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_fit_initial_20261205_211400_302987.json",
+      "model": "frequency_cubic",
+      "source_configuration_role": "training",
+      "offline": true,
+      "applied_to_firmware": false
+    },
+    "phase_initial_fit": {
+      "report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_fit_initial_20261205_211400_302987.json",
+      "model": "coupled_quartic",
+      "source_configuration_role": "training",
+      "offline": true,
+      "applied_to_firmware": false
+    },
+    "amplitude_extended_fit_through_C084": {
+      "report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_refit_after_C084_20261206_151338_482518.json",
+      "model": "frequency_cubic",
+      "source_configuration_role": "training",
+      "offline": true,
+      "applied_to_firmware": false
+    },
+    "phase_extended_fit_through_C084": {
+      "report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_refit_after_C084_20261206_151338_482518.json",
+      "model": "coupled_quartic",
+      "source_configuration_role": "training",
+      "offline": true,
+      "applied_to_firmware": false
+    },
+    "amplitude_extended_fit_through_C111": {
+      "report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_refit_after_C111_20261206_180112_285639.json",
+      "model": "frequency_cubic",
+      "source_configuration_role": "training",
+      "offline": true,
+      "applied_to_firmware": false
+    },
+    "phase_extended_fit_through_C111": {
+      "report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_refit_after_C111_20261206_180112_285639.json",
+      "model": "coupled_quartic",
+      "source_configuration_role": "training",
+      "offline": true,
+      "applied_to_firmware": false
+    }
+  }
+}

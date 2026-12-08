@@ -1,0 +1,166 @@
+{
+  "point_id": "D113_CONV_C082_WEAK_H1_PHASE_DIAGNOSTIC",
+  "dataset_role": "weak_fundamental_high_harmonic_raw_diagnosis",
+  "eligible_for_main_calibration_fit": false,
+  "used_for_fitting": false,
+  "formal_coverage_increment": 0,
+  "frames": 32,
+  "raw_manifest": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C111\\D113_raw_32frame_manifest.json",
+  "pause_duration_ms_range": [
+    195,
+    232
+  ],
+  "total_pause_duration_ms": 6603,
+  "resume_verified": true,
+  "UART_checks": [
+    {
+      "point_id": "D113_WEAK_H1_PRE_RAW_SOURCE_GUARD",
+      "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D113_WEAK_H1_PRE_RAW_SOURCE_GUARD_20261206_182422_796.csv",
+      "csv_sha256": "0a94d384b08933954f674e5e284b8b97a978f7a1f74734e9e5df16fc02145d3e",
+      "records": 4,
+      "dataset_role": "raw_snapshot_runtime_source_guard_diagnostic",
+      "eligible_for_main_calibration_fit": false,
+      "used_for_fitting": false,
+      "formal_coverage_increment": 0,
+      "quality": {
+        "mode": 1,
+        "scales": [
+          1,
+          1
+        ],
+        "orders": [
+          1,
+          2,
+          5,
+          9,
+          16
+        ],
+        "saturated_records": 0,
+        "ADC_error_records": 0
+      },
+      "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D113_WEAK_H1_PRE_RAW_SOURCE_GUARD_20261206_182422_796_summary.json"
+    },
+    {
+      "point_id": "D113_WEAK_H1_POST_RAW_RESUME",
+      "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D113_WEAK_H1_POST_RAW_RESUME_20261206_182512_553.csv",
+      "csv_sha256": "fb214b56986c08c6b53832d42b30c04f32c1592a3caa8ffd57e051bf86a94d21",
+      "records": 8,
+      "dataset_role": "raw_snapshot_runtime_source_guard_diagnostic",
+      "eligible_for_main_calibration_fit": false,
+      "used_for_fitting": false,
+      "formal_coverage_increment": 0,
+      "quality": {
+        "mode": 1,
+        "scales": [
+          1,
+          1
+        ],
+        "orders": [
+          1,
+          2,
+          5,
+          9,
+          16
+        ],
+        "saturated_records": 0,
+        "ADC_error_records": 0
+      },
+      "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D113_WEAK_H1_POST_RAW_RESUME_20261206_182512_553_summary.json"
+    },
+    {
+      "point_id": "D113_WEAK_H1_FINAL_POST_RESUME",
+      "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D113_WEAK_H1_FINAL_POST_RESUME_20261206_182724_969.csv",
+      "csv_sha256": "b2950fac9279f0fa566f085915542abdd50eee96494093fd66386b9295bd8f72",
+      "records": 8,
+      "dataset_role": "raw_snapshot_runtime_source_guard_diagnostic",
+      "eligible_for_main_calibration_fit": false,
+      "used_for_fitting": false,
+      "formal_coverage_increment": 0,
+      "quality": {
+        "mode": 1,
+        "scales": [
+          1,
+          1
+        ],
+        "orders": [
+          1,
+          2,
+          5,
+          9,
+          16
+        ],
+        "saturated_records": 0,
+        "ADC_error_records": 0
+      },
+      "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D113_WEAK_H1_FINAL_POST_RESUME_20261206_182724_969_summary.json"
+    }
+  ],
+  "harmonic_statistics": {
+    "H2": {
+      "current_calibrated_max_phase_error_deg": 1.22955322266,
+      "raw_phase_covering_arc_deg": 2.379620831299974,
+      "current_fixed_offset_best_possible_max_error_deg": 1.189810415649987,
+      "double_single_numeric_max_difference_deg": 0.000365520365051,
+      "variable_projection_phase_covering_arc_deg": 2.383996460399999,
+      "huber1_5_phase_covering_arc_deg": 1.6735100006439438,
+      "huber2_5_phase_covering_arc_deg": 2.085107452040745,
+      "centered_phase_stddev_deg": 0.6639575162792634,
+      "centered_stddev_per_order_deg": 0.3319787581396317
+    },
+    "H5": {
+      "current_calibrated_max_phase_error_deg": 3.44213867188,
+      "raw_phase_covering_arc_deg": 6.834020905999978,
+      "current_fixed_offset_best_possible_max_error_deg": 3.417010452999989,
+      "double_single_numeric_max_difference_deg": 0.000960915428323,
+      "variable_projection_phase_covering_arc_deg": 6.831482987999948,
+      "huber1_5_phase_covering_arc_deg": 4.683833541282752,
+      "huber2_5_phase_covering_arc_deg": 5.8442931708164,
+      "centered_phase_stddev_deg": 1.6988393145890994,
+      "centered_stddev_per_order_deg": 0.3397678629178199
+    },
+    "H9": {
+      "current_calibrated_max_phase_error_deg": 6.40600585938,
+      "raw_phase_covering_arc_deg": 12.32241577100001,
+      "current_fixed_offset_best_possible_max_error_deg": 6.161207885500005,
+      "double_single_numeric_max_difference_deg": 0.00663080169357,
+      "variable_projection_phase_covering_arc_deg": 12.301136309999947,
+      "huber1_5_phase_covering_arc_deg": 8.401704880059356,
+      "huber2_5_phase_covering_arc_deg": 10.507340902212604,
+      "centered_phase_stddev_deg": 3.185321361968224,
+      "centered_stddev_per_order_deg": 0.3539245957742471
+    },
+    "H16": {
+      "current_calibrated_max_phase_error_deg": 11.3408203125,
+      "raw_phase_covering_arc_deg": 21.956675698299932,
+      "current_fixed_offset_best_possible_max_error_deg": 10.978337849149966,
+      "double_single_numeric_max_difference_deg": 0.00375131410465,
+      "variable_projection_phase_covering_arc_deg": 21.931873203599935,
+      "huber1_5_phase_covering_arc_deg": 14.885484671104223,
+      "huber2_5_phase_covering_arc_deg": 18.46070929381858,
+      "centered_phase_stddev_deg": 5.468854941317335,
+      "centered_stddev_per_order_deg": 0.3418034338323334
+    }
+  },
+  "common_factor_energy_fraction": 0.9961780177677558,
+  "estimated_common_reference_factor_stddev_deg": 0.3436215755590586,
+  "physical_cause_not_unique": true,
+  "conclusion": "Across32frames,order-scaled shared relative-phase fluctuations explain99.6178percent of centered energy. This is strongly consistent with uncertainty in the weak fundamental phase reference being amplified by harmonic order. It does not uniquely distinguish estimator/noise from true fundamental source phase fluctuation or analog chain effects. Float precision and five-tone frequency optimization do not remove the effect; Huber reduces some spread but remains well above1degree.",
+  "frozen_model_window32_H16_error_deg": 2.1924893954479017,
+  "aggregation_not_acceptance": true,
+  "response_time_preference": "User accepts about1to2seconds per phase measurement update.",
+  "raw_capture_authorization": {
+    "user_text": "同意，之后抓取帧数不限制次数",
+    "scope": "Repeated diagnostic ADC halt/read/resume captures using the prepared verified read-only mechanism; retain per-batch source setting guards and unconditional resume/error stop. No repeated count approval needed. Does not authorize firmware/source edits, flashing, reset, wiring/power changes or changing source settings without recording their confirmation.",
+    "count_limit": null,
+    "requires_per_capture_approval": false,
+    "per_invocation_reader_limit": 3,
+    "per_invocation_limit_note": "Operational grouping only; unlimited user authorization can cover multiple verified batches. No need to ask to raise count. Stop on failed guards or recovery.",
+    "active": true
+  },
+  "firmware_changed": false,
+  "formal_groups_unchanged": 102,
+  "formal_records_unchanged": 3264,
+  "validation_groups_reserved": 12,
+  "report_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C111\\D113_weak_fundamental_diagnosis.md",
+  "report_sha256": "a7e98512b5247132bed073f1bdc48372ff27a352f44f5e9377f5e1cd67a15698"
+}

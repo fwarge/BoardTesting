@@ -1,0 +1,440 @@
+{
+  "method": "Independent double direct-basis least squares, golden-section local frequency optimization+/-30Hz, separate modulo3 fits and extra H3/H4 diagnostic model. Host-only; no device changes.",
+  "results": [
+    {
+      "frame_index": 0,
+      "base": {
+        "fundamental_nominal_hz": 249981.203125,
+        "samples": 4096,
+        "dc_mv": 195.86622112797477,
+        "amplitude_peak_mv": [
+          120.60241020685315,
+          23.489885975707633
+        ],
+        "phase_deg": [
+          -118.454237511733,
+          -165.5417189157947
+        ],
+        "relative_H2_deg": 71.3667561076713,
+        "residual_rms_mv": 3.973505843156389
+      },
+      "frequency_optimized": {
+        "fundamental_nominal_hz": 249975.84963173236,
+        "samples": 4096,
+        "dc_mv": 195.86520145699953,
+        "amplitude_peak_mv": [
+          120.62590158906897,
+          23.50481266214103
+        ],
+        "phase_deg": [
+          -116.48129510987675,
+          -161.60054662315858
+        ],
+        "relative_H2_deg": 71.36204359659493,
+        "residual_rms_mv": 3.5322778531438876
+      },
+      "frequency_change_hz": -5.35349326764117,
+      "phase_change_after_frequency_optimization_deg": -0.004712511076377268,
+      "modulo3_cohorts": [
+        {
+          "fundamental_nominal_hz": 249975.84963173236,
+          "samples": 1366,
+          "dc_mv": 195.6610066503144,
+          "amplitude_peak_mv": [
+            120.59248280242294,
+            23.36041886573849
+          ],
+          "phase_deg": [
+            -116.489233406342,
+            -161.63827950589638
+          ],
+          "relative_H2_deg": 71.34018730678761,
+          "residual_rms_mv": 3.433853152974691
+        },
+        {
+          "fundamental_nominal_hz": 249975.84963173236,
+          "samples": 1365,
+          "dc_mv": 195.9024356093893,
+          "amplitude_peak_mv": [
+            120.51788881003195,
+            23.540716133532598
+          ],
+          "phase_deg": [
+            -116.44504639893714,
+            -161.74405294675842
+          ],
+          "relative_H2_deg": 71.14603985111586,
+          "residual_rms_mv": 3.518076520842235
+        },
+        {
+          "fundamental_nominal_hz": 249975.84963173236,
+          "samples": 1365,
+          "dc_mv": 196.032293575695,
+          "amplitude_peak_mv": [
+            120.76750282494166,
+            23.614446005708032
+          ],
+          "phase_deg": [
+            -116.5096737122281,
+            -161.42260021353968
+          ],
+          "relative_H2_deg": 71.59674721091653,
+          "residual_rms_mv": 3.626197849401277
+        }
+      ],
+      "modulo3_grouped_residual_rms_mv": 3.5268988381528583,
+      "modulo3_residual_energy_reduction_fraction": 0.003043316287711262,
+      "extra_H3_H4_diagnostic_model": {
+        "fundamental_nominal_hz": 249975.84963173236,
+        "samples": 4096,
+        "dc_mv": 195.86527020139334,
+        "amplitude_peak_mv": [
+          120.62584181772391,
+          23.504978823364024,
+          0.10327112996809504,
+          0.5045210395113264
+        ],
+        "phase_deg": [
+          -116.48135938218093,
+          -161.60076908648747,
+          172.06354663685295,
+          177.8643882262355
+        ],
+        "relative_H2_deg": 71.36194967787438,
+        "residual_rms_mv": 3.5169188623670706
+      },
+      "residual_top_separated_hann_peaks": [
+        {
+          "frequency_nominal_hz": 250488.28125,
+          "raw_hann_peak_mv": 55.8108455437,
+          "residual_hann_peak_mv": 1.01985758321
+        },
+        {
+          "frequency_nominal_hz": 922851.5625,
+          "raw_hann_peak_mv": 0.649495847898,
+          "residual_hann_peak_mv": 0.649495727785
+        },
+        {
+          "frequency_nominal_hz": 341796.875,
+          "raw_hann_peak_mv": 0.568777080903,
+          "residual_hann_peak_mv": 0.568777541519
+        },
+        {
+          "frequency_nominal_hz": 488.28125,
+          "raw_hann_peak_mv": 0.568078925975,
+          "residual_hann_peak_mv": 0.568326167722
+        },
+        {
+          "frequency_nominal_hz": 999511.71875,
+          "raw_hann_peak_mv": 0.518629618428,
+          "residual_hann_peak_mv": 0.518629612071
+        },
+        {
+          "frequency_nominal_hz": 253417.96875,
+          "raw_hann_peak_mv": 0.505495508725,
+          "residual_hann_peak_mv": 0.498089387774
+        },
+        {
+          "frequency_nominal_hz": 684570.3125,
+          "raw_hann_peak_mv": 0.497659395076,
+          "residual_hann_peak_mv": 0.497659350978
+        },
+        {
+          "frequency_nominal_hz": 604492.1875,
+          "raw_hann_peak_mv": 0.491171187913,
+          "residual_hann_peak_mv": 0.491171290239
+        }
+      ]
+    },
+    {
+      "frame_index": 1,
+      "base": {
+        "fundamental_nominal_hz": 249981.203125,
+        "samples": 4096,
+        "dc_mv": 195.8185442133735,
+        "amplitude_peak_mv": [
+          120.48903858399409,
+          23.547301783320144
+        ],
+        "phase_deg": [
+          -161.32797304501858,
+          109.25549896510964
+        ],
+        "relative_H2_deg": 71.91144505514683,
+        "residual_rms_mv": 3.888231889906185
+      },
+      "frequency_optimized": {
+        "fundamental_nominal_hz": 249976.15826475873,
+        "samples": 4096,
+        "dc_mv": 195.81939880041497,
+        "amplitude_peak_mv": [
+          120.50774901902886,
+          23.5712620672799
+        ],
+        "phase_deg": [
+          -159.46864552925737,
+          112.95886960118614
+        ],
+        "relative_H2_deg": 71.89616065970085,
+        "residual_rms_mv": 3.489746860003611
+      },
+      "frequency_change_hz": -5.044860241265269,
+      "phase_change_after_frequency_optimization_deg": -0.015284395445974042,
+      "modulo3_cohorts": [
+        {
+          "fundamental_nominal_hz": 249976.15826475873,
+          "samples": 1366,
+          "dc_mv": 195.54673726832428,
+          "amplitude_peak_mv": [
+            120.47525478035988,
+            23.619301197308932
+          ],
+          "phase_deg": [
+            -159.50462612052382,
+            112.94871672110342
+          ],
+          "relative_H2_deg": 71.95796896215109,
+          "residual_rms_mv": 3.3902143024588547
+        },
+        {
+          "fundamental_nominal_hz": 249976.15826475873,
+          "samples": 1365,
+          "dc_mv": 196.0599521593983,
+          "amplitude_peak_mv": [
+            120.61332370334841,
+            23.593042340326086
+          ],
+          "phase_deg": [
+            -159.46207857544601,
+            112.76347986726579
+          ],
+          "relative_H2_deg": 71.68763701815783,
+          "residual_rms_mv": 3.3358223261300504
+        },
+        {
+          "fundamental_nominal_hz": 249976.15826475873,
+          "samples": 1365,
+          "dc_mv": 195.85149879133326,
+          "amplitude_peak_mv": [
+            120.43510686862646,
+            23.502114069038303
+          ],
+          "phase_deg": [
+            -159.43956483689456,
+            113.16712211269301
+          ],
+          "relative_H2_deg": 72.04625178648212,
+          "residual_rms_mv": 3.708997615227548
+        }
+      ],
+      "modulo3_grouped_residual_rms_mv": 3.4822149903811135,
+      "modulo3_residual_energy_reduction_fraction": 0.00431191256115937,
+      "extra_H3_H4_diagnostic_model": {
+        "fundamental_nominal_hz": 249976.15826475873,
+        "samples": 4096,
+        "dc_mv": 195.81943816319134,
+        "amplitude_peak_mv": [
+          120.50776533939168,
+          23.57134207479485,
+          0.17001548371840208,
+          0.24913424894459718
+        ],
+        "phase_deg": [
+          -159.46868465067013,
+          112.9590320926763,
+          111.7073030668532,
+          -126.43266576096774
+        ],
+        "relative_H2_deg": 71.89640139401655,
+        "residual_rms_mv": 3.485959452989042
+      },
+      "residual_top_separated_hann_peaks": [
+        {
+          "frequency_nominal_hz": 249511.71875,
+          "raw_hann_peak_mv": 64.6753711826,
+          "residual_hann_peak_mv": 0.961898160433
+        },
+        {
+          "frequency_nominal_hz": 665527.34375,
+          "raw_hann_peak_mv": 0.614381952815,
+          "residual_hann_peak_mv": 0.614381874515
+        },
+        {
+          "frequency_nominal_hz": 488.28125,
+          "raw_hann_peak_mv": 0.562527387339,
+          "residual_hann_peak_mv": 0.562314613379
+        },
+        {
+          "frequency_nominal_hz": 500488.28125,
+          "raw_hann_peak_mv": 9.89035335825,
+          "residual_hann_peak_mv": 0.534612210005
+        },
+        {
+          "frequency_nominal_hz": 667968.75,
+          "raw_hann_peak_mv": 0.404445235714,
+          "residual_hann_peak_mv": 0.404445132845
+        },
+        {
+          "frequency_nominal_hz": 196777.34375,
+          "raw_hann_peak_mv": 0.308158761873,
+          "residual_hann_peak_mv": 0.30815529093
+        },
+        {
+          "frequency_nominal_hz": 65429.6875,
+          "raw_hann_peak_mv": 0.297392902561,
+          "residual_hann_peak_mv": 0.297393018938
+        },
+        {
+          "frequency_nominal_hz": 952636.71875,
+          "raw_hann_peak_mv": 0.277321707411,
+          "residual_hann_peak_mv": 0.277321792673
+        }
+      ]
+    },
+    {
+      "frame_index": 2,
+      "base": {
+        "fundamental_nominal_hz": 249981.203125,
+        "samples": 4096,
+        "dc_mv": 196.07745838800057,
+        "amplitude_peak_mv": [
+          120.55088752296065,
+          23.459930612888094
+        ],
+        "phase_deg": [
+          -62.5532126789636,
+          -53.7897518789384
+        ],
+        "relative_H2_deg": 71.3166734789888,
+        "residual_rms_mv": 3.6806916008795296
+      },
+      "frequency_optimized": {
+        "fundamental_nominal_hz": 249975.97795545537,
+        "samples": 4096,
+        "dc_mv": 196.07441051644093,
+        "amplitude_peak_mv": [
+          120.57518610793218,
+          23.48172706967663
+        ],
+        "phase_deg": [
+          -60.62703831895657,
+          -49.94412142038853
+        ],
+        "relative_H2_deg": 71.30995521752462,
+        "residual_rms_mv": 3.2239314312795617
+      },
+      "frequency_change_hz": -5.225169544632081,
+      "phase_change_after_frequency_optimization_deg": -0.006718261464186526,
+      "modulo3_cohorts": [
+        {
+          "fundamental_nominal_hz": 249975.97795545537,
+          "samples": 1366,
+          "dc_mv": 196.09355447726148,
+          "amplitude_peak_mv": [
+            120.73428066900789,
+            23.469404137221712
+          ],
+          "phase_deg": [
+            -60.653492792443615,
+            -50.03967919222857
+          ],
+          "relative_H2_deg": 71.26730639265867,
+          "residual_rms_mv": 3.1496860338295924
+        },
+        {
+          "fundamental_nominal_hz": 249975.97795545537,
+          "samples": 1365,
+          "dc_mv": 196.16282090880745,
+          "amplitude_peak_mv": [
+            120.34334766700773,
+            23.420296624302093
+          ],
+          "phase_deg": [
+            -60.665135686269394,
+            -50.258127663402014
+          ],
+          "relative_H2_deg": 71.07214370913678,
+          "residual_rms_mv": 3.1793310880807257
+        },
+        {
+          "fundamental_nominal_hz": 249975.97795545537,
+          "samples": 1365,
+          "dc_mv": 195.96710807513116,
+          "amplitude_peak_mv": [
+            120.64787436782748,
+            23.55702059967895
+          ],
+          "phase_deg": [
+            -60.56244812937752,
+            -49.53449918368855
+          ],
+          "relative_H2_deg": 71.59039707506649,
+          "residual_rms_mv": 3.3240183056417485
+        }
+      ],
+      "modulo3_grouped_residual_rms_mv": 3.2185630664307507,
+      "modulo3_residual_energy_reduction_fraction": 0.003327549215786596,
+      "extra_H3_H4_diagnostic_model": {
+        "fundamental_nominal_hz": 249975.97795545537,
+        "samples": 4096,
+        "dc_mv": 196.0743795911794,
+        "amplitude_peak_mv": [
+          120.57525216084713,
+          23.48179860756324,
+          0.09376411468445454,
+          0.27608842370508474
+        ],
+        "phase_deg": [
+          -60.62703442971944,
+          -49.9440064404546,
+          109.0160792108851,
+          5.228440792162399
+        ],
+        "relative_H2_deg": 71.31006241898427,
+        "residual_rms_mv": 3.219568620583624
+      },
+      "residual_top_separated_hann_peaks": [
+        {
+          "frequency_nominal_hz": 249511.71875,
+          "raw_hann_peak_mv": 64.7670140095,
+          "residual_hann_peak_mv": 1.00405812018
+        },
+        {
+          "frequency_nominal_hz": 499511.71875,
+          "raw_hann_peak_mv": 13.4921731546,
+          "residual_hann_peak_mv": 0.404527492684
+        },
+        {
+          "frequency_nominal_hz": 418945.3125,
+          "raw_hann_peak_mv": 0.324824389661,
+          "residual_hann_peak_mv": 0.324824106501
+        },
+        {
+          "frequency_nominal_hz": 838378.90625,
+          "raw_hann_peak_mv": 0.309215651625,
+          "residual_hann_peak_mv": 0.309215566854
+        },
+        {
+          "frequency_nominal_hz": 416503.90625,
+          "raw_hann_peak_mv": 0.296942714714,
+          "residual_hann_peak_mv": 0.296942628727
+        },
+        {
+          "frequency_nominal_hz": 26855.46875,
+          "raw_hann_peak_mv": 0.286587228085,
+          "residual_hann_peak_mv": 0.286587080287
+        },
+        {
+          "frequency_nominal_hz": 669433.59375,
+          "raw_hann_peak_mv": 0.285765052838,
+          "residual_hann_peak_mv": 0.285765073877
+        },
+        {
+          "frequency_nominal_hz": 140625.0,
+          "raw_hann_peak_mv": 0.278099066923,
+          "residual_hann_peak_mv": 0.278099441058
+        }
+      ]
+    }
+  ]
+}

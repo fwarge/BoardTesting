@@ -1,0 +1,22 @@
+{
+  "point_id": "D078_POST_RESUME_GROUNDED_UART",
+  "status": "measured_diagnostic",
+  "source_settings_confirmed": true,
+  "source_output_enabled": false,
+  "filter_output_to_PC2_disconnected": true,
+  "PC2_connected_to_board_GND": true,
+  "measurement_mode": 1,
+  "input_load_factor": 1.0,
+  "voltage_scale": 1.0,
+  "requested_raw_records": 2,
+  "dataset_role": "post_D078_resume_running_check_only",
+  "eligible_for_main_calibration_fit": false,
+  "formal_coverage_increment": 0,
+  "record_schema_template_csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D077_CONV_PC2_GROUNDED_NOISE_20261206_130551_421.csv",
+  "parent_diagnostic": "D078_CONV_PC2_GROUNDED_RAW_ADC",
+  "note": "Keep the confirmed D077 grounded wiring. UART read-only check after the approved single halt/read/resume attempt.",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D078_POST_RESUME_GROUNDED_UART_20261206_131252_924.csv",
+  "csv_sha256": "c7d4ec6d6d4a9de7fb47e80f0cba3557c06e546a7baa69469bc9798106249e9d",
+  "records": 2,
+  "running_state_verified": true
+}

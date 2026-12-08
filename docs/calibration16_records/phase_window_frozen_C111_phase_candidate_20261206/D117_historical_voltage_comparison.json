@@ -1,0 +1,57 @@
+{
+  "prior_fit": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_refit_after_C111_20261206_180112_285639.json",
+  "prior_fit_sha256": "604545f9faecdd27e8d3c4add567aa389a628b24fba037480ddf8926476208c9",
+  "prior_amplitude_coefficients": [
+    0.005155355813579866,
+    0.09391582078032526,
+    -0.11151379656112519,
+    0.08498385087807012
+  ],
+  "source_configuration_same": true,
+  "compare": [
+    {
+      "file": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C111_CONV_H1_H2_F250K_TOTAL249_PHASE90_20261206_175741_560.csv",
+      "sha256": "0a1ef6f17a2e83855d3e6f1240696c4b712c70683e4343a91cc486cfab9507a4",
+      "records": 32,
+      "means": {
+        "dc_adc_fit_mv": 199.368641375,
+        "vpp_frame_mv": 248.233076625,
+        "rms_frame_mv": 89.5064683125,
+        "row0_amplitude_raw_peak_mv": 120.40557884375,
+        "row0_amplitude_frame_peak_mv": 124.109289375,
+        "row1_amplitude_raw_peak_mv": 23.36792578125,
+        "row1_amplitude_frame_peak_mv": 24.89358446875
+      }
+    },
+    {
+      "file": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D117_PHASE_HIGHAMP_F250K_H1_H2_20261206_201217_004_CAL.csv",
+      "sha256": "851134c4aeec5e1d8842c8303d39c96f284d7ae97649c35605af33e37c210e6b",
+      "records": 32,
+      "means": {
+        "dc_adc_fit_mv": 187.86428640625,
+        "vpp_frame_mv": 247.25139715625,
+        "rms_frame_mv": 89.16604275,
+        "row0_amplitude_raw_peak_mv": 119.93585634375,
+        "row0_amplitude_frame_peak_mv": 123.62511790625,
+        "row1_amplitude_raw_peak_mv": 23.33518640625,
+        "row1_amplitude_frame_peak_mv": 24.8589265
+      }
+    }
+  ],
+  "frozen_amplitude_offline_prediction": {
+    "1": {
+      "predicted_peak_mean_mv": 124.1165562478967,
+      "max_peak_error_mv": 0.5129162018541962,
+      "gain": 1.03485779842322
+    },
+    "2": {
+      "predicted_peak_mean_mv": 25.027949551693506,
+      "max_peak_error_mv": 0.3877635749624879,
+      "gain": 1.07254123091085
+    }
+  },
+  "total_vpp_approx_if_phase90_and_H2_below_H1_over4_max_error_mv": 1.0258324037083923,
+  "note": "2*A1仅为H2相位恰90°且幅度小于H1/4的解析关系；正式总Upp须实际多音重建，不能以此近似判通过。当前幅度宏未改。",
+  "new_model_applied": false,
+  "formal_coverage_increment": 0
+}

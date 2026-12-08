@@ -1,0 +1,40 @@
+{
+  "point_id": "A001_ANTI",
+  "port": "COM14",
+  "baud": 921600,
+  "format": "8N1",
+  "started_utc": "2026-12-04T14:11:58.9393311Z",
+  "completed_utc": "2026-12-04T14:12:14.0785549Z",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\A001_ANTI_20261204_221158_926.csv",
+  "accepted_records": 32,
+  "usable_records": 32,
+  "requested_usable_records": 32,
+  "discarded_lines": 0,
+  "error": null,
+  "reference_status": "confirmed_by_user",
+  "confirmed_reference": {
+    "source_waveform": "sine only",
+    "fundamental_hz": 50000,
+    "source_vpp_mv": 100,
+    "source_peak_mv": 50,
+    "start_phase_deg": 0,
+    "source_offset_v": 0,
+    "external_interference": false,
+    "source_load_ohm": 50,
+    "impedance_matched": true,
+    "analog_chain": [
+      "signal source",
+      "bias module",
+      "filter",
+      "ADC"
+    ],
+    "reference_plane": "signal-source output before bias module and filter",
+    "expected_input_vpp_mv": 100,
+    "expected_input_ac_rms_mv": 35.35533905932737,
+    "confirmation": "User explicitly confirmed A001 settings and frontend order in this chat."
+  },
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\A001_ANTI_20261204_221158_926_summary.json",
+  "dataset_role": "single_tone_diagnostic",
+  "eligible_for_main_calibration_fit": false,
+  "classification_reason": "Latest user constraint requires fundamental plus 1 to 4 higher harmonics for formal calibration. Preserve this pure-fundamental record as diagnostic evidence."
+}

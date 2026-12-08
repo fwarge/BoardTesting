@@ -1,0 +1,63 @@
+{
+  "comparison": {
+    "fundamental_frame_hz": {
+      "before_mean": 246500.0,
+      "after_mean": 245000.0,
+      "difference": -1500.0,
+      "percent_change": -0.6085192697768749
+    },
+    "vpp_frame_mv": {
+      "before_mean": 105.60873034375,
+      "after_mean": 201.38190884375,
+      "difference": 95.77317850000001,
+      "percent_change": 90.6868004077543
+    },
+    "rms_frame_mv": {
+      "before_mean": 37.92083175,
+      "after_mean": 72.41527928125001,
+      "difference": 34.49444753125001,
+      "percent_change": 90.96437482875099
+    },
+    "row0_amplitude_frame_peak_mv": {
+      "before_mean": 49.80846953125,
+      "after_mean": 95.207628125,
+      "difference": 45.39915859375,
+      "percent_change": 91.14746753113228
+    },
+    "row1_amplitude_frame_peak_mv": {
+      "before_mean": 19.8768984375,
+      "after_mean": 37.728587125,
+      "difference": 17.851688687499998,
+      "percent_change": 89.81123862775686
+    },
+    "row0_amplitude_raw_peak_mv": {
+      "before_mean": 48.325868125,
+      "after_mean": 92.39637353124999,
+      "difference": 44.07050540624999,
+      "percent_change": 91.19444123022673
+    },
+    "row1_amplitude_raw_peak_mv": {
+      "before_mean": 18.661295343749998,
+      "after_mean": 35.604529625,
+      "difference": 16.94323428125,
+      "percent_change": 90.79345227192168
+    },
+    "adc_ac_rms_mv": {
+      "before_mean": 36.83384865625,
+      "after_mean": 70.04729575,
+      "difference": 33.213447093750005,
+      "percent_change": 90.17099300079336
+    },
+    "h2_relative_phase_deg": {
+      "before_circular_mean": 91.3262792544168,
+      "after_circular_mean": 91.06985836165235,
+      "before_max_abs_error": 2.034790000000001,
+      "after_max_abs_error_vs_proposed_ref": 1.4173279999999977
+    }
+  },
+  "before_csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C009_CONV_H1H2_20261204_232129_286.csv",
+  "after_csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C009R_FREQ1_CONV_H1H2_20261205_141841_118.csv",
+  "before_records": 32,
+  "after_records": 32,
+  "source_reference_reconfirmation_pending": true
+}

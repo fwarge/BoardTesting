@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "order": 1,
+      "frequency_hz": 100000,
+      "amplitude_mVpp": 249,
+      "amplitude_peak_mv": 124.5,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 2,
+      "frequency_hz": 200000,
+      "amplitude_mVpp": 50.0,
+      "amplitude_peak_mv": 25.0,
+      "sine_phase_deg": 90,
+      "relative_phase_deg": 90
+    }
+  ],
+  "ideal_total_vpp_mv": 249.0,
+  "ideal_ac_rms_mv": 89.79212103519997,
+  "minimum_mv": -149.5,
+  "maximum_mv": 99.5,
+  "base_frequency_hz": 100000,
+  "measurement_mode": 1,
+  "input_load_factor": 1.0,
+  "voltage_scale": 1.0,
+  "source_load_ohm": 50,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "source_offset_v": 0,
+  "external_interference": false,
+  "expected_orders": [
+    1,
+    2
+  ],
+  "expected_component_count": 2,
+  "point_id": "D121_PHASE_F100K_TOTAL249",
+  "status": "measured_diagnostic_this_configuration_pass",
+  "source_settings_confirmed": true,
+  "user_source_confirmation": "已设置并稳定",
+  "dataset_role": "middle_frequency_high_amplitude_diagnostic",
+  "eligible_for_main_calibration_fit": false,
+  "independent_validation": false,
+  "formal_coverage_increment": 0,
+  "source_configuration_already_trained_as": "C105_CONV_H1_H2_F100K_TOTAL249_PHASE90",
+  "preserve_front_end_bias_setting": true,
+  "firmware_directory": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\phase_window_frozen_C111_20261206_195548",
+  "firmware_hex_sha256": "7808840fd77b85f2d958a361093042a41deccbf5b037171bfb2f58a068685bfd",
+  "windows_requested": 32,
+  "retain_all_invalid_outcomes": true,
+  "target_response_seconds": [
+    1,
+    2
+  ],
+  "phase_tolerance_deg": 1,
+  "runtime_result": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\phase_window_frozen_C111_phase_candidate_20261206\\D121_runtime_result.json",
+  "outcomes_collected": 32,
+  "valid_windows": 32
+}

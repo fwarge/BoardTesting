@@ -1,0 +1,20 @@
+{
+  "point_id": "D112_C111_RAW_ADC_POST_RESUME",
+  "port": "COM14",
+  "baud": 921600,
+  "format": "8N1",
+  "started_utc": "2026-12-06T10:06:27.1695414Z",
+  "completed_utc": "2026-12-06T10:06:31.6146741Z",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D112_C111_RAW_ADC_POST_RESUME_20261206_180627_152.csv",
+  "accepted_records": 8,
+  "usable_records": 8,
+  "requested_usable_records": 8,
+  "discarded_lines": 0,
+  "error": null,
+  "reference_status": "current_C111_settings_retained_after_approved_snapshot",
+  "dataset_role": "post_resume_runtime_diagnostic_only",
+  "eligible_for_main_calibration_fit": false,
+  "formal_coverage_increment": 0,
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D112_C111_RAW_ADC_POST_RESUME_20261206_180627_152_summary.json",
+  "csv_sha256": "d2a29ccd437fa402be5ee2e39e925fb8ff37dbcfc5aaf407c8bd88705aa86a92"
+}

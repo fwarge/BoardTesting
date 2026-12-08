@@ -1,0 +1,22 @@
+{
+  "status": "executed_readback_verified_D114_failed_timing",
+  "flashing_approved": true,
+  "flash_written": true,
+  "build_directory": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\phase_window_final_20261206_191627",
+  "hex_sha256": "9d26864ec5e6fcb3678f1e77752db3ad639def9c3cba396af70e56972db4a4c8",
+  "onboard_baseline_hex": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\frequency_output_20261206_144716\\BoardTesting.hex",
+  "onboard_baseline_hex_sha256": "dc036d11adcd4553699f804c481d67b567c5918bf11fbc7c894e0c98805f0ede",
+  "adapter": "XV-Link CMSIS-DAP 98288F06029D",
+  "steps": [
+    "重新核对候选HEX/全部输入SHA与当前板上基线；先备份512KiB Flash并比较已知旧HEX的全部有效字节，不符则停止且恢复运行",
+    "仅在用户同意后，使用既有OpenOCD以SWD编程、校验、复位；异常必须尝试恢复运行并报告",
+    "按新map核实运行状态及幅相/频率宏；不得沿用旧RO常量地址或旧RAM布局假设",
+    "源继续D113/C082配置，先检查原始CAL的阶次/频率/幅度/模式/倍率/ADC错误，再采D114连续32个PCAL窗口结果和所有配对CAL",
+    "按每窗耗时、DWT最大处理周期、缺口、无效比例及最大圆周误差评估；失败保留，超过2秒或不足有效块数则判候选失败；不采V点、不宣称全范围1度达标"
+  ],
+  "rollback_image": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\frequency_output_20261206_144716\\BoardTesting.hex",
+  "scope_does_not_include_coefficient_refit_or_reserved_validation": true,
+  "user_approval_text": "同意",
+  "runtime_receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\phase_window_final_20261206_191627\\deployment_20261206_192549_743707\\runtime_validation.json",
+  "runtime_result": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\phase_window_candidate_20261206\\D114_runtime_result.json"
+}

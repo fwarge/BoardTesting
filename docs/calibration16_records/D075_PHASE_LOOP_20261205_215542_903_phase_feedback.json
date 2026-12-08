@@ -1,0 +1,25 @@
+{
+  "test": "live_C075_H16_single_frame_phase_error",
+  "source_point": "C075_CONV_H1_H2_H5_H9_H16_F30K_MIXED_LOW",
+  "reference_plan": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C075_CONV_H1_H2_H5_H9_H16_F30K_MIXED_LOW_reference_plan.json",
+  "frames": 8,
+  "maximum_absolute_phase_error_deg": 4.219726999999978,
+  "limit_deg": 1,
+  "pass": false,
+  "errors_deg": [
+    -3.4133299999999736,
+    -2.133178999999984,
+    -3.3350829999999974,
+    1.9980469999999855,
+    -3.252440999999976,
+    4.219726999999978,
+    -1.7531740000000013,
+    -2.2333980000000224
+  ],
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D075_PHASE_LOOP_20261205_215542_903.csv",
+  "csv_sha256": "e0087878e341a9077d1991c1e702fe3982b96844c7e23c311cf2e7617f593cfc",
+  "dataset_role": "diagnostic_feedback_only",
+  "eligible_for_main_calibration_fit": false,
+  "formal_coverage_increment": 0,
+  "note": "Same acknowledged C075 source settings. This small diagnostic loop is not a32-frame acceptance batch."
+}

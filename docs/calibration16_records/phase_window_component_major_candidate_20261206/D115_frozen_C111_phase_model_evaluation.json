@@ -1,0 +1,50 @@
+{
+  "fit_file": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_refit_after_C111_20261206_180112_285639.json",
+  "fit_sha256": "604545f9faecdd27e8d3c4add567aa389a628b24fba037480ddf8926476208c9",
+  "frozen_before_D115": true,
+  "new_data_used_to_fit": false,
+  "phase_degree_coefficients": [
+    -0.8743332146394863,
+    -40.22424681958145,
+    55.965587992969894,
+    -46.99947963635245
+  ],
+  "phase_radian_coefficients": [
+    -0.015259993355005321,
+    -0.7020455461365539,
+    0.9767837782919297,
+    -0.8202956663783774
+  ],
+  "statistics": {
+    "1": {
+      "max_abs_error_deg": 0.0,
+      "mean_signed_error_deg": 0.0,
+      "all32_pass_1deg": true
+    },
+    "2": {
+      "max_abs_error_deg": 0.20450443616707048,
+      "mean_signed_error_deg": -0.1113064674170694,
+      "all32_pass_1deg": true
+    },
+    "5": {
+      "max_abs_error_deg": 0.23402477663293553,
+      "mean_signed_error_deg": -0.027049620382948447,
+      "all32_pass_1deg": true
+    },
+    "9": {
+      "max_abs_error_deg": 0.45093134989016903,
+      "mean_signed_error_deg": 0.11809459989017679,
+      "all32_pass_1deg": true
+    },
+    "16": {
+      "max_abs_error_deg": 0.9517518414010055,
+      "mean_signed_error_deg": 0.3531508101509928,
+      "all32_pass_1deg": true
+    }
+  },
+  "all32_offline_pass": true,
+  "onboard_coefficients_changed": false,
+  "independent_validation": false,
+  "formal_coverage_increment": 0,
+  "global_one_degree_pass_claim": false
+}

@@ -1,0 +1,75 @@
+{
+  "point_id": "C069_CONV_H1_H14_H15_H16_F10K_PHASE270",
+  "components": [
+    {
+      "order": 1,
+      "frequency_hz": 10000,
+      "amplitude_mVpp": 80,
+      "amplitude_peak_mv": 40,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 14,
+      "frequency_hz": 140000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 270,
+      "relative_phase_deg": 270
+    },
+    {
+      "order": 15,
+      "frequency_hz": 150000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 270,
+      "relative_phase_deg": 270
+    },
+    {
+      "order": 16,
+      "frequency_hz": 160000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 270,
+      "relative_phase_deg": 270
+    }
+  ],
+  "ideal_total_vpp_mv": 129.4446146302579,
+  "ideal_ac_rms_mv": 33.726843908080106,
+  "minimum_mv": -64.80097017656885,
+  "maximum_mv": 64.64364445368905,
+  "stationary_points_checked": 32,
+  "method": "Bracket derivative sign changes across 16384 intervals, bisect 55 times, evaluate stationary points and endpoints; independently verify with 262144 samples.",
+  "dense_grid_total_vpp_mv": 129.44461462732892,
+  "dense_grid_absolute_difference_mv": 2.9289708436408546e-09,
+  "status": "measured",
+  "source_settings_confirmed": true,
+  "measurement_mode": 1,
+  "source_load_ohm": 50,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "source_offset_v": 0,
+  "external_interference": false,
+  "expected_orders": [
+    1,
+    14,
+    15,
+    16
+  ],
+  "expected_component_count": 4,
+  "source_waveform": "H1 plus H14/H15/H16 only",
+  "base_frequency_hz": 10000,
+  "expected_fundamental_hz": 10000,
+  "coverage_family": "phase_family_frequency_repeat",
+  "planned_dataset_role": "frequency_repeat_training_candidate",
+  "planned_eligible_for_main_calibration_fit": true,
+  "confirmation": "User replied ok to C069 settings in the current chat before capture.",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C069_CONV_H1_H14_H15_H16_F10K_PHASE270_20261205_210019_670.csv",
+  "csv_sha256": "f330d741ff6a94d13a3ebe6ffc4f4f3b377b5e42d56cad7fcd4d4dff9a22c0b8",
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C069_CONV_H1_H14_H15_H16_F10K_PHASE270_20261205_210019_670_summary.json",
+  "report_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C069_CONV_H1_H14_H15_H16_F10K_PHASE270_20261205_210019_670_report.md",
+  "records": 32,
+  "raw_records": 32,
+  "eligible_for_main_calibration_fit": true,
+  "used_for_fitting": false
+}

@@ -1,0 +1,61 @@
+{
+  "point_id": "D125_PHASE_F40K_H1_H2_TOTAL180",
+  "components": [
+    {
+      "order": 1,
+      "frequency_hz": 40000,
+      "amplitude_mVpp": 180.0,
+      "amplitude_peak_mv": 90.0,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 2,
+      "frequency_hz": 80000,
+      "amplitude_mVpp": 36.0,
+      "amplitude_peak_mv": 18.0,
+      "sine_phase_deg": 90,
+      "relative_phase_deg": 90
+    }
+  ],
+  "ideal_total_vpp_mv": 180.0,
+  "ideal_ac_rms_mv": 64.89992295835181,
+  "minimum_mv": -108.0,
+  "maximum_mv": 72.0,
+  "reference_method": "s(theta)=90*sin(theta)+18*cos(2*theta); derivative=cos(theta)*(90-72*sin(theta)), stationary points sin(theta)=+/-1 only. CompositeVpp=180; RMS=sqrt((90^2+18^2)/2).",
+  "base_frequency_hz": 40000,
+  "measurement_mode": 1,
+  "input_load_factor": 1.0,
+  "voltage_scale": 1.0,
+  "source_load_ohm": 50,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "source_offset_v": 0,
+  "external_interference": false,
+  "expected_orders": [
+    1,
+    2
+  ],
+  "expected_component_count": 2,
+  "status": "measured_diagnostic_phase_response_pass_total_vpp_fail",
+  "source_settings_confirmed": true,
+  "dataset_role": "same_fundamental_and_H1_amplitude_two_tone_control_for_D122",
+  "eligible_for_main_calibration_fit": false,
+  "independent_validation": false,
+  "formal_coverage_increment": 0,
+  "preserve_front_end_bias_setting": true,
+  "firmware_directory": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\phase_window_frozen_C111_20261206_195548",
+  "firmware_hex_sha256": "7808840fd77b85f2d958a361093042a41deccbf5b037171bfb2f58a068685bfd",
+  "windows_requested": 32,
+  "retain_all_invalid_outcomes": true,
+  "target_response_seconds": [
+    1,
+    2
+  ],
+  "phase_tolerance_deg": 1,
+  "selection_reason": "D122 alone fails joint-objective leave-one-configuration-out. Keep f1=40kHz/H1=180mVpp; replace H3/H7 combination by simple H2=36mVpp/90deg, checking frequency-response support versus composition dependence.",
+  "user_source_confirmation": "ok",
+  "runtime_result": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\phase_window_frozen_C111_phase_candidate_20261206\\D125_runtime_result.json",
+  "outcomes_collected": 32,
+  "valid_windows": 32
+}

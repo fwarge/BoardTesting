@@ -1,0 +1,93 @@
+{
+  "point_id": "C001_CONV",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C001_CONV_20261204_222704_743.csv",
+  "csv_sha256": "13a450ed4a8bb404904146f137b4f96aa15b48bb51d2da950ee0378dbba92dc7",
+  "records": 32,
+  "reference_status": "confirmed_by_user",
+  "confirmed_reference": {
+    "source_waveform": "sine only",
+    "fundamental_hz": 50000,
+    "source_vpp_mv": 100,
+    "source_peak_mv": 50,
+    "start_phase_deg": 0,
+    "source_offset_v": 0,
+    "external_interference": false,
+    "source_load_ohm": 50,
+    "impedance_matched": true,
+    "measurement_mode": 1,
+    "analog_chain": [
+      "signal source",
+      "bias module",
+      "filter",
+      "ADC"
+    ],
+    "reference_plane": "signal-source output before bias module and filter",
+    "expected_input_vpp_mv": 100,
+    "expected_input_ac_rms_mv": 35.35533905932737,
+    "confirmation": "User explicitly confirmed C001 settings in this chat.",
+    "oscilloscope_observation": "User reports filter output agrees with signal-source output; no numerical amplitude/phase uncertainty or full-band sweep values supplied."
+  },
+  "current_calibrated_errors_mean": {
+    "fundamental_hz": 500.0,
+    "vpp_mv": -0.5199539375000057,
+    "ac_rms_mv": -0.1838312155773707,
+    "h1_peak_mv": -0.25997699999999924
+  },
+  "statistics": {
+    "fundamental_raw_hz": {
+      "mean": 49989.539062,
+      "median": 49989.539062,
+      "stddev": 0.0,
+      "minimum": 49989.539062,
+      "maximum": 49989.539062
+    },
+    "fundamental_frame_hz": {
+      "mean": 50500.0,
+      "median": 50500.0,
+      "stddev": 0.0,
+      "minimum": 50500.0,
+      "maximum": 50500.0
+    },
+    "vpp_frame_mv": {
+      "mean": 99.4800460625,
+      "median": 99.469883,
+      "stddev": 0.15531556247491538,
+      "minimum": 99.063309,
+      "maximum": 100.009247
+    },
+    "rms_frame_mv": {
+      "mean": 35.17150784375,
+      "median": 35.1679155,
+      "stddev": 0.054912383843959765,
+      "minimum": 35.02417,
+      "maximum": 35.358608
+    },
+    "row0_amplitude_raw_peak_mv": {
+      "mean": 49.19200259375,
+      "median": 49.1869755,
+      "stddev": 0.07684052635453929,
+      "minimum": 48.985825,
+      "maximum": 49.453819
+    },
+    "row0_amplitude_frame_peak_mv": {
+      "mean": 49.740023,
+      "median": 49.7349415,
+      "stddev": 0.07765769281462338,
+      "minimum": 49.531654,
+      "maximum": 50.004623
+    },
+    "dc_adc_fit_mv": {
+      "mean": 166.04841515625,
+      "median": 166.0634995,
+      "stddev": 0.16766158096808279,
+      "minimum": 165.701294,
+      "maximum": 166.431198
+    }
+  },
+  "used_for_fitting": false,
+  "fitting_status": "Conventional baseline recorded; awaiting frequency, amplitude and harmonic-phase coverage.",
+  "firmware_directory": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\conventional_startup_20261204_222459",
+  "dataset_role": "single_tone_diagnostic",
+  "eligible_for_main_calibration_fit": false,
+  "classification_reason": "Latest user constraint requires fundamental plus 1 to 4 higher harmonics for formal calibration. Preserve this pure-fundamental record as diagnostic evidence."
+}

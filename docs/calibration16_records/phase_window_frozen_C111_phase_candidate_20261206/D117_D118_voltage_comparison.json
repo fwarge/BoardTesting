@@ -1,0 +1,43 @@
+{
+  "batches": [
+    {
+      "point": "D117",
+      "source_H1_mVpp": 249,
+      "source_H2_mVpp": 50.0,
+      "mean_vpp_mv": 247.25139715625,
+      "mean_vpp_signed_error_mv": -1.7486028437499996,
+      "max_vpp_abs_error_mv": 2.0076899999999966,
+      "relative_mean_error_percent": -0.7022501380522086,
+      "mean_adc_dc_mv": 187.86428640625,
+      "phase_pass": true,
+      "response_pass": true
+    },
+    {
+      "point": "D117R",
+      "source_H1_mVpp": 249,
+      "source_H2_mVpp": 50.0,
+      "mean_vpp_mv": 247.6268749375,
+      "mean_vpp_signed_error_mv": -1.3731250624999989,
+      "max_vpp_abs_error_mv": 1.6465450000000033,
+      "relative_mean_error_percent": -0.5514558483935739,
+      "mean_adc_dc_mv": 188.7364025,
+      "phase_pass": true,
+      "response_pass": true
+    },
+    {
+      "point": "D118",
+      "source_H1_mVpp": 200,
+      "source_H2_mVpp": 40.0,
+      "mean_vpp_mv": 199.05412537499998,
+      "mean_vpp_signed_error_mv": -0.9458746250000027,
+      "max_vpp_abs_error_mv": 1.3762049999999988,
+      "relative_mean_error_percent": -0.4729373125000014,
+      "mean_adc_dc_mv": 183.7381110625,
+      "phase_pass": true,
+      "response_pass": true
+    }
+  ],
+  "inference": "两档高幅均偏低，单点重复仍偏低；尚不足唯一判断源/模拟链路/ADC或补偿函数，需同频低幅对照。",
+  "amplitude_coefficients_changed": false,
+  "independent_reference_measurement_available": false
+}

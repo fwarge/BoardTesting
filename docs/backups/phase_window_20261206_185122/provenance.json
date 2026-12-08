@@ -1,0 +1,12 @@
+{
+  "approval": "用户回复同意：实现1～2秒有效相位窗口候选并构建验证；不烧录，烧录另确认。",
+  "backup": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\backups\\phase_window_20261206_185122",
+  "source_hashes": {
+    "Core/Src/main.c": "d0921c599ec091635a6a09d469aec66b3681b056763858f438a84e893d7d8a71",
+    "FFT/FFT.c": "4578715d8f84e9b820d41e2e153b6eb4b1db65dfb45bd602e3ac63a4cda3b3fc",
+    "FFT/FFT.h": "29d1b013ecb4c5314221890857ba006ee3e5eb765b2bc9801f9e2f098e0393ca",
+    "ADCs/ADCs.c": "58580b8ee82e61c92542905c785bfa60c0f4a12338cb8159e1ebff5a1f8de9e7",
+    "ADCs/ADCs.h": "8911bccf9583c5e4ca11da74d54c8654690ae24ff21c386dc5b05067a09b4eaf"
+  },
+  "on_board_firmware_hex_sha256": "dc036d11adcd4553699f804c481d67b567c5918bf11fbc7c894e0c98805f0ede"
+}

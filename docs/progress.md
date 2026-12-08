@@ -1,6 +1,15 @@
 # 当前进度
 
-- 最新显示调整：未测得谐波的序号留空，实际发送 t_tagN.txt=""；对应频率、幅值和相位仍为 0。源码仅修改 SerialScreen/tjc_usart_hmi.c 的空行分支一行。
+- 最新进展（2026-12-06）：
+  1. **HMI 底图更新**：[docs/image/6_h1_h5_phase.svg](file:///C:/Users/23077/.gemini/antigravity/worktrees/BoardTesting/continue_project_handoff/docs/image/6_h1_h5_phase.svg) 已重新生成，移除了左侧胶囊区静态 `H1`～`H5` 文本并将 `t_tag0～4` 赋予胶囊 `<rect>`，列标题已改为 `相位/ °`，XML 解析校验通过。
+  2. **校准固件编译与烧录**：开启 `Core/Src/main.c` 中 `FFT_Calibration_Print` 与 `FFT_AntiInterferenceCalibration_Print` 调用；将 `FFT/FFT.h` 中 `FFT_FREQUENCY_CALIBRATION_FACTOR` 从 `1.005574f` 改为 `1.0f`；在 `FFT/FFT.c` 的 `CAL`/`ACAL` 输出末尾增加 `,%.3f` 未吸附连续细化基频字段。使用 ARMCC 5 编译全部 35 个源文件并通过链接与 HEX 校验（Code=50908, RO=131500, RW=200, ZI=176444；CCM 65536/65536, SRAM1 93976/114688, SRAM2 16384/16384, BKPSRAM 748/4096）。
+  3. **全频段校准拟合与实板验证（2026-12-07）**：已完成当前板卡固定 ~608～613 mV 偏置下四组常规模式测量（`10～50 kHz`、`60～300 kHz`、`100～500 kHz` 与高低动态范围 `H1=75 mV / H2=5 mV / H3=30 mV / H5=30 mV`），完成频率（`1.000110f`）、6 参数幅频多项式及 4 参数相频多项式最小二乘拟合（全频段拟合残差：幅值 `≤0.043 mV`、相位 `≤0.22°` [5 mV 弱信号 `+0.78°`]、Upp `≤0.123 mV`）。
+  4. **固件更新与实板复测**：已将拟合系数写入 `FFT/FFT.h`，注释旧抗干扰系数并在其下方新增与常规模式一致的抗干扰幅相及中性 Vpp 宏，在 `FFT/FFT.c` 为抗干扰模式补齐相位校准函数 `FFT_GetAntiInterferencePhaseCalibrationRad`；同时已将 `FFT_SIGNAL_MAG_MIN_MV` 由 `2.5f` 放宽至 `1.5f`、`FFT_SIGNAL_MAG_RELATIVE_MIN` 由 `0.02f` 放宽至 `0.01f`，以确保 `5 mV` 峰值弱分量在整数频点栅栏损耗及大基波共存下稳定检出。重新编译（Code=50444, RO=131500, RW=200, ZI=176444）并烧录开发板后，读取 `COM14` 实测第 5 组信号连续 8 帧，`H2 (5 mV)` 8/8 帧 100% 检出（均值 `4.967 mV`，无噪声假峰）。
+  5. **综合验收与同步定档（2026-12-08）**：
+     - **跨阶次非零相位验收**：实测 `H1=50kHz/50mVpk/0°`、`H3=150kHz/30mVpk/130°`、`H5=250kHz/25mVpk/30°`、`H9=450kHz/5mVpk/60°`，抗干扰模式 `ACAL`（`Upp` 误差 `-0.334 mV`、`Urms` 误差 `-0.070 mV`、各次谐波峰值误差 `≤0.14 mV`、相位误差 `<0.35°`）与常规模式 `CAL`（复测 `Upp` 误差 `-0.116 mV`、`Urms` 误差 `-0.052 mV`、相位误差 `<1°`）均 100% 稳定检出。
+     - **240 mVpp 满量程 + 5 mV 弱谐波反相验收**：实测 `H1=10kHz/115mVpk/0°` + `H3=30kHz/5mVpk/180°`，连续 12 帧零饱和，`Upp=240.925 mV`（误差 `+0.925 mV`）、`Urms=81.749 mV`（误差 `+0.355 mV`）、`H1=115.504 mV`、`H3=4.960 mV / 180.16°`（12/12 帧 100% 检出）。
+     - **记录导出、指标更新与主工程同步**：已将全部 17 批共 126 帧原始校准与验收记录导出至 [calibration_records_20261208.xlsx](file:///D:/desktop/STM32/HAL/STM32F407VET6/BoardTesting/docs/calibration_records_20261208.xlsx)，同步更新 [readme.md](file:///D:/desktop/STM32/HAL/STM32F407VET6/BoardTesting/readme.md) 测量指标与频谱图要求，并将本轮全部校准源码、底图与文档同步回桌面主工程目录（主工程原未提交内容已备份至 `docs/backups/pre_worktree_sync_20261208/`）；`Core/Src/main.c` 仍保留 `CAL`/`ACAL` 串口 1 输出开启以便后续极端参数抽检。
+- 此前显示调整：未测得谐波的序号留空，实际发送 t_tagN.txt=""；对应频率、幅值和相位仍为 0。源码仅修改 SerialScreen/tjc_usart_hmi.c 的空行分支一行。
 - 最新固件与记录：EIDE/build/BoardTesting/blank_harmonic_labels_20261204_173039/；修改前备份 docs/backups/blank_harmonic_labels_20261204_173039/。串口模块增量编译、整工程链接及 HEX 校验通过，0 警告，其余 34 个未变对象复用上一轮已验证产物，未烧录。
 - 已完成用户最新要求：分量页改为五行槽位，基波第一行，最多四个实际测得的谐波按阶次从低到高填入后续行；不再限制为 H1～H5。t_tag0～4 动态显示实际阶次，未使用行标签留空，频率、峰值幅值和相位均为 0。
 - 用户图片输入为 H1=50 kHz/100 mVpp/0°，H3=150 kHz/60 mVpp/130°，H5=250 kHz/50 mVpp/30°，H9=450 kHz/10 mVpp/60°；H2/H4 不启用。修复后应显示 H1、H3、H5、H9、空白，第四行使用 x_freq3/x_amp3/x_phase3，末行 x_freq4/x_amp4/x_phase4 清零。

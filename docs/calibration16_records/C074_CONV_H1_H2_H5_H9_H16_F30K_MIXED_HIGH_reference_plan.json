@@ -1,0 +1,87 @@
+{
+  "point_id": "C074_CONV_H1_H2_H5_H9_H16_F30K_MIXED_HIGH",
+  "components": [
+    {
+      "order": 1,
+      "frequency_hz": 30000,
+      "amplitude_mVpp": 145,
+      "amplitude_peak_mv": 72.5,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 2,
+      "frequency_hz": 60000,
+      "amplitude_mVpp": 85,
+      "amplitude_peak_mv": 42.5,
+      "sine_phase_deg": 45,
+      "relative_phase_deg": 45
+    },
+    {
+      "order": 5,
+      "frequency_hz": 150000,
+      "amplitude_mVpp": 60,
+      "amplitude_peak_mv": 30.0,
+      "sine_phase_deg": 135,
+      "relative_phase_deg": 135
+    },
+    {
+      "order": 9,
+      "frequency_hz": 270000,
+      "amplitude_mVpp": 40,
+      "amplitude_peak_mv": 20.0,
+      "sine_phase_deg": 225,
+      "relative_phase_deg": 225
+    },
+    {
+      "order": 16,
+      "frequency_hz": 480000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15.0,
+      "sine_phase_deg": 315,
+      "relative_phase_deg": 315
+    }
+  ],
+  "ideal_total_vpp_mv": 243.2356950054401,
+  "ideal_ac_rms_mv": 65.52671211040578,
+  "minimum_mv": -126.86695465683336,
+  "maximum_mv": 116.36874034860676,
+  "stationary_points_checked": 26,
+  "method": "Bracket derivative sign changes across 16384 intervals, bisect 55 times, evaluate stationary points and endpoints; independently verify with 262144 samples.",
+  "dense_grid_total_vpp_mv": 243.23569496677857,
+  "dense_grid_absolute_difference_mv": 3.8661539747408824e-08,
+  "status": "measured",
+  "source_settings_confirmed": true,
+  "measurement_mode": 1,
+  "source_load_ohm": 50,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "source_offset_v": 0,
+  "external_interference": false,
+  "expected_orders": [
+    1,
+    2,
+    5,
+    9,
+    16
+  ],
+  "expected_component_count": 5,
+  "source_waveform": "H1 plus H2/H5/H9/H16 only",
+  "base_frequency_hz": 30000,
+  "expected_fundamental_hz": 30000,
+  "coverage_family": "mixed_order_independent_phase_five_components",
+  "planned_dataset_role": "mixed_order_five_component_high_amplitude_training_candidate",
+  "planned_eligible_for_main_calibration_fit": true,
+  "independent_validation": false,
+  "selection_rationale": "Cover five simultaneous sparse low/high orders with different source phases and a composite near the250mVpp upper range; H16 is480kHz. This is a training candidate and does not use the reserved independent configurations.",
+  "initial_fit_report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_fit_initial_20261205_211400_302987.json",
+  "confirmation": "User replied ok to C074 settings in the current chat before capture.",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C074_CONV_H1_H2_H5_H9_H16_F30K_MIXED_HIGH_20261205_214431_498.csv",
+  "csv_sha256": "6bdc76aab791484b641d90a2b19af47fa8d2034b8ffff322a33ba8d49ba68721",
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C074_CONV_H1_H2_H5_H9_H16_F30K_MIXED_HIGH_20261205_214431_498_summary.json",
+  "report_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C074_CONV_H1_H2_H5_H9_H16_F30K_MIXED_HIGH_20261205_214431_498_report.md",
+  "records": 32,
+  "raw_records": 32,
+  "eligible_for_main_calibration_fit": true,
+  "used_for_fitting": false
+}

@@ -1,0 +1,18 @@
+--- FFT/FFT.c
++++ FFT/FFT.c
+@@ -1059,10 +1059,15 @@
+     {
+         FFT_FittedFundamentalBin = 0.0f;
+         return false;
+     }
+ 
++    if(CurrentMeasurementMode == MEASUREMENT_MODE_CONVENTIONAL)
++    {
++        refined_frequency_hz =
++            FFT_FittedFundamentalBin * FFT_SpecAnalyzer_Result.resolution_hz;
++    }
+     FFT_SpecAnalyzer_Result.fundamental_freq_hz = refined_frequency_hz;
+     return true;
+ }
+ 
+ static void FFT_EvaluateReconstructedSignal(float32_t theta,

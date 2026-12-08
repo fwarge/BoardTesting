@@ -1,0 +1,26 @@
+{
+  "point_id": "D113_WEAK_H1_POST_RAW_RESUME",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D113_WEAK_H1_POST_RAW_RESUME_20261206_182512_553.csv",
+  "csv_sha256": "fb214b56986c08c6b53832d42b30c04f32c1592a3caa8ffd57e051bf86a94d21",
+  "records": 8,
+  "dataset_role": "raw_snapshot_runtime_source_guard_diagnostic",
+  "eligible_for_main_calibration_fit": false,
+  "used_for_fitting": false,
+  "formal_coverage_increment": 0,
+  "quality": {
+    "mode": 1,
+    "scales": [
+      1,
+      1
+    ],
+    "orders": [
+      1,
+      2,
+      5,
+      9,
+      16
+    ],
+    "saturated_records": 0,
+    "ADC_error_records": 0
+  }
+}

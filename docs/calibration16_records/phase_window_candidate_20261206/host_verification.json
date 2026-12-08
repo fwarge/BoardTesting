@@ -1,0 +1,27 @@
+{
+  "host_tests": {
+    "checks": 4590,
+    "passed": true,
+    "state_bytes": 608,
+    "result_bytes": 176
+  },
+  "synthetic_numeric": {
+    "cases": 48,
+    "max_minus_truth_phase_deg": 0.010056370843,
+    "max_minus_old_phase_deg": 0.0215287562639,
+    "max_amplitude_error_mv": 0.000167846679688
+  },
+  "raw_replay_frames": 32,
+  "cached_vs_original_max_deg": 0.00903975537,
+  "cached_vs_double_max_deg": 0.00511707398,
+  "full_fft_regression_cases": 58,
+  "all_full_fft_outputs_identical": true,
+  "source_hashes": {
+    "FFT/FFT.c": "7d9bbadc0e2b23fe722e80f1b732f51814bbe6fba128c890edc65fa23cf78ba3",
+    "FFT/FFT.h": "104feccf3e6ad06c13822ca735afdc9eb3c09bf0f638ed17caca3e9dce5b124b",
+    "Core/Src/main.c": "abe582bc60e366ff3346fe60079932523a1d56b0905722ad872a6b8147b21397"
+  },
+  "no_board_timing_claim": true,
+  "no_real_window_accuracy_claim": true,
+  "flash_written": false
+}

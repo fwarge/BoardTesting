@@ -1,0 +1,126 @@
+{
+  "build_hex_sha256": "7808840fd77b85f2d958a361093042a41deccbf5b037171bfb2f58a068685bfd",
+  "critical": {
+    "ADCs_Frame_Buf": {
+      "address": 268435456,
+      "size": 32768
+    },
+    "ADCs_ActiveBlock": {
+      "address": 536870924,
+      "size": 1
+    },
+    "ADCs_RateChangePending": {
+      "address": 536870926,
+      "size": 1
+    },
+    "ADCs_BufferState": {
+      "address": 536870927,
+      "size": 2
+    },
+    "ADCs_CurrentSampleRate": {
+      "address": 536870948,
+      "size": 4
+    },
+    "ADCs_DMA_Sequence": {
+      "address": 536870972,
+      "size": 4
+    },
+    "ADCs_PendingPrescaler": {
+      "address": 536870976,
+      "size": 4
+    },
+    "ADCs_PendingPeriod": {
+      "address": 536870980,
+      "size": 4
+    },
+    "ADCs_PendingSampleRate": {
+      "address": 536870984,
+      "size": 4
+    },
+    "ADCs_PendingInterleaveDelay": {
+      "address": 536870988,
+      "size": 4
+    },
+    "ADCs_Diagnostic_LastTick": {
+      "address": 536870992,
+      "size": 4
+    },
+    "ADCs_BufferSequence": {
+      "address": 536870996,
+      "size": 8
+    },
+    "ADCs_BufferTimestamp": {
+      "address": 536871004,
+      "size": 8
+    },
+    "ADCs_BufferSampleRate": {
+      "address": 536871012,
+      "size": 8
+    },
+    "ADCs_DMA_Buf": {
+      "address": 536872288,
+      "size": 16384
+    },
+    "FFT_PhaseWindowState": {
+      "address": 536932696,
+      "size": 608
+    },
+    "CurrentMeasurementMode": {
+      "address": 536870912,
+      "size": 1
+    },
+    "ADCs_ConvData_Ready": {
+      "address": 536870925,
+      "size": 1
+    },
+    "ADCs_ConvCpltData_Buf": {
+      "address": 536870932,
+      "size": 4
+    },
+    "ADCs_Data_Ptr": {
+      "address": 536870936,
+      "size": 4
+    },
+    "ADCs_SampleRate_Hz": {
+      "address": 536870940,
+      "size": 4
+    },
+    "ADCs_RequestedSampleRate_Hz": {
+      "address": 536870944,
+      "size": 4
+    },
+    "ADCs_InterleaveDelayCycles": {
+      "address": 536870952,
+      "size": 4
+    },
+    "ADCs_BlockSequence": {
+      "address": 536870956,
+      "size": 4
+    },
+    "ADCs_BlockTimestampCycles": {
+      "address": 536870960,
+      "size": 4
+    },
+    "ADCs_DMA_OverrunCount": {
+      "address": 536870964,
+      "size": 4
+    },
+    "ADCs_ErrorCode": {
+      "address": 536870968,
+      "size": 4
+    },
+    "FFT_50OhmCalibrationFactor": {
+      "address": 536871024,
+      "size": 4
+    },
+    "FFT_PhaseWindow_Result": {
+      "address": 536932520,
+      "size": 176
+    },
+    "ADCs_FFT_Result": {
+      "address": 1073889280,
+      "size": 136
+    }
+  },
+  "all_RAM_symbols_same_as_D115": true
+}

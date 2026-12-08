@@ -1,0 +1,229 @@
+{
+  "point_id": "D083_FREQUENCY_FIX_C082_RUNNING",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D083_FREQUENCY_FIX_C082_RUNNING_20261206_145004_467.csv",
+  "csv_sha256": "d850183766b5b3c6ca72127f918b1e144a29d1d9d9650c60ac7d862a1c1ffb9d",
+  "records": 8,
+  "raw_records": 8,
+  "confirmed_reference": {
+    "point_id": "D083_FREQUENCY_FIX_C082_RUNNING",
+    "status": "confirmed_ready_for_capture",
+    "source_settings_confirmed": true,
+    "components": [
+      {
+        "order": 1,
+        "frequency_hz": 30000,
+        "amplitude_mVpp": 20,
+        "amplitude_peak_mv": 10.0,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 2,
+        "frequency_hz": 60000,
+        "amplitude_mVpp": 40,
+        "amplitude_peak_mv": 20.0,
+        "sine_phase_deg": 45,
+        "relative_phase_deg": 45
+      },
+      {
+        "order": 5,
+        "frequency_hz": 150000,
+        "amplitude_mVpp": 30,
+        "amplitude_peak_mv": 15.0,
+        "sine_phase_deg": 135,
+        "relative_phase_deg": 135
+      },
+      {
+        "order": 9,
+        "frequency_hz": 270000,
+        "amplitude_mVpp": 30,
+        "amplitude_peak_mv": 15.0,
+        "sine_phase_deg": 225,
+        "relative_phase_deg": 225
+      },
+      {
+        "order": 16,
+        "frequency_hz": 480000,
+        "amplitude_mVpp": 30,
+        "amplitude_peak_mv": 15.0,
+        "sine_phase_deg": 315,
+        "relative_phase_deg": 315
+      }
+    ],
+    "source_offset_v": 0,
+    "source_load_ohm": 50,
+    "physical_termination_ohm": 51,
+    "physical_termination_location": "filter input",
+    "expected_orders": [
+      1,
+      2,
+      5,
+      9,
+      16
+    ],
+    "expected_component_count": 5,
+    "expected_fundamental_hz": 30000,
+    "measurement_mode": 1,
+    "input_load_factor": 1.0,
+    "voltage_scale": 1.0,
+    "source_output_enabled": true,
+    "front_end_bias_control_unchanged": true,
+    "requested_valid_records": 8,
+    "dataset_role": "post_frequency_output_fix_running_check_only",
+    "eligible_for_main_calibration_fit": false,
+    "formal_coverage_increment": 0,
+    "used_for_fitting": false,
+    "firmware_hex": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\frequency_output_20261206_144716\\BoardTesting.hex",
+    "firmware_hex_sha256": "dc036d11adcd4553699f804c481d67b567c5918bf11fbc7c894e0c98805f0ede",
+    "flash_receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\frequency_output_20261206_144716\\flash_receipt.json",
+    "source_reference_point": "C082_CONV_H1_H2_H5_H9_H16_F30K_WEAK_H1",
+    "source_confirmation_basis": "Current user approved programming with C082 source settings retained; this is an immediate post-flash running check, not a new formal source configuration.",
+    "created_at_china_standard_time": "2026-12-06T14:50:04.322033+08:00"
+  },
+  "dataset_role": "post_frequency_output_fix_running_check_only",
+  "eligible_for_main_calibration_fit": false,
+  "used_for_fitting": false,
+  "formal_coverage_increment": 0,
+  "quality": {
+    "records": 8,
+    "distinct_block_sequences": 8,
+    "schema_version": 2,
+    "columns": 76,
+    "mode": 1,
+    "scaling_factors": [
+      1,
+      1
+    ],
+    "expected_orders": [
+      1,
+      2,
+      5,
+      9,
+      16
+    ],
+    "expected_component_count": 5,
+    "all_expected_components_present": true,
+    "saturated_records": 0,
+    "ADC_error_records": 0,
+    "discarded_uart_lines": 0,
+    "dma_overrun_start": 27771,
+    "dma_overrun_end": 31584,
+    "dma_counter_reset_expected_after_programming": true
+  },
+  "statistics": {
+    "fundamental_raw_hz": {
+      "mean": 29997.744141,
+      "median": 29997.744141,
+      "stddev": 0.0,
+      "minimum": 29997.744141,
+      "maximum": 29997.744141
+    },
+    "fundamental_frame_hz": {
+      "mean": 30000.0,
+      "median": 30000.0,
+      "stddev": 0.0,
+      "minimum": 30000.0,
+      "maximum": 30000.0
+    },
+    "sample_rate_nominal_hz": {
+      "mean": 2000000.0,
+      "median": 2000000.0,
+      "stddev": 0.0,
+      "minimum": 2000000.0,
+      "maximum": 2000000.0
+    },
+    "sample_rate_calibrated_hz": {
+      "mean": 2000150.5,
+      "median": 2000150.5,
+      "stddev": 0.0,
+      "minimum": 2000150.5,
+      "maximum": 2000150.5
+    },
+    "vpp_frame_mv": {
+      "mean": 99.1077375,
+      "median": 99.146389,
+      "stddev": 0.3136698830869017,
+      "minimum": 98.598907,
+      "maximum": 99.468834
+    },
+    "rms_frame_mv": {
+      "mean": 24.20690275,
+      "median": 24.2176455,
+      "stddev": 0.06329652287398935,
+      "minimum": 24.118704,
+      "maximum": 24.312237
+    },
+    "adc_min_mv": {
+      "mean": 106.95190425,
+      "median": 106.347656,
+      "stddev": 4.499292971667013,
+      "minimum": 100.708008,
+      "maximum": 114.404297
+    },
+    "adc_max_mv": {
+      "mean": 229.211425875,
+      "median": 228.40576199999998,
+      "stddev": 2.960198743308311,
+      "minimum": 224.780273,
+      "maximum": 234.448242
+    },
+    "adc_mean_mv": {
+      "mean": 172.573473125,
+      "median": 172.6368565,
+      "stddev": 0.14230805987490505,
+      "minimum": 172.286407,
+      "maximum": 172.721069
+    },
+    "adc_ac_rms_mv": {
+      "mean": 23.774099125,
+      "median": 23.7541445,
+      "stddev": 0.05659505849771167,
+      "minimum": 23.679356,
+      "maximum": 23.861183
+    }
+  },
+  "runtime_frequency_checks": {
+    "h1_frequency": {
+      "reference_hz": 30000,
+      "maximum_absolute_error_hz": 0.0,
+      "limit_hz": 500,
+      "pass_all_records": true
+    },
+    "h2_frequency": {
+      "reference_hz": 60000,
+      "maximum_absolute_error_hz": 0.0,
+      "limit_hz": 500,
+      "pass_all_records": true
+    },
+    "h5_frequency": {
+      "reference_hz": 150000,
+      "maximum_absolute_error_hz": 0.0,
+      "limit_hz": 500,
+      "pass_all_records": true
+    },
+    "h9_frequency": {
+      "reference_hz": 270000,
+      "maximum_absolute_error_hz": 0.0,
+      "limit_hz": 500,
+      "pass_all_records": true
+    },
+    "h16_frequency": {
+      "reference_hz": 480000,
+      "maximum_absolute_error_hz": 0.0,
+      "limit_hz": 500,
+      "pass_all_records": true
+    }
+  },
+  "runtime_check_passed": true,
+  "phase_statistics": {},
+  "phase_acceptance_performed": false,
+  "current_acceptance_checks": {},
+  "phase_note": "Five real tones are detected, but this8-frame check is not a formal32-frame calibration or phase-accuracy acceptance.",
+  "firmware_directory": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\frequency_output_20261206_144716",
+  "firmware_hex_sha256": "dc036d11adcd4553699f804c481d67b567c5918bf11fbc7c894e0c98805f0ede",
+  "flash_receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\frequency_output_20261206_144716\\flash_receipt.json",
+  "frequency_endpoint_31250_500000_validated": false,
+  "analyzed_at_china_standard_time": "2026-12-06T14:54:16.431729+08:00",
+  "report_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D083_FREQUENCY_FIX_C082_RUNNING_20261206_145004_467_report.md",
+  "report_sha256": "d48a04cc71bb52897fc02b1668a370d4e5c43dbfd9228cfc104f44d425418eb9"
+}

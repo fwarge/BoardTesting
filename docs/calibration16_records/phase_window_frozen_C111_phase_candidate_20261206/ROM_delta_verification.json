@@ -1,0 +1,28 @@
+{
+  "address_set_unchanged": true,
+  "changed_bytes": 12,
+  "changed_float_words": [
+    {
+      "address": "0x8004e5c",
+      "old_float": -0.7354825139045715,
+      "new_float": -0.7020455598831177
+    },
+    {
+      "address": "0x8004e60",
+      "old_float": -0.018533919006586075,
+      "new_float": -0.015259993262588978
+    },
+    {
+      "address": "0x8004e64",
+      "old_float": 1.0872893333435059,
+      "new_float": 0.9767837524414062
+    },
+    {
+      "address": "0x8004e68",
+      "old_float": -0.919887900352478,
+      "new_float": -0.8202956914901733
+    }
+  ],
+  "only_four_phase_constants_changed": true,
+  "no_code_or_other_data_byte_changes": true
+}

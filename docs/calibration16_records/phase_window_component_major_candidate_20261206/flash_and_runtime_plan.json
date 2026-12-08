@@ -1,0 +1,21 @@
+{
+  "status": "executed_readback_verified_D115_response_pass_phase_fail",
+  "flashing_approved": true,
+  "flash_written": true,
+  "build_directory": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\phase_window_component_major_20261206_193244",
+  "hex_sha256": "f20d64450b4dc8dbeb8e0f21398257d2d7ee626108921d3104fd6082c82a052b",
+  "onboard_baseline_hex": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\phase_window_final_20261206_191627\\BoardTesting.hex",
+  "onboard_baseline_hex_sha256": "9d26864ec5e6fcb3678f1e77752db3ad639def9c3cba396af70e56972db4a4c8",
+  "adapter": "XV-Link CMSIS-DAP 98288F06029D",
+  "steps": [
+    "重新读取至少1条当前板上完整CAL并核对既定C082源设置；不改变源/接线/模式/倍率",
+    "在另一次同意后备份512KiB当前Flash，并与D114的9d2686...镜像全部已定义字节比较，不符即停止和恢复运行",
+    "烧录本次f20d6445...优化镜像，校验复位；读回与新map核对",
+    "保持原设置采D115连续32个PCAL窗口与全部原CAL；1～2秒、256块、1°和所有质量门不变，保留所有失败结果"
+  ],
+  "rollback_image": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\phase_window_final_20261206_191627\\BoardTesting.hex",
+  "scope_does_not_include_coefficient_refit_or_reserved_validation": true,
+  "next_diagnostic": "D115_COMPONENT_MAJOR_CANDIDATE_C082",
+  "runtime_receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\phase_window_component_major_20261206_193244\\deployment_20261206_194541_068084\\runtime_validation.json",
+  "runtime_result": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\phase_window_component_major_candidate_20261206\\D115_runtime_result.json"
+}

@@ -1,0 +1,1945 @@
+diff --git a/Core/Src/main.c b/Core/Src/main.c
+index 79f4bd9..3eca2d9 100644
+--- a/Core/Src/main.c
++++ b/Core/Src/main.c
+@@ -201,23 +201,41 @@ int main(void)
+     ADCs_ConvData_Process();  // ADC 采样数据线程
+     if(ADCs_ConvData_Ready)
+     {
+-      // USART1_Tx_Process(ADCs_ConvCpltData_Buf, ADCs_TX_LEN); // 打印采样数据
+-
+-      if(FFT_FreqSpec_Process(ADCs_ConvCpltData_Buf, ADCs_SampleRate_Hz))// 计算频谱
+-      {
+-        ADCs_FFT_Result = FFT_SpecAnalyzer_Result;      // 获取频谱分析结果
+-        // FFT_Calibration_Print(ADCs_ConvCpltData_Buf, ADCs_BlockSequence); // 常规模式校准接口,串口1发送CAL数据
+-        // FFT_AntiInterferenceCalibration_Print(ADCs_ConvCpltData_Buf, ADCs_BlockSequence); // 抗干扰模式校准接口,串口1发送ACAL数据
+-        // FFT_Result_Print(&FFT_SpecAnalyzer_Result);// 打印频谱分析结果
+-      }
+-      if(FFT_MagSpec_Process(ADCs_ConvCpltData_Buf, FFT_WINDOW_FLAT_TOP)) // 计算幅值谱
++      uint32_t phase_cycles = DWT->CYCCNT;
++      bool phase_handled = FFT_PhaseWindow_Process(ADCs_ConvCpltData_Buf,
++                            ADCs_SampleRate_Hz, ADCs_BlockSequence, HAL_GetTick());
++      FFT_PhaseWindow_RecordCycles(DWT->CYCCNT - phase_cycles);
++      if(!phase_handled)
+       {
+-        TJC_Display_Process();// 串口屏显示测量值和波形图、频谱图
+-        // USART1_Tx_Process(FFT_MagSpec_Buf, FFT_LEN / 2U + 1U); // 打印幅值谱
++        bool full_valid;
++        // USART1_Tx_Process(ADCs_ConvCpltData_Buf, ADCs_TX_LEN); // 打印采样数据
++
++        full_valid = FFT_FreqSpec_Process(ADCs_ConvCpltData_Buf, ADCs_SampleRate_Hz);
++        if(full_valid)// 计算频谱
++        {
++          FFT_Calibration_Print(ADCs_ConvCpltData_Buf, ADCs_BlockSequence); // 常规模式校准接口,串口1发送CAL数据
++          // FFT_AntiInterferenceCalibration_Print(ADCs_ConvCpltData_Buf, ADCs_BlockSequence); // 抗干扰模式校准接口,串口1发送ACAL数据
++          // FFT_Result_Print(&FFT_SpecAnalyzer_Result);// 打印频谱分析结果
++        }
++        FFT_PhaseWindow_ObserveFullFrame(full_valid, ADCs_ConvCpltData_Buf,
++                             ADCs_SampleRate_Hz, ADCs_BlockSequence, HAL_GetTick());
++        if(full_valid) ADCs_FFT_Result = FFT_SpecAnalyzer_Result;
++        if(FFT_MagSpec_Process(ADCs_ConvCpltData_Buf, FFT_WINDOW_FLAT_TOP)) // 计算幅值谱
++        {
++          FFT_PhaseWindow_Print(HAL_GetTick());
++          /* 常规模式只在完整有效窗口后刷新；抗干扰模式保持原显示路径。 */
++          if(CurrentMeasurementMode == MEASUREMENT_MODE_ANTI_INTERFERENCE ||
++             FFT_PhaseWindow_ApplyForDisplay())
++          {
++            ADCs_FFT_Result = FFT_SpecAnalyzer_Result;
++            TJC_Display_Process();// 串口屏显示测量值和波形图、频谱图
++          }
++          // USART1_Tx_Process(FFT_MagSpec_Buf, FFT_LEN / 2U + 1U); // 打印幅值谱
++        }
+       }
+-
+       ADCs_ConvData_Release();  // 释放 ADC 线程
+     }
++    FFT_PhaseWindow_Print(HAL_GetTick()); // 无新ADC块时也检查相位窗口超时
+ 
+     /* USER CODE END WHILE */
+ 
+diff --git a/FFT/FFT.c b/FFT/FFT.c
+index c01082d..e91f00f 100644
+--- a/FFT/FFT.c
++++ b/FFT/FFT.c
+@@ -57,8 +57,17 @@ typedef struct
+ static FFT_ResultAverageState_t FFT_ResultAverageState; // 三项测量结果的滑动均值状态
+ static float32_t FFT_FittedFundamentalBin;
+ static fft_result_t FFT_CalibrationFrameResult;
++static struct
++{
++    float32_t fundamental_freq_hz;
++    float32_t magnitude_mv[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t phase_rad[FFT_SIGNAL_COMPONENT_COUNT];
++    uint16_t harmonic_order[FFT_SIGNAL_COMPONENT_COUNT];
++    uint16_t peak_count;
++} FFT_CalibrationRawResult;
+ static uint32_t FFT_CalibrationPrintDivider;
+ static char FFT_CalibrationPrintText[FFT_CALIBRATION_TEXT_SIZE];
++static bool FFT_PhaseWindow_IsVerifying(void);
+ 
+ /* RFFT 临时区在频谱生成后即可释放,随后联合拟合才使用矩阵工作区
+    两个阶段生命周期不重叠,所以使用联合体复用 CCM */
+@@ -878,6 +887,19 @@ static bool FFT_RefitSelectedHarmonicComponents(const float32_t *samples,
+         return false;
+     }
+ 
++    /* 保留电压缩放、幅相校准和频率网格取整前的数据,供重新拟合使用 */
++    FFT_CalibrationRawResult.fundamental_freq_hz =
++        FFT_FittedFundamentalBin * FFT_SpecAnalyzer_Result.resolution_hz /
++        FFT_FREQUENCY_CALIBRATION_FACTOR;
++    FFT_CalibrationRawResult.peak_count = FFT_SpecAnalyzer_Result.peak_count;
++    for(peak = 0U; peak < FFT_CalibrationRawResult.peak_count; peak++)
++    {
++        FFT_CalibrationRawResult.harmonic_order[peak] =
++            FFT_SpecAnalyzer_Result.every_peak_harmonic_order[peak];
++        FFT_CalibrationRawResult.magnitude_mv[peak] = fitted_magnitudes[peak];
++        FFT_CalibrationRawResult.phase_rad[peak] = fitted_phases[peak];
++    }
++
+     for(peak = 0U; peak < FFT_SpecAnalyzer_Result.peak_count; peak++)
+     {
+         FFT_SpecAnalyzer_Result.every_peak_freq_point[peak] =
+@@ -1040,6 +1062,11 @@ static bool FFT_RefineSelectedFundamental(const float32_t *samples)
+         return false;
+     }
+ 
++    if(CurrentMeasurementMode == MEASUREMENT_MODE_CONVENTIONAL)
++    {
++        refined_frequency_hz =
++            FFT_FittedFundamentalBin * FFT_SpecAnalyzer_Result.resolution_hz;
++    }
+     FFT_SpecAnalyzer_Result.fundamental_freq_hz = refined_frequency_hz;
+     return true;
+ }
+@@ -1453,6 +1480,7 @@ void FFT_Init(void)
+ 
+     memset(&FFT_SpecAnalyzer_Result, 0, sizeof(FFT_SpecAnalyzer_Result));
+     memset(&FFT_CalibrationFrameResult, 0, sizeof(FFT_CalibrationFrameResult));
++    memset(&FFT_CalibrationRawResult, 0, sizeof(FFT_CalibrationRawResult));
+     memset(&FFT_ResultAverageState, 0, sizeof(FFT_ResultAverageState));
+     memset(&FFT_Input_Workspace, 0, sizeof(FFT_Input_Workspace));
+     memset(&FFT_Calculate_Workspace, 0, sizeof(FFT_Calculate_Workspace));
+@@ -1462,12 +1490,14 @@ void FFT_Init(void)
+     memset(IFFT_Buf, 0, sizeof(IFFT_Buf));
+     memset(FFT_ReconstructedWave_Buf, 0, sizeof(FFT_ReconstructedWave_Buf));
+     FFT_CalibrationPrintDivider = 0U;
++    FFT_PhaseWindow_Init();
+ }
+ 
+ void FFT_ResultAverage_Reset(void)
+ {
+     memset(&FFT_ResultAverageState, 0, sizeof(FFT_ResultAverageState));
+     FFT_CalibrationPrintDivider = 0U;
++    FFT_PhaseWindow_Reset();
+ }
+ 
+ /* 计算 FFT_LEN 个时域点的平均值,即输入直流分量(mV) */
+@@ -1541,6 +1571,7 @@ bool FFT_FreqSpec_Process(const float32_t *input_data, uint32_t sample_rate_hz)
+ 
+     FFT_SpecAnalyzer_Result.valid = false;
+     FFT_FittedFundamentalBin = 0.0f;
++    memset(&FFT_CalibrationRawResult, 0, sizeof(FFT_CalibrationRawResult));
+ 
+     /* 输入数据为空或采样率为零直接返回,本函数不依赖窗系数 */
+     if ((input_data == NULL) || (sample_rate_hz == 0U) || !FFT_RFFT_Ready) return false;
+@@ -1774,30 +1805,29 @@ void FFT_Result_Print(const fft_result_t *result)
+     }
+ }
+ 
+-/* 常规模式校准发送接口
+-   CAL字段依次为帧号、采样率、模式、电压倍率、总缩放系数、有效标志、峰数量、
+-   基频、缩放前Upp/Urms、单帧Upp/Urms、平均Upp/Urms、直流分量、
+-   三组谐波阶次/频率/校准幅值/相位以及ADC原始范围和异常计数 */
+-void FFT_Calibration_Print(const float32_t *samples,
+-                           uint32_t block_sequence)
++/* CAL/ACAL 第2版使用相同字段:保留未校准拟合量、单帧量和显示量,
++   五组分量按实际阶次升序输出,字段定义见 docs/calibration16_protocol.md */
++static void FFT_CalibrationRecord_Print(const float32_t *samples,
++                                        uint32_t block_sequence,
++                                        const char *record_type)
+ {
+ #if USART1_TX_DEBUG_ENABLE
+     float32_t minimum = 3300.0f;
+     float32_t maximum = 0.0f;
+     float32_t sum = 0.0f;
+-    float32_t voltage_scale;
+-    float32_t inverse_voltage_scale;
++    float32_t square_sum = 0.0f;
++    float32_t mean;
++    float32_t sample_rms;
++    float32_t raw_fundamental_phase = 0.0f;
+     uint32_t saturated_count = 0U;
+     uint16_t sample_index;
+     uint16_t peak;
++    uint16_t row;
++    uint16_t previous_order = 0U;
+     uint16_t offset;
+     int length;
+ 
+-    if(samples == NULL ||
+-       CurrentMeasurementMode != MEASUREMENT_MODE_CONVENTIONAL)
+-    {
+-        return;
+-    }
++    if(samples == NULL) return;
+ 
+     FFT_CalibrationPrintDivider++;
+     if(FFT_CalibrationPrintDivider < FFT_CALIBRATION_PRINT_DECIMATION)
+@@ -1816,70 +1846,131 @@ void FFT_Calibration_Print(const float32_t *samples,
+         sum += sample;
+     }
+ 
+-    voltage_scale = FFT_GetVoltageMeasurementScale();
+-    inverse_voltage_scale =
+-        (voltage_scale != 0.0f) ? (1.0f / voltage_scale) : 0.0f;
++    mean = sum / (float32_t)FFT_LEN;
++    for(sample_index = 0U; sample_index < FFT_LEN; sample_index++)
++    {
++        float32_t ac_value = samples[sample_index] - mean;
++
++        square_sum += ac_value * ac_value;
++    }
++    (void)arm_sqrt_f32(square_sum / (float32_t)FFT_LEN, &sample_rms);
++    for(peak = 0U; peak < FFT_CalibrationRawResult.peak_count; peak++)
++    {
++        if(FFT_CalibrationRawResult.harmonic_order[peak] == 1U)
++        {
++            raw_fundamental_phase = FFT_CalibrationRawResult.phase_rad[peak];
++            break;
++        }
++    }
++
+     length = snprintf(
+         FFT_CalibrationPrintText,
+         sizeof(FFT_CalibrationPrintText),
+-        "CAL,1,%lu,%lu,%u,%.6f,%.6f,%u,%u,"
+-        "%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f",
++        "%s,2,%lu,%.3f,%.3f,%u,%.6f,%.6f,%u,%u,"
++        "%.6f,%.6f,%.3f,%.3f,%.6f,%.6f,%.6f,%.6f,%.6f",
++        record_type,
+         (unsigned long)block_sequence,
+-        (unsigned long)FFT_CalibrationFrameResult.sample_rate_hz,
++        (double)(FFT_CalibrationFrameResult.sample_rate_hz /
++                 FFT_FREQUENCY_CALIBRATION_FACTOR),
++        (double)FFT_CalibrationFrameResult.sample_rate_hz,
+         (unsigned int)CurrentMeasurementMode,
+         (double)FFT_50OhmCalibrationFactor,
+-        (double)voltage_scale,
++        (double)FFT_GetVoltageMeasurementScale(),
+         (unsigned int)FFT_CalibrationFrameResult.valid,
+         (unsigned int)FFT_CalibrationFrameResult.peak_count,
++        (double)FFT_CalibrationRawResult.fundamental_freq_hz,
++        (double)(FFT_CalibrationRawResult.fundamental_freq_hz *
++                 FFT_FREQUENCY_CALIBRATION_FACTOR),
+         (double)FFT_CalibrationFrameResult.fundamental_freq_hz,
+-        (double)(FFT_CalibrationFrameResult.peak_to_peak_mv *
+-                 inverse_voltage_scale),
+-        (double)(FFT_CalibrationFrameResult.true_rms_mv *
+-                 inverse_voltage_scale),
++        (double)FFT_SpecAnalyzer_Result.fundamental_freq_hz,
+         (double)FFT_CalibrationFrameResult.peak_to_peak_mv,
+         (double)FFT_CalibrationFrameResult.true_rms_mv,
+         (double)FFT_SpecAnalyzer_Result.peak_to_peak_mv,
+         (double)FFT_SpecAnalyzer_Result.true_rms_mv,
+         (double)FFT_CalibrationFrameResult.dc_mv);
+-    if(length <= 0) return;
+-    if(length >= (int)sizeof(FFT_CalibrationPrintText))
+-        length = sizeof(FFT_CalibrationPrintText) - 1U;
++    if(length <= 0 || length >= (int)sizeof(FFT_CalibrationPrintText)) return;
+     offset = (uint16_t)length;
+ 
+-    for(peak = 0U; peak < FFT_SIGNAL_COMPONENT_COUNT; peak++)
++    for(row = 0U; row < FFT_SIGNAL_COMPONENT_COUNT; row++)
+     {
+         uint16_t harmonic_order = 0U;
++        uint16_t selected_peak = FFT_CalibrationFrameResult.peak_count;
+         float32_t frequency_hz = 0.0f;
+         float32_t magnitude_mv = 0.0f;
++        float32_t display_magnitude_mv = 0.0f;
+         float32_t phase_rad = 0.0f;
++        float32_t phase_deg = 0.0f;
++        float32_t raw_magnitude_mv = 0.0f;
++        float32_t raw_phase_rad = 0.0f;
++        float32_t raw_phase_deg = 0.0f;
+ 
+-        if(peak < FFT_CalibrationFrameResult.peak_count)
++        for(peak = 0U; peak < FFT_CalibrationFrameResult.peak_count; peak++)
+         {
+-            harmonic_order =
++            uint16_t order =
+                 FFT_CalibrationFrameResult.every_peak_harmonic_order[peak];
++
++            if(order > previous_order &&
++               (harmonic_order == 0U || order < harmonic_order))
++            {
++                harmonic_order = order;
++                selected_peak = peak;
++            }
++        }
++        if(selected_peak < FFT_CalibrationFrameResult.peak_count)
++        {
++            previous_order = harmonic_order;
+             frequency_hz =
+-                FFT_CalibrationFrameResult.every_peak_freq_point[peak] *
++                FFT_CalibrationFrameResult.every_peak_freq_point[selected_peak] *
+                 FFT_CalibrationFrameResult.resolution_hz;
+             magnitude_mv =
+-                FFT_CalibrationFrameResult.every_peak_mag_mv[peak];
++                FFT_CalibrationFrameResult.every_peak_mag_mv[selected_peak];
+             phase_rad =
+-                FFT_CalibrationFrameResult.every_peak_phase_rad[peak];
++                FFT_CalibrationFrameResult.every_peak_phase_rad[selected_peak];
++            phase_deg =
++                FFT_CalibrationFrameResult.every_peak_phase_deg[selected_peak];
++            for(peak = 0U; peak < FFT_CalibrationRawResult.peak_count; peak++)
++            {
++                if(FFT_CalibrationRawResult.harmonic_order[peak] == harmonic_order)
++                {
++                    raw_magnitude_mv = FFT_CalibrationRawResult.magnitude_mv[peak];
++                    raw_phase_rad = FFT_CalibrationRawResult.phase_rad[peak];
++                    raw_phase_deg = fmodf(
++                        (raw_phase_rad - (float32_t)harmonic_order *
++                         raw_fundamental_phase) * (180.0f / FFT_PI), 360.0f);
++                    if(raw_phase_deg < 0.0f) raw_phase_deg += 360.0f;
++                    if(raw_phase_deg >= 360.0f) raw_phase_deg = 0.0f;
++                    break;
++                }
++            }
++            for(peak = 0U; peak < FFT_SpecAnalyzer_Result.peak_count; peak++)
++            {
++                if(FFT_SpecAnalyzer_Result.every_peak_harmonic_order[peak] ==
++                   harmonic_order)
++                {
++                    display_magnitude_mv =
++                        FFT_SpecAnalyzer_Result.every_peak_mag_mv[peak];
++                    break;
++                }
++            }
+         }
+ 
+         length = snprintf(
+             &FFT_CalibrationPrintText[offset],
+             sizeof(FFT_CalibrationPrintText) - offset,
+-            ",%u,%.3f,%.3f,%.6f",
++            ",%u,%.6f,%.3f,%.6f,%.6f,%.6f,%.9f,%.6f,%.9f,%.6f",
+             (unsigned int)harmonic_order,
++            (double)(FFT_CalibrationRawResult.fundamental_freq_hz *
++                     (float32_t)harmonic_order),
+             (double)frequency_hz,
++            (double)raw_magnitude_mv,
+             (double)magnitude_mv,
+-            (double)phase_rad);
+-        if(length <= 0) return;
+-        if(length >= (int)(sizeof(FFT_CalibrationPrintText) - offset))
+-        {
+-            offset = sizeof(FFT_CalibrationPrintText) - 1U;
+-            break;
+-        }
++            (double)display_magnitude_mv,
++            (double)raw_phase_rad,
++            (double)raw_phase_deg,
++            (double)phase_rad,
++            (double)phase_deg);
++        if(length <= 0 ||
++           length >= (int)(sizeof(FFT_CalibrationPrintText) - offset)) return;
+         offset = (uint16_t)(offset + length);
+     }
+ 
+@@ -1887,16 +1978,16 @@ void FFT_Calibration_Print(const float32_t *samples,
+     length = snprintf(
+         &FFT_CalibrationPrintText[offset],
+         sizeof(FFT_CalibrationPrintText) - offset,
+-        ",%.3f,%.3f,%.3f,%lu,%lu,%lu\r\n",
++        ",%.6f,%.6f,%.6f,%.6f,%lu,%lu,%lu\r\n",
+         (double)minimum,
+         (double)maximum,
+-        (double)(sum / (float32_t)FFT_LEN),
++        (double)mean,
++        (double)sample_rms,
+         (unsigned long)saturated_count,
+         (unsigned long)ADCs_DMA_OverrunCount,
+         (unsigned long)ADCs_ErrorCode);
+-    if(length <= 0) return;
+-    if(length >= (int)(sizeof(FFT_CalibrationPrintText) - offset))
+-        length = sizeof(FFT_CalibrationPrintText) - offset - 1U;
++    if(length <= 0 ||
++       length >= (int)(sizeof(FFT_CalibrationPrintText) - offset)) return;
+     offset = (uint16_t)(offset + length);
+ 
+     (void)HAL_UART_Transmit(&huart1,
+@@ -1906,140 +1997,516 @@ void FFT_Calibration_Print(const float32_t *samples,
+ #else
+     (void)samples;
+     (void)block_sequence;
++    (void)record_type;
+ #endif
+ }
+ 
+-/* 抗干扰模式校准发送接口
+-   ACAL字段与CAL主体顺序一致,每组谐波额外发送缩放前原始幅值和当前校准幅值,
+-   用于同时拟合抗干扰模式的峰峰值、真有效值、各次谐波幅值和相位补偿 */
++void FFT_Calibration_Print(const float32_t *samples,
++                           uint32_t block_sequence)
++{
++    if(CurrentMeasurementMode == MEASUREMENT_MODE_CONVENTIONAL)
++    {
++        /* 每个验证边界保留一条原始CAL，字段及单帧计算含义不变。 */
++        if(FFT_PhaseWindow_IsVerifying())
++            FFT_CalibrationPrintDivider = FFT_CALIBRATION_PRINT_DECIMATION - 1U;
++        FFT_CalibrationRecord_Print(samples, block_sequence, "CAL");
++    }
++}
++
+ void FFT_AntiInterferenceCalibration_Print(const float32_t *samples,
+                                            uint32_t block_sequence)
+ {
+-#if USART1_TX_DEBUG_ENABLE
+-    float32_t minimum = 3300.0f;
+-    float32_t maximum = 0.0f;
+-    float32_t sum = 0.0f;
+-    float32_t voltage_scale;
+-    float32_t inverse_voltage_scale;
+-    uint32_t saturated_count = 0U;
+-    uint16_t sample_index;
+-    uint16_t peak;
+-    uint16_t offset;
+-    int length;
++    if(CurrentMeasurementMode == MEASUREMENT_MODE_ANTI_INTERFERENCE)
++        FFT_CalibrationRecord_Print(samples, block_sequence, "ACAL");
++}
+ 
+-    if(samples == NULL ||
+-       CurrentMeasurementMode != MEASUREMENT_MODE_ANTI_INTERFERENCE)
+-    {
+-        return;
++/* 独立、非重叠的相位测量窗口。固定频率/阶次时只重复投影，
++   Gram逆矩阵每窗建立一次；矩阵临时量复用原CCM工作区。 */
++fft_phase_window_result_t FFT_PhaseWindow_Result;
++static struct
++{
++    float32_t inverse[FFT_FIT_PARAMETER_COUNT][FFT_FIT_PARAMETER_COUNT];
++    float32_t cos_step[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t sin_step[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t sum_cos[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t sum_sin[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t reference_peak[FFT_SIGNAL_COMPONENT_COUNT];
++    uint32_t start_ms, last_sequence, overrun_start, next_id, last_output_ms;
++    bool active, verifying, pending, have_output;
++} FFT_PhaseWindowState;
++
++static bool FFT_PhaseWindow_IsVerifying(void)
++{
++    return FFT_PhaseWindowState.active && FFT_PhaseWindowState.verifying;
++}
++
++static float32_t FFT_PhaseWindow_Wrap(float32_t radians)
++{
++    float32_t degrees = fmodf(radians * (180.0f / FFT_PI), 360.0f);
++    if(degrees < 0.0f) degrees += 360.0f;
++    if(degrees >= 360.0f) degrees = 0.0f;
++    return degrees;
++}
++
++/* 与原联合拟合使用完全相同的振荡器和每128点归一化规则。 */
++static void FFT_PhaseWindow_Step(float32_t *cosine, float32_t *sine,
++                                  uint16_t sample)
++{
++    uint16_t p;
++    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++    {
++        float32_t next_cos = cosine[p] * FFT_PhaseWindowState.cos_step[p] -
++                            sine[p] * FFT_PhaseWindowState.sin_step[p];
++        sine[p] = sine[p] * FFT_PhaseWindowState.cos_step[p] +
++                  cosine[p] * FFT_PhaseWindowState.sin_step[p];
++        cosine[p] = next_cos;
++        if(((sample & 0x7FU) == 0x7FU) && (sample + 1U < FFT_LEN))
++        {
++            float32_t amplitude;
++            arm_sqrt_f32(cosine[p] * cosine[p] + sine[p] * sine[p], &amplitude);
++            if(amplitude > 0.0f)
++            {
++                cosine[p] /= amplitude;
++                sine[p] /= amplitude;
++            }
++        }
+     }
++}
+ 
+-    FFT_CalibrationPrintDivider++;
+-    if(FFT_CalibrationPrintDivider < FFT_CALIBRATION_PRINT_DECIMATION)
++static bool FFT_PhaseWindow_BuildInverse(void)
++{
++    float32_t cosine[FFT_SIGNAL_COMPONENT_COUNT], sine[FFT_SIGNAL_COMPONENT_COUNT];
++    uint16_t n = FFT_PhaseWindow_Result.count * 2U + 1U;
++    uint16_t i, row, column, p;
++    memset(FFT_Fit_Matrix, 0, sizeof(FFT_Fit_Matrix));
++    memset(FFT_PhaseWindowState.inverse, 0, sizeof(FFT_PhaseWindowState.inverse));
++    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++    {
++        float32_t bin = FFT_PhaseWindow_Result.raw_fundamental_hz *
++                        FFT_LEN / FFT_PhaseWindow_Result.sample_rate_hz *
++                        FFT_PhaseWindow_Result.order[p];
++        float32_t angle = 2.0f * FFT_PI * bin / FFT_LEN;
++        FFT_PhaseWindowState.cos_step[p] = arm_cos_f32(angle);
++        FFT_PhaseWindowState.sin_step[p] = arm_sin_f32(angle);
++        cosine[p] = 1.0f;
++        sine[p] = 0.0f;
++    }
++    for(i = 0U; i < FFT_LEN; i++)
+     {
+-        return;
++        FFT_Fit_Basis[0] = 1.0f;
++        for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++        {
++            FFT_Fit_Basis[2U*p+1U] = cosine[p];
++            FFT_Fit_Basis[2U*p+2U] = sine[p];
++        }
++        for(row = 0U; row < n; row++)
++            for(column = row; column < n; column++)
++                FFT_Fit_Matrix[row][column] += FFT_Fit_Basis[row] * FFT_Fit_Basis[column];
++        FFT_PhaseWindow_Step(cosine, sine, i);
+     }
+-    FFT_CalibrationPrintDivider = 0U;
+-
+-    for(sample_index = 0U; sample_index < FFT_LEN; sample_index++)
++    for(row = 0U; row < n; row++)
+     {
+-        float32_t sample = samples[sample_index];
++        for(column = row; column < n; column++)
++        {
++            FFT_Fit_Matrix[row][column] /= FFT_LEN;
++            FFT_Fit_Matrix[column][row] = FFT_Fit_Matrix[row][column];
++        }
++        FFT_PhaseWindowState.inverse[row][row] = 1.0f;
++    }
++    for(column = 0U; column < n; column++)
++    {
++        uint16_t pivot = column;
++        float32_t divisor;
++        for(row = column + 1U; row < n; row++)
++            if(fabsf(FFT_Fit_Matrix[row][column]) > fabsf(FFT_Fit_Matrix[pivot][column])) pivot = row;
++        if(!(fabsf(FFT_Fit_Matrix[pivot][column]) > 0.000001f)) return false;
++        if(pivot != column)
++        {
++            for(i = 0U; i < n; i++)
++            {
++                float32_t swap = FFT_Fit_Matrix[column][i];
++                FFT_Fit_Matrix[column][i] = FFT_Fit_Matrix[pivot][i];
++                FFT_Fit_Matrix[pivot][i] = swap;
++                swap = FFT_PhaseWindowState.inverse[column][i];
++                FFT_PhaseWindowState.inverse[column][i] = FFT_PhaseWindowState.inverse[pivot][i];
++                FFT_PhaseWindowState.inverse[pivot][i] = swap;
++            }
++        }
++        divisor = FFT_Fit_Matrix[column][column];
++        for(i = 0U; i < n; i++)
++        {
++            FFT_Fit_Matrix[column][i] /= divisor;
++            FFT_PhaseWindowState.inverse[column][i] /= divisor;
++        }
++        for(row = 0U; row < n; row++)
++        {
++            float32_t factor;
++            if(row == column) continue;
++            factor = FFT_Fit_Matrix[row][column];
++            for(i = 0U; i < n; i++)
++            {
++                FFT_Fit_Matrix[row][i] -= factor * FFT_Fit_Matrix[column][i];
++                FFT_PhaseWindowState.inverse[row][i] -= factor * FFT_PhaseWindowState.inverse[column][i];
++            }
++        }
++    }
++    return true;
++}
+ 
+-        if(sample < minimum) minimum = sample;
+-        if(sample > maximum) maximum = sample;
+-        if(sample <= 2.0f || sample >= 3298.0f) saturated_count++;
+-        sum += sample;
++static bool FFT_PhaseWindow_Project(const float32_t *samples,
++                                     float32_t *amplitude, float32_t *phase,
++                                     float32_t *residual)
++{
++    float32_t mean = 0.0f, energy = 0.0f;
++    uint16_t peak_count = FFT_PhaseWindow_Result.count;
++    uint16_t n = peak_count * 2U + 1U;
++    uint16_t i, p, row, column;
++    for(i = 0U; i < FFT_LEN; i++)
++    {
++        if(!(samples[i] > 2.0f && samples[i] < 3298.0f)) return false;
++        mean += samples[i];
+     }
++    mean /= FFT_LEN;
++    memset(FFT_Fit_Vector, 0, sizeof(FFT_Fit_Vector));
++    for(i = 0U; i < FFT_LEN; i++)
++    {
++        float32_t sample = samples[i] - mean;
++        FFT_Fit_Vector[0] += sample;
++        energy += sample * sample;
++    }
++    /* 每个分量连续处理整块，振荡器与投影和留在局部标量中。
++       每个投影仍按样本顺序累加，旋转公式和每128点归一化保持原样。 */
++    for(p = 0U; p < peak_count; p++)
++    {
++        float32_t cosine = 1.0f, sine = 0.0f;
++        float32_t sum_cos = 0.0f, sum_sin = 0.0f;
++        float32_t cos_step = FFT_PhaseWindowState.cos_step[p];
++        float32_t sin_step = FFT_PhaseWindowState.sin_step[p];
++        for(i = 0U; i < FFT_LEN; i++)
++        {
++            float32_t sample = samples[i] - mean;
++            float32_t next_cos;
++            sum_cos += sample * cosine;
++            sum_sin += sample * sine;
++            next_cos = cosine * cos_step - sine * sin_step;
++            sine = sine * cos_step + cosine * sin_step;
++            cosine = next_cos;
++            if(((i & 0x7FU) == 0x7FU) && (i + 1U < FFT_LEN))
++            {
++                float32_t oscillator_amplitude;
++                arm_sqrt_f32(cosine*cosine+sine*sine, &oscillator_amplitude);
++                if(oscillator_amplitude > 0.0f)
++                {
++                    cosine /= oscillator_amplitude;
++                    sine /= oscillator_amplitude;
++                }
++            }
++        }
++        FFT_Fit_Vector[2U*p+1U] = sum_cos;
++        FFT_Fit_Vector[2U*p+2U] = sum_sin;
++    }
++    for(row = 0U; row < n; row++) FFT_Fit_Vector[row] /= FFT_LEN;
++    for(row = 0U; row < n; row++)
++    {
++        FFT_Fit_Solution[row] = 0.0f;
++        for(column = 0U; column < n; column++)
++            FFT_Fit_Solution[row] += FFT_PhaseWindowState.inverse[row][column] * FFT_Fit_Vector[column];
++    }
++    energy /= FFT_LEN;
++    mean = (energy * 0.0001f > 0.05f) ? energy * 0.0001f : 0.05f;
++    for(row = 0U; row < n; row++) energy -= FFT_Fit_Solution[row] * FFT_Fit_Vector[row];
++    if(!(energy >= -mean)) return false;
++    arm_sqrt_f32((energy > 0.0f) ? energy : 0.0f, residual);
++    for(p = 0U; p < peak_count; p++)
++    {
++        float32_t c = FFT_Fit_Solution[2U*p+1U], s = FFT_Fit_Solution[2U*p+2U];
++        arm_sqrt_f32(c*c+s*s, &amplitude[p]);
++        phase[p] = atan2f(c, s);
++    }
++    return true;
++}
+ 
+-    voltage_scale = FFT_GetVoltageMeasurementScale();
+-    inverse_voltage_scale =
+-        (voltage_scale != 0.0f) ? (1.0f / voltage_scale) : 0.0f;
+-    length = snprintf(
+-        FFT_CalibrationPrintText,
+-        sizeof(FFT_CalibrationPrintText),
+-        "ACAL,1,%lu,%lu,%u,%.6f,%.6f,%u,%u,"
+-        "%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f",
+-        (unsigned long)block_sequence,
+-        (unsigned long)FFT_CalibrationFrameResult.sample_rate_hz,
+-        (unsigned int)CurrentMeasurementMode,
+-        (double)FFT_50OhmCalibrationFactor,
+-        (double)voltage_scale,
+-        (unsigned int)FFT_CalibrationFrameResult.valid,
+-        (unsigned int)FFT_CalibrationFrameResult.peak_count,
+-        (double)FFT_CalibrationFrameResult.fundamental_freq_hz,
+-        (double)(FFT_CalibrationFrameResult.peak_to_peak_mv *
+-                 inverse_voltage_scale),
+-        (double)(FFT_CalibrationFrameResult.true_rms_mv *
+-                 inverse_voltage_scale),
+-        (double)FFT_CalibrationFrameResult.peak_to_peak_mv,
+-        (double)FFT_CalibrationFrameResult.true_rms_mv,
+-        (double)FFT_SpecAnalyzer_Result.peak_to_peak_mv,
+-        (double)FFT_SpecAnalyzer_Result.true_rms_mv,
+-        (double)FFT_CalibrationFrameResult.dc_mv);
+-    if(length <= 0) return;
+-    if(length >= (int)sizeof(FFT_CalibrationPrintText))
+-        length = sizeof(FFT_CalibrationPrintText) - 1U;
+-    offset = (uint16_t)length;
++static void FFT_PhaseWindow_Finish(uint32_t flags, uint32_t now_ms)
++{
++    uint16_t p;
++    FFT_PhaseWindow_Result.flags |= flags;
++    FFT_PhaseWindow_Result.elapsed_ms = now_ms - FFT_PhaseWindowState.start_ms;
++    FFT_PhaseWindow_Result.overrun_delta = ADCs_DMA_OverrunCount - FFT_PhaseWindowState.overrun_start;
++    FFT_PhaseWindow_Result.adc_error |= ADCs_ErrorCode;
++    if(FFT_PhaseWindow_Result.adc_error != 0U) FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_ADC_ERROR;
++    if(FFT_PhaseWindow_Result.elapsed_ms > FFT_PHASE_WINDOW_MAX_MS)
++        FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_TIMEOUT;
++    if(FFT_PhaseWindow_Result.blocks < FFT_PHASE_WINDOW_MIN_BLOCKS ||
++       FFT_PhaseWindow_Result.elapsed_ms < FFT_PHASE_WINDOW_MIN_MS)
++        FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_INSUFFICIENT;
++    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++    {
++        float32_t c = FFT_PhaseWindowState.sum_cos[p], s = FFT_PhaseWindowState.sum_sin[p];
++        float32_t coherence, raw = atan2f(s, c);
++        arm_sqrt_f32(c*c+s*s, &coherence);
++        if(FFT_PhaseWindow_Result.blocks > 0U) coherence /= FFT_PhaseWindow_Result.blocks;
++        FFT_PhaseWindow_Result.coherence[p] = coherence;
++        if(!(coherence >= 0.98f)) FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_LOW_COHERENCE;
++        FFT_PhaseWindow_Result.raw_phase_deg[p] = FFT_PhaseWindow_Wrap(raw);
++        /* 保留现有系数，不能据此宣称重新标定已完成。 */
++        raw -= FFT_GetConventionalPhaseCalibrationRad(
++                    FFT_PhaseWindow_Result.raw_fundamental_hz * FFT_FREQUENCY_CALIBRATION_FACTOR * FFT_PhaseWindow_Result.order[p]);
++        raw += FFT_PhaseWindow_Result.order[p] * FFT_GetConventionalPhaseCalibrationRad(
++                    FFT_PhaseWindow_Result.raw_fundamental_hz * FFT_FREQUENCY_CALIBRATION_FACTOR);
++        FFT_PhaseWindow_Result.phase_deg[p] = FFT_PhaseWindow_Wrap(raw);
++    }
++    FFT_PhaseWindow_Result.valid = FFT_PhaseWindow_Result.flags == 0U;
++    FFT_PhaseWindowState.active = false;
++    FFT_PhaseWindowState.verifying = false;
++    FFT_PhaseWindowState.pending = true;
++}
+ 
+-    for(peak = 0U; peak < FFT_SIGNAL_COMPONENT_COUNT; peak++)
++void FFT_PhaseWindow_Init(void)
++{
++    memset(&FFT_PhaseWindowState, 0, sizeof(FFT_PhaseWindowState));
++    memset(&FFT_PhaseWindow_Result, 0, sizeof(FFT_PhaseWindow_Result));
++}
++
++void FFT_PhaseWindow_Reset(void)
++{
++    /* Reset没有时钟参数：下次Process/Print补齐结束时间。 */
++    if(FFT_PhaseWindowState.active)
+     {
+-        uint16_t harmonic_order = 0U;
+-        float32_t frequency_hz = 0.0f;
+-        float32_t magnitude_mv = 0.0f;
+-        float32_t phase_rad = 0.0f;
++        FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_RESET;
++        FFT_PhaseWindowState.verifying = true;
++    }
++    FFT_PhaseWindow_Result.valid = false;
++}
+ 
+-        if(peak < FFT_CalibrationFrameResult.peak_count)
++bool FFT_PhaseWindow_Process(const float32_t *samples, uint32_t sample_rate_hz,
++                            uint32_t sequence, uint32_t now_ms)
++{
++    float32_t amplitude[FFT_SIGNAL_COMPONENT_COUNT], phase[FFT_SIGNAL_COMPONENT_COUNT], residual;
++    uint32_t delta;
++    uint16_t p;
++    if(!FFT_PhaseWindowState.active)
++    {
++        if(!FFT_PhaseWindowState.pending)
++            FFT_PhaseWindowState.start_ms = FFT_PhaseWindowState.have_output ?
++                                            FFT_PhaseWindowState.last_output_ms : now_ms;
++        return false;
++    }
++    if(CurrentMeasurementMode != MEASUREMENT_MODE_CONVENTIONAL ||
++       FFT_PhaseWindow_Result.voltage_scale != FFT_GetVoltageMeasurementScale() ||
++       sample_rate_hz != FFT_PhaseWindow_Result.sample_rate_hz)
++        FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_MODEL_CHANGED;
++    if(ADCs_ErrorCode != 0U) FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_ADC_ERROR;
++    if(now_ms - FFT_PhaseWindowState.start_ms >= FFT_PHASE_WINDOW_MAX_MS)
++        FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_TIMEOUT;
++    if(FFT_PhaseWindow_Result.flags != 0U)
++    {
++        FFT_PhaseWindow_Finish(0U, now_ms);
++        return CurrentMeasurementMode == MEASUREMENT_MODE_CONVENTIONAL;
++    }
++    if((FFT_PhaseWindow_Result.blocks >= FFT_PHASE_WINDOW_MIN_BLOCKS &&
++        now_ms - FFT_PhaseWindowState.start_ms >= FFT_PHASE_WINDOW_MIN_MS) ||
++       FFT_PhaseWindow_Result.blocks >= FFT_PHASE_WINDOW_MAX_BLOCKS)
++    {
++        FFT_PhaseWindowState.verifying = true;
++        return false;
++    }
++    delta = sequence - FFT_PhaseWindowState.last_sequence;
++    if(delta == 0U || delta >= 0x80000000UL)
++    {
++        FFT_PhaseWindow_Finish(FFT_PHASE_WINDOW_BAD_SEQUENCE, now_ms);
++        return true;
++    }
++    FFT_PhaseWindow_Result.skipped_blocks += delta - 1U;
++    FFT_PhaseWindowState.last_sequence = sequence;
++    FFT_PhaseWindow_Result.end_sequence = sequence;
++    if(samples == NULL || !FFT_PhaseWindow_Project(samples, amplitude, phase, &residual))
++    {
++        FFT_PhaseWindow_Finish(FFT_PHASE_WINDOW_CLIPPED | FFT_PHASE_WINDOW_FIT_FAILED, now_ms);
++        return true;
++    }
++    if(residual > FFT_PhaseWindow_Result.max_residual_rms_mv) FFT_PhaseWindow_Result.max_residual_rms_mv = residual;
++    if(!(residual <= 6.0f))
++    {
++        FFT_PhaseWindow_Finish(FFT_PHASE_WINDOW_MODEL_CHANGED, now_ms);
++        return true;
++    }
++    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++    {
++        if(!(amplitude[p] >= FFT_SIGNAL_MAG_MIN_MV &&
++             amplitude[p] >= FFT_PhaseWindowState.reference_peak[p] * 0.75f &&
++             amplitude[p] <= FFT_PhaseWindowState.reference_peak[p] * 1.25f))
+         {
+-            harmonic_order =
+-                FFT_CalibrationFrameResult.every_peak_harmonic_order[peak];
+-            frequency_hz =
+-                FFT_CalibrationFrameResult.every_peak_freq_point[peak] *
+-                FFT_CalibrationFrameResult.resolution_hz;
+-            magnitude_mv =
+-                FFT_CalibrationFrameResult.every_peak_mag_mv[peak];
+-            phase_rad =
+-                FFT_CalibrationFrameResult.every_peak_phase_rad[peak];
++            FFT_PhaseWindow_Finish(FFT_PHASE_WINDOW_MODEL_CHANGED, now_ms);
++            return true;
+         }
++    }
++    if(FFT_PhaseWindow_Result.blocks == 0U) FFT_PhaseWindow_Result.start_sequence = sequence;
++    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++    {
++        float32_t relative = phase[p] - FFT_PhaseWindow_Result.order[p] * phase[0];
++        /* libm圆函数避免对较大相对角使用CMSIS查表时的周期边界误差。 */
++        FFT_PhaseWindowState.sum_cos[p] += cosf(relative);
++        FFT_PhaseWindowState.sum_sin[p] += sinf(relative);
++        if(FFT_PhaseWindow_Result.blocks == 0U || amplitude[p] < FFT_PhaseWindow_Result.min_peak_mv[p])
++            FFT_PhaseWindow_Result.min_peak_mv[p] = amplitude[p];
++        if(amplitude[p] > FFT_PhaseWindow_Result.max_peak_mv[p]) FFT_PhaseWindow_Result.max_peak_mv[p] = amplitude[p];
++    }
++    FFT_PhaseWindow_Result.blocks++;
++    return true;
++}
+ 
+-        length = snprintf(
+-            &FFT_CalibrationPrintText[offset],
+-            sizeof(FFT_CalibrationPrintText) - offset,
+-            ",%u,%.3f,%.3f,%.3f,%.6f",
+-            (unsigned int)harmonic_order,
+-            (double)frequency_hz,
+-            (double)(magnitude_mv * inverse_voltage_scale),
+-            (double)magnitude_mv,
+-            (double)phase_rad);
+-        if(length <= 0) return;
+-        if(length >= (int)(sizeof(FFT_CalibrationPrintText) - offset))
+-        {
+-            offset = sizeof(FFT_CalibrationPrintText) - 1U;
+-            break;
+-        }
+-        offset = (uint16_t)(offset + length);
++static bool FFT_PhaseWindow_FullFrameMatches(void)
++{
++    uint16_t p, j;
++    if(FFT_CalibrationRawResult.peak_count != FFT_PhaseWindow_Result.count ||
++       !(fabsf(FFT_CalibrationRawResult.fundamental_freq_hz - FFT_PhaseWindow_Result.raw_fundamental_hz) <= 1.0f)) return false;
++    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++    {
++        for(j = 0U; j < FFT_CalibrationRawResult.peak_count; j++)
++            if(FFT_CalibrationRawResult.harmonic_order[j] == FFT_PhaseWindow_Result.order[p]) break;
++        if(j >= FFT_CalibrationRawResult.peak_count ||
++           !(FFT_CalibrationRawResult.magnitude_mv[j] >= FFT_PhaseWindowState.reference_peak[p] * 0.75f &&
++             FFT_CalibrationRawResult.magnitude_mv[j] <= FFT_PhaseWindowState.reference_peak[p] * 1.25f)) return false;
+     }
++    return true;
++}
+ 
+-    if(offset >= sizeof(FFT_CalibrationPrintText) - 1U) return;
+-    length = snprintf(
+-        &FFT_CalibrationPrintText[offset],
+-        sizeof(FFT_CalibrationPrintText) - offset,
+-        ",%.3f,%.3f,%.3f,%lu,%lu,%lu\r\n",
+-        (double)minimum,
+-        (double)maximum,
+-        (double)(sum / (float32_t)FFT_LEN),
+-        (unsigned long)saturated_count,
+-        (unsigned long)ADCs_DMA_OverrunCount,
+-        (unsigned long)ADCs_ErrorCode);
+-    if(length <= 0) return;
+-    if(length >= (int)(sizeof(FFT_CalibrationPrintText) - offset))
+-        length = sizeof(FFT_CalibrationPrintText) - offset - 1U;
+-    offset = (uint16_t)(offset + length);
++void FFT_PhaseWindow_ObserveFullFrame(bool valid, const float32_t *samples,
++                                     uint32_t sample_rate_hz,
++                                     uint32_t sequence, uint32_t now_ms)
++{
++    uint16_t p, j, count;
++    if(FFT_PhaseWindowState.pending) return;
++    if(FFT_PhaseWindowState.active && FFT_PhaseWindowState.verifying)
++    {
++        uint32_t delta = sequence - FFT_PhaseWindowState.last_sequence;
++        FFT_PhaseWindow_Result.verify_sequence = sequence;
++        if(delta == 0U || delta >= 0x80000000UL)
++            FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_BAD_SEQUENCE;
++        if(!valid || !FFT_CalibrationFrameResult.valid || !FFT_PhaseWindow_FullFrameMatches())
++            FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_MODEL_CHANGED;
++        if(samples == NULL) FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_FIT_FAILED;
++        else for(j = 0U; j < FFT_LEN; j++)
++            if(!(samples[j] > 2.0f && samples[j] < 3298.0f)) FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_CLIPPED;
++        FFT_PhaseWindow_Finish(0U, now_ms);
++        return;
++    }
++    if(CurrentMeasurementMode != MEASUREMENT_MODE_CONVENTIONAL) return;
++    if(!valid || !FFT_CalibrationFrameResult.valid || sample_rate_hz == 0U)
++    {
++        memset(&FFT_PhaseWindow_Result, 0, sizeof(FFT_PhaseWindow_Result));
++        FFT_PhaseWindow_Result.id = ++FFT_PhaseWindowState.next_id;
++        FFT_PhaseWindow_Result.verify_sequence = sequence;
++        FFT_PhaseWindow_Result.sample_rate_hz = sample_rate_hz;
++        FFT_PhaseWindow_Result.voltage_scale = FFT_GetVoltageMeasurementScale();
++        FFT_PhaseWindowState.overrun_start = ADCs_DMA_OverrunCount;
++        FFT_PhaseWindow_Finish(FFT_PHASE_WINDOW_FIT_FAILED, now_ms);
++        return;
++    }
++    count = FFT_CalibrationRawResult.peak_count;
++    if(count == 0U || count > FFT_SIGNAL_COMPONENT_COUNT) return;
++    memset(&FFT_PhaseWindow_Result, 0, sizeof(FFT_PhaseWindow_Result));
++    memset(FFT_PhaseWindowState.sum_cos, 0, sizeof(FFT_PhaseWindowState.sum_cos));
++    memset(FFT_PhaseWindowState.sum_sin, 0, sizeof(FFT_PhaseWindowState.sum_sin));
++    FFT_PhaseWindow_Result.id = ++FFT_PhaseWindowState.next_id;
++    FFT_PhaseWindow_Result.raw_fundamental_hz = FFT_CalibrationRawResult.fundamental_freq_hz;
++    FFT_PhaseWindow_Result.sample_rate_hz = sample_rate_hz;
++    FFT_PhaseWindow_Result.voltage_scale = FFT_GetVoltageMeasurementScale();
++    FFT_PhaseWindow_Result.count = count;
++    /* 排序确保第0项是实测H1，不能以最大幅度分量充当基波。 */
++    for(p = 0U; p < count; p++)
++    {
++        uint16_t best = FFT_HARMONIC_ORDER_MAX + 1U;
++        for(j = 0U; j < count; j++)
++            if(FFT_CalibrationRawResult.harmonic_order[j] < best &&
++               (p == 0U || FFT_CalibrationRawResult.harmonic_order[j] > FFT_PhaseWindow_Result.order[p-1U]))
++                best = FFT_CalibrationRawResult.harmonic_order[j];
++        if(best > FFT_HARMONIC_ORDER_MAX) return;
++        FFT_PhaseWindow_Result.order[p] = best;
++        for(j = 0U; j < count; j++) if(FFT_CalibrationRawResult.harmonic_order[j] == best) break;
++        FFT_PhaseWindowState.reference_peak[p] = FFT_CalibrationRawResult.magnitude_mv[j];
++    }
++    FFT_PhaseWindowState.active = true;
++    FFT_PhaseWindowState.verifying = false;
++    FFT_PhaseWindowState.last_sequence = sequence;
++    FFT_PhaseWindowState.overrun_start = ADCs_DMA_OverrunCount;
++    if(FFT_PhaseWindow_Result.order[0] != 1U || !FFT_PhaseWindow_BuildInverse())
++        FFT_PhaseWindow_Finish(FFT_PHASE_WINDOW_FIT_FAILED, now_ms);
++}
+ 
+-    (void)HAL_UART_Transmit(&huart1,
+-                            (uint8_t *)FFT_CalibrationPrintText,
+-                            offset,
+-                            100U);
++void FFT_PhaseWindow_RecordCycles(uint32_t cycles)
++{
++    if(cycles > FFT_PhaseWindow_Result.max_processing_cycles)
++        FFT_PhaseWindow_Result.max_processing_cycles = cycles;
++}
++
++bool FFT_PhaseWindow_ApplyForDisplay(void)
++{
++    uint16_t p, j;
++    if(CurrentMeasurementMode != MEASUREMENT_MODE_CONVENTIONAL ||
++       !FFT_PhaseWindow_Result.valid) return false;
++    for(p = 0U; p < FFT_SpecAnalyzer_Result.peak_count; p++)
++        for(j = 0U; j < FFT_PhaseWindow_Result.count; j++)
++            if(FFT_SpecAnalyzer_Result.every_peak_harmonic_order[p] == FFT_PhaseWindow_Result.order[j])
++                FFT_SpecAnalyzer_Result.every_peak_phase_deg[p] = FFT_PhaseWindow_Result.phase_deg[j];
++    return true;
++}
++
++void FFT_PhaseWindow_Print(uint32_t now_ms)
++{
++    /* 主循环无ADC就绪帧时也调用，采集停滞不能静默保留有效状态。 */
++    if(FFT_PhaseWindowState.active &&
++       now_ms - FFT_PhaseWindowState.start_ms >= FFT_PHASE_WINDOW_MAX_MS)
++        FFT_PhaseWindow_Finish(FFT_PHASE_WINDOW_TIMEOUT, now_ms);
++    if(!FFT_PhaseWindowState.pending) return;
++#if USART1_TX_DEBUG_ENABLE
++    uint16_t p;
++    int length, offset;
++    FFT_PhaseWindow_Result.elapsed_ms = now_ms - FFT_PhaseWindowState.start_ms;
++    FFT_PhaseWindow_Result.overrun_delta = ADCs_DMA_OverrunCount - FFT_PhaseWindowState.overrun_start;
++    FFT_PhaseWindow_Result.adc_error |= ADCs_ErrorCode;
++    if(FFT_PhaseWindow_Result.adc_error != 0U)
++    {
++        FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_ADC_ERROR;
++        FFT_PhaseWindow_Result.valid = false;
++    }
++    /* 包括最终完整FFT和显示开销，串口发送上界另按100ms预算计入。 */
++    if(FFT_PhaseWindow_Result.elapsed_ms + 100U > FFT_PHASE_WINDOW_MAX_MS)
++    {
++        FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_TIMEOUT;
++        FFT_PhaseWindow_Result.valid = false;
++    }
++    offset = snprintf(FFT_CalibrationPrintText, sizeof(FFT_CalibrationPrintText),
++        "PCAL,1,%lu,%u,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%.6f,%.6f,%.6f,%u",
++        (unsigned long)FFT_PhaseWindow_Result.id, (unsigned int)FFT_PhaseWindow_Result.valid,
++        (unsigned long)FFT_PhaseWindow_Result.flags, (unsigned long)FFT_PhaseWindow_Result.sample_rate_hz,
++        (unsigned long)FFT_PhaseWindow_Result.start_sequence, (unsigned long)FFT_PhaseWindow_Result.end_sequence,
++        (unsigned long)FFT_PhaseWindow_Result.verify_sequence, (unsigned long)FFT_PhaseWindow_Result.blocks,
++        (unsigned long)(FFT_PhaseWindow_Result.blocks * FFT_LEN),
++        (unsigned long)FFT_PhaseWindowState.start_ms, (unsigned long)now_ms,
++        (unsigned long)FFT_PhaseWindow_Result.elapsed_ms,
++        (unsigned long)FFT_PhaseWindow_Result.skipped_blocks, (unsigned long)FFT_PhaseWindow_Result.overrun_delta,
++        (unsigned long)FFT_PhaseWindow_Result.adc_error, (unsigned long)FFT_PhaseWindow_Result.max_processing_cycles,
++        (double)FFT_PhaseWindow_Result.raw_fundamental_hz, (double)FFT_PhaseWindow_Result.voltage_scale,
++        (double)FFT_PhaseWindow_Result.max_residual_rms_mv, (unsigned int)FFT_PhaseWindow_Result.count);
++    if(offset <= 0 || offset >= (int)sizeof(FFT_CalibrationPrintText)) return;
++    for(p = 0U; p < FFT_SIGNAL_COMPONENT_COUNT; p++)
++    {
++        length = snprintf(FFT_CalibrationPrintText + offset, sizeof(FFT_CalibrationPrintText) - offset,
++            ",%u,%.6f,%.6f,%.6f,%.6f,%.6f", (unsigned int)FFT_PhaseWindow_Result.order[p],
++            (double)FFT_PhaseWindow_Result.raw_phase_deg[p], (double)FFT_PhaseWindow_Result.phase_deg[p],
++            (double)FFT_PhaseWindow_Result.coherence[p], (double)FFT_PhaseWindow_Result.min_peak_mv[p],
++            (double)FFT_PhaseWindow_Result.max_peak_mv[p]);
++        if(length <= 0 || length >= (int)(sizeof(FFT_CalibrationPrintText) - offset)) return;
++        offset += length;
++    }
++    if(offset + 2 >= (int)sizeof(FFT_CalibrationPrintText)) return;
++    FFT_CalibrationPrintText[offset++] = '\r'; FFT_CalibrationPrintText[offset++] = '\n';
++    if(HAL_UART_Transmit(&huart1, (uint8_t *)FFT_CalibrationPrintText, (uint16_t)offset, 100U) != 0) return;
+ #else
+-    (void)samples;
+-    (void)block_sequence;
++    (void)now_ms;
+ #endif
++    FFT_PhaseWindowState.last_output_ms = now_ms;
++    FFT_PhaseWindowState.have_output = true;
++    FFT_PhaseWindowState.pending = false;
+ }
+diff --git a/FFT/FFT.h b/FFT/FFT.h
+index 1f32177..e342458 100644
+--- a/FFT/FFT.h
++++ b/FFT/FFT.h
+@@ -12,10 +12,10 @@
+ #define FFT_CONVENTIONAL_AMPLITUDE_CAL_A2      (0.010786227f)
+ #define FFT_CONVENTIONAL_AMPLITUDE_FREQ_HZ     (500000.0f)
+ #define FFT_CONVENTIONAL_AMPLITUDE_REF_MV      (50.0f)
+-#define FFT_CONVENTIONAL_PHASE_CAL_C0           (-0.018533919f)
+-#define FFT_CONVENTIONAL_PHASE_CAL_C2           (-0.735482514f)
+-#define FFT_CONVENTIONAL_PHASE_CAL_C3           (1.087289333f)
+-#define FFT_CONVENTIONAL_PHASE_CAL_C4           (-0.919887900f)
++#define FFT_CONVENTIONAL_PHASE_CAL_C0           (-0.015259993355f)
++#define FFT_CONVENTIONAL_PHASE_CAL_C2           (-0.702045546137f)
++#define FFT_CONVENTIONAL_PHASE_CAL_C3           (0.976783778292f)
++#define FFT_CONVENTIONAL_PHASE_CAL_C4           (-0.820295666378f)
+ 
+ #define FFT_ANTI_INTERFERENCE_AMPLITUDE_CAL_C0  (0.996471837f)
+ #define FFT_ANTI_INTERFERENCE_AMPLITUDE_CAL_C1  (0.131264260f)
+@@ -65,7 +65,7 @@
+ #define FFT_FREQUENCY_GRID_HZ                   (500.0f)                  // 题目信号的500Hz频率网格
+ #define FFT_FREQUENCY_GRID_SNAP_TOLERANCE_HZ    (250.0f)                  // 频率细化结果吸附到频率网格的最大偏差
+ #define FFT_HARMONIC_FREQUENCY_TOLERANCE_HZ     (1000.0f)                 // 判断谐波整数倍关系的频率容差
+-#define FFT_HARMONIC_ORDER_MAX                  (50U)                     // 10kHz基频与500kHz上限对应的最高谐波阶次
++#define FFT_HARMONIC_ORDER_MAX                  (16U)                     // 本次测量允许的最高谐波阶次
+ #define FFT_VPP_CALIBRATION_FACTOR             (1.0f)               // 根据峰峰值标定得到的电压校准系数
+ #define FFT_ANTI_INTERFERENCE_CALIBRATION_DIVISOR (1.337f)                 // 抗干扰测量模式的电压校准除数
+ #define FFT_RECONSTRUCTION_NEWTON_ITERATIONS     (6U)                      // 重建波形极值的牛顿迭代次数
+@@ -73,11 +73,11 @@
+ #define FFT_RESULT_MEDIAN_COUNT                  (5U)                      // 均值滤波前抑制异常帧的中值滤波帧数
+ #define FFT_RESULT_FREQUENCY_RESET_RATIO         (0.05f)                   // 基频变化超过此比例时重置滑动均值
+ #define FFT_CALIBRATION_PRINT_DECIMATION          (16U)                    // 常规模式校准数据每隔多少帧打印一次
+-#define FFT_CALIBRATION_TEXT_SIZE                 (640U)                   // 单行校准数据发送缓冲区大小
++#define FFT_CALIBRATION_TEXT_SIZE                 (1280U)                  // 单行校准数据发送缓冲区大小
+ 
+ /* —— 优化 FFT 运算结果相关参数 —— */
+ #define FFT_FREQUENCY_REFINE_ITERATIONS      (6U)                       // 每个频谱峰的黄金分割搜索次数
+-#define FFT_FREQUENCY_CALIBRATION_FACTOR     (1.005574f)                // FFT 测频的频率校准系数
++#define FFT_FREQUENCY_CALIBRATION_FACTOR     (1.000075246f)             // FFT 测频的频率校准系数
+ #define FFT_GOLDEN_RATIO                     (0.61803398874989484820f)  // 黄金分割系数
+ #define FFT_FIT_PARAMETER_COUNT              (FFT_SIGNAL_COMPONENT_COUNT * 2U + 1U) // 联合拟合参数数量:1 个直流 +N 组正余弦系数
+ 
+@@ -160,4 +160,48 @@ void FFT_Calibration_Print(const float32_t *samples,
+ void FFT_AntiInterferenceCalibration_Print(const float32_t *samples,
+                                            uint32_t block_sequence);// 抗干扰模式校准接口,USART1发送ACAL数据
+ 
++/* 常规模式独立相位窗口。CAL仍为原4096点单帧，PCAL不与CAL混用。 */
++#define FFT_PHASE_WINDOW_MIN_BLOCKS          (256U)
++#define FFT_PHASE_WINDOW_MAX_BLOCKS          (512U)
++#define FFT_PHASE_WINDOW_MIN_MS              (1000U)
++#define FFT_PHASE_WINDOW_MAX_MS              (2000U)
++#define FFT_PHASE_WINDOW_RESET               (1UL << 0)
++#define FFT_PHASE_WINDOW_ADC_ERROR           (1UL << 1)
++#define FFT_PHASE_WINDOW_CLIPPED             (1UL << 2)
++#define FFT_PHASE_WINDOW_MODEL_CHANGED       (1UL << 3)
++#define FFT_PHASE_WINDOW_FIT_FAILED          (1UL << 4)
++#define FFT_PHASE_WINDOW_TIMEOUT             (1UL << 5)
++#define FFT_PHASE_WINDOW_LOW_COHERENCE       (1UL << 6)
++#define FFT_PHASE_WINDOW_BAD_SEQUENCE        (1UL << 7)
++#define FFT_PHASE_WINDOW_INSUFFICIENT         (1UL << 8)
++
++typedef struct
++{
++    uint32_t id, flags, start_sequence, end_sequence, verify_sequence;
++    uint32_t blocks, elapsed_ms, skipped_blocks, overrun_delta, adc_error;
++    uint32_t max_processing_cycles, sample_rate_hz;
++    float32_t raw_fundamental_hz, voltage_scale, max_residual_rms_mv;
++    float32_t raw_phase_deg[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t phase_deg[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t coherence[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t min_peak_mv[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t max_peak_mv[FFT_SIGNAL_COMPONENT_COUNT];
++    uint16_t order[FFT_SIGNAL_COMPONENT_COUNT], count;
++    bool valid;
++} fft_phase_window_result_t;
++
++extern fft_phase_window_result_t FFT_PhaseWindow_Result;
++void FFT_PhaseWindow_Init(void);
++void FFT_PhaseWindow_Reset(void);
++/* true: 本块已由相位热路径处理；false: 必须执行原完整FFT并调用Observe。 */
++bool FFT_PhaseWindow_Process(const float32_t *samples, uint32_t sample_rate_hz,
++                            uint32_t sequence, uint32_t now_ms);
++void FFT_PhaseWindow_ObserveFullFrame(bool valid, const float32_t *samples,
++                                     uint32_t sample_rate_hz,
++                                     uint32_t sequence, uint32_t now_ms);
++void FFT_PhaseWindow_RecordCycles(uint32_t cycles);
++void FFT_PhaseWindow_Print(uint32_t now_ms);
++/* 只替换已完成有效窗口的显示相位，不改CAL或正弦初相位/重建波形。 */
++bool FFT_PhaseWindow_ApplyForDisplay(void);
++
+ #endif /* FFT_H */
+diff --git a/docs/handoff.md b/docs/handoff.md
+index f97e4a3..2907b6b 100644
+--- a/docs/handoff.md
++++ b/docs/handoff.md
+@@ -1,15 +1,215 @@
+-# 接手说明
+-
+-- 最新小调整：未使用行的 t_tagN.txt 发送空字符串，序号留空，三个数值保持清零；源码仅 SerialScreen/tjc_usart_hmi.c 一行。最新增量编译、链接与 HEX 校验通过，0 警告，产物 EIDE/build/BoardTesting/blank_harmonic_labels_20261204_173039/，备份 docs/backups/blank_harmonic_labels_20261204_173039/，未烧录或提交。
+-- 本次截图参数理想 Upp=187.917982 mV、Urms=45 mV；图片 H1/H3/H5 测量值可重建约178.948 mV/44.221 mV，接近屏幕178.927 mV/44.215 mV，提示漏 H9。未取得 ADC 原始帧，实板残余误差与频率标定仍需复测，不能直接承诺新固件达到理想值。
+-- 最新用户要求：五行显示“基波＋四个实际测得的谐波”，基波第一行，其余按真实阶次升序；不要求谐波连续。例如本次输入 H1/H3/H5/H9 后显示 H1、H3、H5、H9、空白，空行标签留空，所有数值清零。基波相位仍固定 0.00°，公式 θn=wrap[0,360)(φn−nφ1)，不新增参考线或 PA1/TIM2。
+-- FFT.c 在分量校准后按谐波阶次找到基波，再计算 every_peak_phase_deg；基波不一定是数组下标 0。every_peak_phase_rad 保留帧初相位用于原有波形重建，不能把它也直接归零后再重复扣除基波。
+-- fft_result_t 的角度字段沿用 every_peak_phase_deg，语义已更新为以基波归零的相对相位。CAL/ACAL 的相位字段仍为帧初相位 rad，调试时不要混淆。常规模式沿用原相位校准，抗干扰模式相位校准仍待实测。
+-- 串口屏控件名仍为 t_tag0～4、x_freq0～4、x_amp0～4、x_phase0～4，但后缀是显示行号，不再固定代表谐波阶次。发送函数按实际阶次排列已测分量，动态设置 t_tag；空行序号留空并清零数值。频率 kHz、峰值幅值 mV 三位小数，相对相位两位小数；页面和重测机制保持。
+-- 上一轮高次谐波修复的源码增量仅 FFT/FFT.c 与 SerialScreen/tjc_usart_hmi.c，改前备份 docs/backups/higher_harmonics_20261204_172051/（包含此前未提交的相位归零版本）。已修复 FFT_SelectHarmonicComponents 中提前网格取整造成 H9 被误排除；阶次匹配用未取整的校准频率，不是扩大容差或修改标定系数。
+-- 上一轮高次谐波固件及完整回归记录在 EIDE/build/BoardTesting/higher_harmonics_20261204_172051/；ARMCC 5 编译 35 个源文件、链接与 HEX 校验通过，0 警告，合成检查 3115 项通过。Code=49156、RO-data=131348、RW-data=200、ZI-data=176444；SRAM1 93976/114688、备份 SRAM 748/4096 字节，CCM 64 KiB 与 SRAM2 16 KiB 仍用满。ADC DMA 缓冲区不能迁入 CCM。
+-- 当前目录已是 Git 仓库，分支 main，保留用户原有撤销提交 ab9cf81；相位归零更新和本次高次谐波修复均未提交或推送。GitHub main 的原版发布任务此前已完成，不要顺带上传当前工作区。
+-- HMI 背景图 6 的五行四列 SVG/PNG 在 docs/image/6_h1_h5_phase.svg/.png，标题“相位/°”。本次不改 HMI 文件；需确保 t_tag0～4 能覆盖背景原标签，实板检查动态 H9 和空行序号留空无旧文字残留。
+-- 保留模式/阻抗独立控制：上电常规模式且已匹配，PB7/PD8 亮、PB6 灭。模式仅由串口屏 cg/kgr 控制；PA0 仅切阻抗匹配，30 ms 非阻塞消抖、按住不重复。已匹配倍率 1.0、未匹配 0.5；切模式不能覆盖该倍率。
+-- 硬件 PA0/PC4/PC5 有外部上拉及电容，保持 GPIO_NOPULL。PB6/PB7/PD8 低电平亮。时钟为 HSE 8 MHz、M/N/P/Q=4/168/2/4、SYSCLK 168 MHz，不要自动改 Q=7。USART1 921600、USART2/6 115200，保留 DMA 和 TIM8 配置。
+-- 未烧录或实板运行。频率/幅值/相位标定、HSE 起振、运行速度及屏幕显示待实测；既有 HSE 至少约 1.1 秒未就绪记录保留。源 .ioc 与部分源码参数仍有漂移，不要直接覆盖当前配置。FIR 未被主流程使用，DDS 初始化仍注释。
++# 常规模式相位校准交接
++
++更新：2026-12-06，D125完成后，已纳入用户最后一条范围调整。先读task.md和progress.md，再按本文件接手。当前交接资料只维护这三份文件；不要再新建独立handoff或把新安排分散到其他报告。
++
++## 1. 当前目标与用户最新决定
++
++- 用户明确要求：**暂时不优化相位以外的任何参数，仅统计原始测量数据。** 当前幅度、频率、总Upp、交流RMS、检测门限、硬件配置保持；不继续幅度模型拟合、参数应用、幅度专用补点或示波器幅度调查。此前候选全部未应用，旧“等待示波器型号才继续”的安排撤下，不是当前阻塞。
++- 继续目标为常规模式H1＋1～4个谐波、H2～H16的相对相位验证，1～2秒更新，32个完整、非重叠窗口的最大最短圆周误差≤1°。电压/频率随同保留单帧原始串口值和误差，不因非相位指标超限自动转去优化它们。
++- 用户此前说所有电压误差≤1mV；随后询问“Upp＞2mV的比例”只是统计口径，**没有把Upp验收容差改成2mV**。旧计划JSON中Upp=5mV也不能覆盖后来的1mV要求。未达标电压照实报告；只能称相位通过时，不称全部电压通过或全范围校准完成。
++- 对话通常只给下一组源设置；用户主动询问进度/误差时直接回答。详细测量交接集中在本文件，task.md记录任务边界，progress.md记录当前状态。
++
++## 2. 最后一次生产代码修改及实板基线
++
++“上次修改代码”以最近一次实际应用的生产代码/固件为界：2026-12-06约20:04，获用户同意后只将FFT/FFT.h四项常规相位宏替换为已冻结C111模型。之后直到D125未再改生产代码；后来的Python/C离线探索不属于板上代码修改。
++
++| 项目 | 当前值 |
++|---|---|
++| 已烧录HEX | `EIDE/build/BoardTesting/phase_window_frozen_C111_20261206_195548/BoardTesting.hex` |
++| HEX SHA256 | `7808840fd77b85f2d958a361093042a41deccbf5b037171bfb2f58a068685bfd` |
++| 当前生产相位C0/C2/C3/C4，rad | −0.015259993355 / −0.702045546137 / +0.976783778292 / −0.820295666378 |
++| 频率系数 | 1.000075246，未改 |
++| 幅度系数 | 原值，所有幅度探索候选未写入 |
++| 当前模式/采样率/倍率 | 常规mode=1 / 名义2MHz / 1.0 |
++| 构建/编程证据 | 同构建目录build_manifest.json；下方deployment目录runtime_validation.json |
++| deployment目录 | `EIDE/build/BoardTesting/phase_window_frozen_C111_20261206_195548/deployment_20261206_200419_072144` |
++| 备份 | deployment内production_FFT.h_before和512KiB before_flash.bin |
++
++编程校验、复位后512KiB读回与新HEX全部187652个有效字节一致；旧Flash与D115基线全部有效字节一致。退出调试时确认CPU运行，新map读取模式1、2MHz、倍率1.0、ADC错误0。生产FFT.h与实际编译暂存头文件字节一致。build_manifest的compiler_input_overrides指向当时暂存FFT.c/.h；其中普通FFT.h输入哈希记录的是应用前版本，不能因此误判当前代码漂移，应比较编译覆盖文件和生产头文件。
++
++| 生产文件 | 当前SHA256 |
++|---|---|
++| Core/Src/main.c | `abe582bc60e366ff3346fe60079932523a1d56b0905722ad872a6b8147b21397` |
++| FFT/FFT.c | `5044a0ed2bd286e0f2c0d9702c3cc8a5eb9dfb677414660d111ecb38941ec619` |
++| FFT/FFT.h | `2c48742df28e0a40b1cb7bc0ba4285f03babb9c205789087d3644c169aa437b6` |
++
++### 已完成而不应重做的实现
++
++- 常规最终频率已经使用连续细化值；31.25kHz/H16被提前吸附到31.5kHz、输出504kHz的旧缺陷已在14:47版本修复，C083/C084频率边界已验证。不要把旧文档中的“尚未修复”当当前任务。新验收输入频率网格500Hz，所以V009/V010使用31kHz/496kHz，不用31.25kHz。
++- 相位热路径缓存每窗Gram逆矩阵，每个分量连续投影4096点，保留振荡器每128点归一化；至少256、至多512个纳入块，至少1000ms，响应预算2000ms。发布时间预留100ms串口预算，发布前elapsed＞1900ms标无效。
++- 每窗结束完整FFT核对分量/频率/幅度，强制一条原CAL，以PCAL.verify_sequence配对。窗口之间不复用纳入块；允许软件跳块但必须记录缺口/overrun，不能称连续无丢样本采集。
++- CAL v2固定76列仍为原4096点未校准拟合量、已校准单帧量及显示统计；PCAL v1固定52列为独立相位窗口。相位按PCAL，幅度/Upp/AC-RMS按CAL的frame字段，不能拿display字段或跨帧平均值代替。
++- 当前常规屏幕在完整有效窗口后刷新；无效窗保持旧内容。屏幕残留值不代表当前有效。every_peak_phase_rad仍为单帧正弦初相位/重建依据，不能再基波归零后重复扣除；H1相对相位定义为0，不表示H1参考无噪声。
++- D114旧候选32窗均超时/不足256块；D115优化版32窗响应达标但旧系数下H9/H16相位超限；D116起应用新相位系数。D114/D115不能混入下列新版本统计。
++
++## 3. 最后代码修改后的已测数据
++
++统计截至D125，源设置均经用户确认。本轮11批（D117和D117R为同配置重复）各32个PCAL窗口＋32条原CAL：**352窗、352条配对CAL，832个分量峰值样本**，不能把两种流相加叫704次独立测量。11批相位/响应均通过，全部窗口valid=1、flags=0；CAL分量完整、mode=1、倍率1.0，无削顶/ADC错误，verify_sequence逐一配对。全部分量频率误差按打印精度为0Hz。
++
++另有10批源守卫，各3PCAL＋4CAL，合计30窗＋40CAL，均成功。故本次固件下已落盘总量是**382个PCAL＋392条CAL**；守卫不是完整32窗批次，不纳入下面352条主批统计或正式覆盖。
++
++### 3.1 主批实际源设置
++
++同一行的阶次、频率、源幅度、相位列表一一对应；幅度是源mVpp，程序分量显示为峰值mV，参考为其一半。所有源DC均0V、源50Ω显示、滤波器输入51Ω。
++
++| 批次 | 阶次 | 频率kHz | 源mVpp | 相位° |
++|---|---|---|---|---|
++| D116 | H1/H2/H5/H9/H16 | 30 / 60 / 150 / 270 / 480 | 20 / 40 / 30 / 30 / 30 | 0 / 45 / 135 / 225 / 315 |
++| D117 | H1/H2 | 250 / 500 | 249 / 50 | 0 / 90 |
++| D117R | H1/H2 | 250 / 500 | 249 / 50 | 0 / 90 |
++| D118 | H1/H2 | 250 / 500 | 200 / 40 | 0 / 90 |
++| D119 | H1/H2 | 250 / 500 | 51 / 10 | 0 / 90 |
++| D120 | H1/H2 | 10 / 20 | 249 / 50 | 0 / 90 |
++| D121 | H1/H2 | 100 / 200 | 249 / 50 | 0 / 90 |
++| D122 | H1/H3/H7 | 40 / 120 / 280 | 180 / 40 / 30 | 0 / 135 / 315 |
++| D123 | H1/H2 | 10 / 20 | 50 / 10 | 0 / 90 |
++| D124 | H1/H2 | 100 / 200 | 51 / 10 | 0 / 90 |
++| D125 | H1/H2 | 40 / 80 | 180 / 36 | 0 / 90 |
++
++### 3.2 最大绝对误差及窗口参数
++
++每行取该批32条/窗中的最大值，不是均值。相位单位°；其余误差单位mV。peak为各分量峰值，Upp为总峰峰值，RMS仅交流有效值。只统计实际记录，不用任何离线候选回算。
++
++| 批次 | 非H1相位最大误差 | 各分量peak最大误差 | 总Upp最大误差 | AC-RMS最大误差 | 发布周期ms | 纳入块数/窗 |
++|---|---|---|---:|---:|---|---|
++| D116 | H2=0.176903；H5=0.181076；H9=0.419388；H16=0.867584 | H1=0.188603；H2=0.115644；H5=0.164403；H9=0.132347；H16=0.134176 | 0.652358 | 0.092378 | 1453～1454 | 256～256 |
++| D117 | H2=0.101730 | H1=1.003845；H2=0.551350 | 2.007690 | 0.707488 | 1046～1049 | 330～331 |
++| D117R | H2=0.146332 | H1=0.822296；H2=0.783287 | 1.646545 | 0.618293 | 1046～1049 | 330～331 |
++| D118 | H2=0.092384 | H1=0.687973；H2=0.557625 | 1.376205 | 0.479526 | 1046～1049 | 330～331 |
++| D119 | H2=0.477638 | H1=0.300329；H2=0.698268 | 0.640900 | 0.231981 | 1046～1049 | 330～331 |
++| D120 | H2=0.131371 | H1=0.552696；H2=0.501738 | 1.107300 | 0.410194 | 1045～1049 | 330～331 |
++| D121 | H2=0.330124 | H1=0.471458；H2=0.167603 | 0.942856 | 0.326446 | 1046～1049 | 330～331 |
++| D122 | H3=0.142487；H7=0.158936 | H1=0.799896；H3=0.139942；H7=0.163775 | 1.773371 | 0.562324 | 1055～1059 | 272～273 |
++| D123 | H2=0.221375 | H1=0.359455；H2=0.315485 | 0.757721 | 0.273531 | 1046～1049 | 330～331 |
++| D124 | H2=0.425606 | H1=0.391264；H2=0.189498 | 0.782677 | 0.281109 | 1046～1049 | 330～331 |
++| D125 | H2=0.153320 | H1=0.736633；H2=0.178701 | 1.474152 | 0.513250 | 1046～1049 | 330～331 |
++
++全部相位点均≤1°，本轮最大为D116/H16的0.867584°，不能据此宣称尚未测的各阶次/全部相位通过。按电压1mV口径，D117的H1峰值有1条超限；总Upp超限批次为D117、D117R、D118、D120、D122、D125。电压缺陷保留统计，按最新指示暂不优化。
++
++### 3.3 用户刚询问的超差比例
++
++严格按绝对误差“＞”统计。历史102组与本轮固件不同，只按各自当时实测值统计，不用新参数回算，不混为同一固件验证结果。重复组保留。
++
++| 统计项 | 历史正式3264条 | 本轮352条 | 合计3616条 |
++|---|---:|---:|---:|
++| 总Upp误差＞2mV | 54/3264＝1.6544% | 1/352＝0.2841% | 55/3616＝1.5210% |
++| 一条内任一分量峰值误差＞1mV | 53/3264＝1.6238% | 1/352＝0.2841% | 54/3616＝1.4934% |
++| AC-RMS误差＞1mV | 0 | 0 | 0 |
++| 逐分量峰值样本误差＞1mV | 53/11776＝0.4501% | 1/832＝0.1202% | 54/12608＝0.4283% |
++
++峰值超差全部来自H1；历史8512个及本轮480个非H1分量峰值样本中均无＞1mV。当前这两项唯一超差来自D117：总Upp最大2.007690mV、H1峰值最大1.003845mV。D125自身总Upp最大1.474152mV、H1峰值0.736633mV、H2峰值0.178701mV、RMS0.513250mV；它不属于Upp＞2mV。把分量峰值换算成分量mVpp时误差也要乘2，不能混用口径。
++
++### 3.4 原始文件索引
++
++文件统一位于`docs/calibration16_records/`。下表stem的`.csv`为PCAL，`_CAL.csv`为原CAL，`.jsonl`保留所有串口原文/接收时间，`.json`保存参考设置、运行回执、来源和计数。当前表内源设置与这些JSON一致。
++
++| 批次 | 原始文件stem |
++|---|---|
++| D116 | D116_FROZEN_C111_PHASE_C082_20261206_200657_988 |
++| D117 | D117_PHASE_HIGHAMP_F250K_H1_H2_20261206_201217_004 |
++| D117R | D117R_SAME_SETTINGS_REPEAT_HIGHAMP_20261206_201830_168 |
++| D118 | D118_PHASE_F250K_TOTAL200_20261206_202037_736 |
++| D119 | D119_PHASE_F250K_TOTAL51_20261206_202249_307 |
++| D120 | D120_PHASE_F10K_TOTAL249_20261206_202432_816 |
++| D121 | D121_PHASE_F100K_TOTAL249_20261206_202631_786 |
++| D122 | D122_PHASE_F40K_H1_H3_H7_STRONG_H1_20261206_203119_571 |
++| D123 | D123_PHASE_F10K_TOTAL50_20261206_203758_621 |
++| D124 | D124_PHASE_F100K_TOTAL51_20261206_204520_483 |
++| D125 | D125_PHASE_F40K_H1_H2_TOTAL180_20261206_205430_956 |
++
++逐批分析已存在于`docs/calibration16_records/phase_window_frozen_C111_phase_candidate_20261206/D116_runtime_result.json`至`D125_runtime_result.json`，重复批为`D117R_runtime_result.json`。每份结果的metadata指向上述原始JSON；JSON中的csv_sha256可核对PCAL文件。表中数据本轮整理时已重新核对CSV、行数、阶次、配对序号和哈希。
++
++守卫stem如下，同样保留`.csv`、`_CAL.csv`、`.jsonl`、`.json`。D117R沿用同一已确认设置，不虚构额外守卫：
++
++- `D116_POST_FLASH_SOURCE_GUARD_20261206_200634_219`
++- `D117_SOURCE_GUARD_20261206_201156_956`
++- `D118_SOURCE_GUARD_20261206_202021_903`
++- `D119_SOURCE_GUARD_20261206_202233_573`
++- `D120_SOURCE_GUARD_20261206_202417_301`
++- `D121_SOURCE_GUARD_20261206_202616_855`
++- `D122_SOURCE_GUARD_20261206_203102_721`
++- `D123_SOURCE_GUARD_20261206_203741_831`
++- `D124_SOURCE_GUARD_20261206_204430_456`
++- `D125_SOURCE_GUARD_20261206_205409_953`
++
++## 4. 尚未测量的数据与相位安排
++
++### 4.1 原固定计划：V001～V012全部未采
++
++原C095～C111的17组训练补点已完成；历史正式覆盖102组3264条，含4组0°/360°重复，98个不同训练配置3136帧。D116～D125不计这些正式训练组数，也不作为独立验收。**固定剩余是12组，各32个相位窗口＋32条配对原CAL，共384窗＋384CAL**；预检额外记录另计。12组不是“只需384个4096点相位单帧”。
++
++下面源设置已按0.5mVpp、0.5kHz、1°的最终输入网格量化；分量列表一一对应，其他分量关闭，H1相位0°。理想合成Upp/RMS由实际分量计算，不能再四舍五入成名义总量。每组状态均为未设置确认/未采、独立保留，不参与任何拟合。
++
++| 编号 | 阶次 | 频率kHz | 源mVpp | 相位° | 理想总Upp mV | 理想AC-RMS mV |
++|---|---|---|---|---|---:|---:|
++| V001 | H1/H2 | 12.5 / 25 | 55.5 / 14 | 0 / 37 | 60.057362 | 20.236878 |
++| V002 | H1/H3/H7 | 12.5 / 37.5 / 87.5 | 87 / 43.5 / 30.5 | 0 / 123 / 251 | 124.799849 | 36.040776 |
++| V003 | H1/H2/H5/H13 | 37.5 / 75 / 187.5 / 487.5 | 156 / 62.5 / 47 / 39 | 0 / 358 / 37 / 123 | 240.289295 | 63.218124 |
++| V004 | H1/H3/H5 | 87.5 / 262.5 / 437.5 | 76.5 / 38 / 30.5 | 0 / 251 / 358 | 124.818056 | 32.067312 |
++| V005 | H1/H2 | 175 / 350 | 58 / 11.5 | 0 / 123 | 59.818535 | 20.905292 |
++| V006 | H1/H2 | 225 / 450 | 211 / 63.5 | 0 / 358 | 239.934214 | 77.904790 |
++| V007 | H1/H2 | 10 / 20 | 46 / 11.5 | 0 / 1 | 50.641510 | 16.763987 |
++| V008 | H1/H2 | 250 / 500 | 233 / 46.5 | 0 / 359 | 248.941151 | 84.002418 |
++| V009 | H1/H16 | 31 / 496 | 41 / 10 | 0 / 358 | 50.805583 | 14.920623 |
++| V010 | H1/H16 | 31 / 496 | 200 / 50 | 0 / 358 | 249.051261 | 72.886899 |
++| V011 | H1/H2/H5/H9/H16 | 12.5 / 25 / 62.5 / 112.5 / 200 | 23 / 57 / 43 / 43 / 43 | 0 / 37 / 123 / 251 / 358 | 125.281782 | 34.141251 |
++| V012 | H1/H3/H7/H13 | 37.5 / 112.5 / 262.5 / 487.5 | 77 / 38.5 / 23 / 19 | 0 / 123 / 251 / 358 | 124.728430 | 32.212672 |
++
++原始固定计划是`calibration16_records/remaining_measurements_resolution_20261206.json`的independent_acceptance_points；单点完整ID分别以V001…V012开头。它们的`firmware_at_planning`仍是旧版本，status/next_stage/旧Upp=5mV等字段不代表当前交接决定，不能原样照抄到新实测。
++
++### 4.2 建议先补的相位阶次回归：4组，尚未执行
++
++本次固件的D批实测只覆盖非H1阶次H2/H3/H5/H7/H9/H16；拟做的V配置再加入H13，但H4/H6/H8/H10/H11/H12/H14/H15仍无新固件实测。不能把旧C批单帧相位结果当新固件窗口结果。为尽量少补点，建议先重复下面四个已训练源组合，**只查相位，电压只记录**，每组32窗＋32CAL。R01～R04是交接内建议标签，尚未生成参考文件/占用新D编号，必须先告知用户并逐点等其设置确认。
++
++| 建议标签 | 参照历史配置 | 阶次 | 频率kHz | 源mVpp | 相位° |
++|---|---|---|---|---|---|
++| R01 | C017R | H1/H2/H3/H4/H5 | 20/40/60/80/100 | 80/30/30/30/30 | 全0 |
++| R02 | C028R | H1/H6/H7/H8/H9 | 20/120/140/160/180 | 80/30/30/30/30 | 全0 |
++| R03 | C039R | H1/H10/H11/H12/H13 | 20/200/220/240/260 | 80/30/30/30/30 | 全0 |
++| R04 | C050 | H1/H14/H15/H16 | 20/280/300/320 | 80/30/30/30 | 全0 |
++
++这4组是本次交接提出的相位回归建议，不伪称为已授权执行的旧固定计划，也不是新增幅度优化。若采用建议，基础剩余为**4组相位回归＋12组独立保留＝16组，512窗＋512配对CAL**；相位失败后的必要诊断/复测不预先承诺次数。若用户只想先按既定12组推进，先说明这些阶次覆盖缺口，不暗中增补。四组0°不能代替所有阶次逐一做过0～360°；需要逐阶边界覆盖时应另列相位计划并取得设置确认，不无限自动扩张。
++
++### 4.3 接手后的执行顺序
++
++1. 当前仅完成交接，**不自行再采集、烧录、复位或改变接线**。用户续接时说明只优化相位、其他量统计，确认其是否采用4组回归建议；当前源仍为D125：40/80kHz、180/36mVpp、0/90°。
++2. 用现有固件做R01～R04相位回归；每点先给完整源设置，等用户ok后核对CAL阶次/频率/幅度大偏差、mode/倍率、削顶/ADC错误。输入不符或状态异常就保留失败记录并停下核对；电压误差＞1mV本身只统计，不另起幅度优化。
++3. 若相位回归通过，记录本次相位算法/四项系数/当前HEX已经冻结，按V001→V012逐点收独立相位结果。若相位失败，先在已训练/诊断配置上处理相位；需要改代码或烧录时按用户风险规则另行确认，准备可审查结果后再问。
++4. V点不得用于调参。若看过V结果后拿来改相位模型，应披露该点失去独立性、保留原失败，并重新保留最终独立配置；不能反复调到通过后仍叫原12组独立验收。
++5. 每点32个连续窗口结果全部保存，包含无效/超时/缺分量/质量失败，不从更多窗口挑32个好的。统计相位最大圆周误差、均值、波动、无效比例、响应；单帧幅度/Upp/RMS/频率只按实际CAL统计，不做候选回算。相位通过与电压超限分别列明。
++6. 测量数据的CSV/JSON/JSONL属于原始记录，可以按后续获准测量流程保存；新的任务状态、结论、下一步等交接内容仍只放本三文件，不再新建散落的报告或改旧历史交接稿。
++
++## 5. 采集工具、旧门禁与状态文件
++
++- 当前已验证的实时接收：`docs/calibration16_capture_phase_window.ps1`，COM14、921600/8N1、无握手，DTR/RTS关闭，只接收。默认每组32个PCAL结果，另存全部配对CAL/原文。`-CalGuardCount 4`只做预检，不代替32窗主批。
++- 离线解析：`docs/calibration16_phase_window_records.py`；批统计：`docs/calibration16_analyze_phase_window_batch.py`。后者`phase_pass_32_windows`/`response_pass`与`overall_this_configuration_pass`分开；overall仍包含电压门槛，不能因overall=false就自动转向幅度优化，也不能丢弃该批相位结果。
++- Python为`E:\python\python.exe`，使用`-B -X utf8`避免生成缓存；本机无pyserial，Python脚本的直接串口路径会缺依赖，使用已验证PowerShell/.NET接收，不安装软件/依赖。此前Python主机工具可继续只读分析。
++- V参考旧JSON没有当前固件来源；当前采集器还要求`runtime.phase_window_candidate_verified=true`、参考`firmware_hex_sha256`与运行回执一致，且独立点需`coefficients_frozen_for_validation=true`。当前旧回执没有最后这个冻结字段，**不能直接拿旧V计划跑脚本、不能删除/绕过门禁**。实际续测前只准备当前相位冻结的运行参考/来源元数据，明确冻结范围为相位、其他参数原样锁定并只统计；保留原规划证据，不把未采状态改成已采，也不能伪造新读回。适配元数据不需要改固件；若需修改工具，仅限实际必要采集支持，不夹带非相位优化。
++- 老`calibration16_capture.ps1`只接76列CAL，不能代替PCAL采集；现有`calibration16_analyze_mixed_point.py`按训练逻辑登记，**不要直接用于V点**，避免把独立配置自动加入训练。
++- 本轮按用户要求只改三份Markdown，未改coverage_plan.json、剩余计划JSON、旧分散报告或运行回执。因此它们可能仍写“等待示波器/幅度诊断”“模型未冻结”、旧固件或旧阈值；接手优先以本三文件中的最新用户范围/实板事实为准，原始设置/CSV/哈希仍以记录为证。不要先花时间同步所有旧状态文件或继续旧幅度探索脚本。
++
++## 6. 硬件/算法约束与历史排除
++
++- 源→偏置模块→滤波器→PC2，PC2单路，无新增同步参考线；源最终DC必须0V，ADC拟合直流含前级偏置，单独记录，不计入AC-RMS。偏置旋钮固定。外部偏置/滤波模块独立供电并与主控共地；不拔地线、不短接PC2、不重做旧断电诊断，任何新接线/供电动作先问用户。
++- 实际51Ω电阻通过SMA三通并在滤波器输入端，不在ADC/偏置输出端；源50Ω显示、实际51Ω、软件倍率1.0三个条件分别记录。此前用户曾用示波器验证输出一致，但没有逐频定量幅相表；仅保留参考前提，不继续幅度调查。
++- 保持HSE8MHz，PLL M/N/P/Q=4/168/2/4、SYSCLK168MHz，USART1=921600，USART2/6=115200；TIM8/ADC/DMA/GPIO/存储不改。CCM与SRAM2已满，ADC DMA缓冲不能迁入CCM，DDS初始化仍注释、主流程不使用FIR，不改相邻2026_G。
++- 模式与阻抗独立；常规上电PB7/PD8亮、PB6灭；cg/kgr切模式，PA0低电平按下切倍率1.0/0.5、30ms消抖，外部上拉/电容和GPIO_NOPULL保持。ACAL仍注释，切抗干扰后当前只启用CAL的串口会不输出该模式校准行，不误判为串口损坏。
++- 检测门限仍2.5mV峰值，约5mVpp附近存在丢分量；用户已要求不做该下限以下的测量/不为此改代码。当前V计划分量最小10mVpp，不把检测门限当可保证相位精度的下限。
++- 最终源输入网格：0.5mVpp/0.5kHz/1°。用户澄清仪器历史确实可设10.2mVpp，网格是最终输入约束；C094的10.2不能伪改为10或10.5。C083/C084历史31.25kHz也保留当时实际设置。
++- 原历史正式批次中C096原批H2实际15而非20mVpp，隔离为设置不符诊断，C096R才是替代正式数据；C009R疑似未端接、C039原异常、C028原含无效、C017不完整等仍隔离，不改参考洗数据。C027/C038/C049/C060为0°/360°物理重复，正式计数含它们但训练去重；额外C009R2不重复加训练权重。
++- 原D076～D080接地/供电诊断已经结束并恢复实际链路；PC2接地下限截断不代表无削顶噪声。D081直连+0.2V方案从未执行且已撤下，不是待办。D113原32帧诊断表明弱H1误差随阶次放大，长窗口方案已实现，不重启相同全套诊断。
++- 同类只读ADC halt/read/resume曾获不限次数授权，但必须每批守卫、无条件恢复、失败停止，且使用新map；不自动涵盖新复位/烧录/供电/接线。本次仅交接，无硬件操作。
++
++## 7. 验证事实及未验证边界
++
++- 最新版本35源ARMCC5完整构建0警告、HEX校验/5内存区检查通过，48组合成数值、32历史ADC块回放及58完整FFT回归通过，7组抗干扰输出逐项不变；主机三角/FFT替身不等同实板性能证明。
++- Flash RO187452/524288，SRAM1 93144/114688，CCM65536/65536，SRAM2 16384/16384，Backup SRAM748/4096字节。静态最大栈856/预留1024字节，链接器仍有未知栈信息，不称最坏中断栈已验证。
++- 本轮D11批相位/1～2秒实测均通过；范围不是全部H2～H16、所有相位/幅度/频率。12V、上述建议4组相位回归均未采，新版本全范围相位和抗干扰全范围验证未完成。
++- 已有幅度模型探索：冻结C111模型、3360帧重建审查、当前352条联合目标/最大误差试算均为离线，未应用。D117/R合组留出避免同配置泄漏；D点曾用于明确标记的探索性训练，不能称完全未看过的独立数据。按用户最新决定全部停止推进，旧结果只留证，不重新拟合或执行旧应用脚本。
++- 本次交接只整理三文件；不采集/不烧录/不复位/不安装/不下载/不操控GUI。main分支原有Core/Src/main.c、FFT/FFT.c/.h、readme.md及HTML未提交修改均保留，不commit/push、不拉取远端、不回滚。
++
++## 8. 其他项目内容保留
++
++- 网页计算器新增阻抗与实例管理：输入电压和偏置按信号源负载显示设置填写；50Ω→50Ω、50Ω→High Z、High Z→High Z、High Z→50Ω的电压倍率分别为1、2、1、0.5。自定义实例为选择保存时的整表快照（含未加入计算的行、偏置及阻抗），存在当前浏览器localStorage键harmonic-output-calculator-custom-presets；改名同步按钮，选否删除。新打开页面默认第一种阻抗，载入自定义实例恢复其保存值。
++
++已有五分量联合拟合与H9阶次识别修复保持；HMI五行按H1及实际谐波升序，空行标签空/数值0，频率kHz和峰值mV三位、相位两位。控件t_tag0～4、x_freq0～4/x_amp0～4/x_phase0～4的后缀是显示行号，不是实际谐波阶次；保留串口屏prints "comp",4和prints "retry",5事件及既有接口。`docs/image/6_h1_h5_phase.svg`和`.png`仍存在，界面覆盖/实机全场景未作为本次交接重新验证。原readme.md、HTML及图像均不修改；网页既有已验证功能不因本次固件交接回退。
+diff --git a/docs/image/6_h1_h5_phase.png b/docs/image/6_h1_h5_phase.png
+index e15f453..a52b494 100644
+Binary files a/docs/image/6_h1_h5_phase.png and b/docs/image/6_h1_h5_phase.png differ
+diff --git a/docs/image/6_h1_h5_phase.svg b/docs/image/6_h1_h5_phase.svg
+deleted file mode 100644
+index 0580290..0000000
+--- a/docs/image/6_h1_h5_phase.svg
++++ /dev/null
+@@ -1,52 +0,0 @@
+-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">
+-  <title>图6：H1至H5频谱分量背景</title>
+-  <desc>800×480。顶部与底部沿用原图，中间为五行四列，数值区域留空；相位列标题为相位/°。</desc>
+-  <image width="800" height="480" href="data:image/png;base64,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"/>
+-  <rect x="30" y="94" width="741" height="280" fill="#0A1D2F"/>
+-  <rect x="30" y="94" width="741" height="32" fill="#0D2A3D"/>
+-  <g font-family="Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#8AA6BA" text-anchor="middle" dominant-baseline="central">
+-    <text x="66" y="110">序号</text>
+-    <text x="232.5" y="110">频率 / kHz</text>
+-    <text x="442.5" y="110">幅值 / mV</text>
+-    <text x="667.5" y="110">相位/°</text>
+-  </g>
+-  <g id="row0">
+-    <rect x="42" y="142" width="48" height="34" rx="10" fill="#0D3042"/>
+-    <text id="t_tag0" x="66" y="159" font-family="Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#00D0E8">H1</text>
+-    <rect id="x_freq0" x="150" y="142" width="165" height="34" fill="#081725"/>
+-    <rect id="x_amp0" x="360" y="142" width="165" height="34" fill="#081725"/>
+-    <rect id="x_phase0" x="585" y="142" width="165" height="34" fill="#081725"/>
+-  </g>
+-  <path d="M30 184.5H771" stroke="#20445B" stroke-width="1"/>
+-  <g id="row1">
+-    <rect x="42" y="190" width="48" height="34" rx="10" fill="#0D3042"/>
+-    <text id="t_tag1" x="66" y="207" font-family="Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#58E4CE">H2</text>
+-    <rect id="x_freq1" x="150" y="190" width="165" height="34" fill="#081725"/>
+-    <rect id="x_amp1" x="360" y="190" width="165" height="34" fill="#081725"/>
+-    <rect id="x_phase1" x="585" y="190" width="165" height="34" fill="#081725"/>
+-  </g>
+-  <path d="M30 232.5H771" stroke="#20445B" stroke-width="1"/>
+-  <g id="row2">
+-    <rect x="42" y="238" width="48" height="34" rx="10" fill="#0D3042"/>
+-    <text id="t_tag2" x="66" y="255" font-family="Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#FFCB42">H3</text>
+-    <rect id="x_freq2" x="150" y="238" width="165" height="34" fill="#081725"/>
+-    <rect id="x_amp2" x="360" y="238" width="165" height="34" fill="#081725"/>
+-    <rect id="x_phase2" x="585" y="238" width="165" height="34" fill="#081725"/>
+-  </g>
+-  <path d="M30 280.5H771" stroke="#20445B" stroke-width="1"/>
+-  <g id="row3">
+-    <rect x="42" y="286" width="48" height="34" rx="10" fill="#0D3042"/>
+-    <text id="t_tag3" x="66" y="303" font-family="Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#72B7FF">H4</text>
+-    <rect id="x_freq3" x="150" y="286" width="165" height="34" fill="#081725"/>
+-    <rect id="x_amp3" x="360" y="286" width="165" height="34" fill="#081725"/>
+-    <rect id="x_phase3" x="585" y="286" width="165" height="34" fill="#081725"/>
+-  </g>
+-  <path d="M30 328.5H771" stroke="#20445B" stroke-width="1"/>
+-  <g id="row4">
+-    <rect x="42" y="334" width="48" height="34" rx="10" fill="#0D3042"/>
+-    <text id="t_tag4" x="66" y="351" font-family="Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#C3ADFF">H5</text>
+-    <rect id="x_freq4" x="150" y="334" width="165" height="34" fill="#081725"/>
+-    <rect id="x_amp4" x="360" y="334" width="165" height="34" fill="#081725"/>
+-    <rect id="x_phase4" x="585" y="334" width="165" height="34" fill="#081725"/>
+-  </g>
+-</svg>
+diff --git a/docs/progress.md b/docs/progress.md
+index 27637e5..deca575 100644
+--- a/docs/progress.md
++++ b/docs/progress.md
+@@ -1,17 +1,64 @@
+ # 当前进度
+ 
+-- 最新显示调整：未测得谐波的序号留空，实际发送 t_tagN.txt=""；对应频率、幅值和相位仍为 0。源码仅修改 SerialScreen/tjc_usart_hmi.c 的空行分支一行。
+-- 最新固件与记录：EIDE/build/BoardTesting/blank_harmonic_labels_20261204_173039/；修改前备份 docs/backups/blank_harmonic_labels_20261204_173039/。串口模块增量编译、整工程链接及 HEX 校验通过，0 警告，其余 34 个未变对象复用上一轮已验证产物，未烧录。
+-- 已完成用户最新要求：分量页改为五行槽位，基波第一行，最多四个实际测得的谐波按阶次从低到高填入后续行；不再限制为 H1～H5。t_tag0～4 动态显示实际阶次，未使用行标签留空，频率、峰值幅值和相位均为 0。
+-- 用户图片输入为 H1=50 kHz/100 mVpp/0°，H3=150 kHz/60 mVpp/130°，H5=250 kHz/50 mVpp/30°，H9=450 kHz/10 mVpp/60°；H2/H4 不启用。修复后应显示 H1、H3、H5、H9、空白，第四行使用 x_freq3/x_amp3/x_phase3，末行 x_freq4/x_amp4/x_phase4 清零。
+-- 幅值单位说明：串口屏显示峰值 mV，因此上述输入的理想分量幅值应为 50、30、25、5 mV，不能与源设置的 100、60、50、10 mVpp 直接逐项比较。
+-- 已定位并复现第二处问题：FFT_SelectHarmonicComponents 先把基波和候选峰分别吸附到 500 Hz 网格，再判定整数倍关系；取整误差被谐波阶次放大。当前采样率/频率标定系数组合下，50 kHz 基波取整成 50.5 kHz，9 倍参考为 454.5 kHz，H9 独立取整约 452.5 kHz，差 2 kHz 超过原 1 kHz 门限，H9 被排除。现匹配使用未取整的校准频率，门限、频率范围和所有标定系数保持。
+-- 最小和完整测试修复前会丢 H9；使用实际 FFT.c 的修复前完整合成管线仅保留 H1/H3/H5，修复后保留 H1/H3/H5/H9。现有非谐波容差仍有效，越界杂散测试继续被排除。原始峰检测上限与同时拟合上限均为 5，最高谐波阶次仍为 50。
+-- 峰峰值诊断：按用户输入的正弦分量直接合成，理想峰峰值 187.917982 mV、交流有效值 45.000000 mV；去掉 H9 后为 181.923017 mV、44.860896 mV。按图片显示的 H1/H3/H5 幅相重建约为 178.948030 mV、44.221268 mV，与屏幕 178.927 mV、44.215 mV 接近，支持漏 H9 是偏差因素之一。未取得实板 ADC 原始帧，不能据此保证所有误差已消除。
+-- H9 一旦入选，会随其他分量参与联合拟合、重建波形、峰峰值和有效值；本次不增加电压倍率或新标定。照片中的 50 kHz→50.5 kHz 频率差及残余幅相误差仍需当前板卡标定验证。
+-- 上一轮高次谐波修复的源码修改为 FFT/FFT.c（谐波匹配中的两处取整移除）和 SerialScreen/tjc_usart_hmi.c（行选择与清零），外加三份 docs 记录。保留先前未提交的基波归零修改，FFT/FFT.h 本次未改；没有改 GPIO、定时器、DMA、波特率或时钟。
+-- 相位继续为 θn=wrap[0,360)(φn−nφ1)，基波 0.00°；每行相位跟随动态谐波阶次，0°～360°两位小数。every_peak_phase_rad 保留帧初相位供重建，CAL/ACAL 相位仍为原始 rad。当前不需要新增同步参考线。
+-- 最新增量构建使用 ARM Compiler 5.06 update 5，编译/链接与 HEX 校验通过，0 警告。Code=49144、RO-data=131352、RW-data=200、ZI-data=176444；CCM 65536/65536、SRAM1 93976/114688、SRAM2 16384/16384、备份 SRAM 748/4096 字节，无溢出。
+-- 上一轮高次谐波回归验证：3115 项检查、0 失败，包含两种模式、1/2/3/4/5 分量、H9、H16、H49、幅值排序与阶次排序不同、单基波切换清除旧行、相位归零及采样帧起点变化、峰峰值和有效值重建。测试执行实际 FFT.c 和提取的实际串口函数，本机三角函数/RFFT 替代 CMSIS，不代表实板校准或运行速度已验证。
+-- 上一轮高次谐波产物：EIDE/build/BoardTesting/higher_harmonics_20261204_172051/，包括 BoardTesting.hex/.axf/.map、build.log、build_manifest.json、changes.patch、native_tests/before.log（失败复现）、after.log、regression.json 和截图参数分析。修改前备份：docs/backups/higher_harmonics_20261204_172051/。
+-- Git 当前 main，保留 ab9cf81 和此前相位更新等已有工作区内容。本次未提交、未推送、未烧录。下一步为更新实板固件，复核 H1/H3/H5/H9/0 的行数据和峰峰值；原有 HSE 起振、测量标定及最终 HMI 控件覆盖效果待实测事项保留。
++更新：2026-12-06，用户最新要求已执行到交接层面。本次只整理三份Markdown，没有生产代码修改或硬件操作。完整测量与后续设置见[handoff.md](handoff.md)，任务边界见[task.md](task.md)。
++
++## 当前状态
++
++- **相位以外的优化已停止，其他量仅统计实际原始记录。** 旧幅度候选均未应用；示波器幅度核对不再是当前前置条件，不等设备型号答复才恢复相位工作。
++- 最近生产修改：FFT/FFT.h四项常规相位宏改为冻结C111值，已在20:04左右获准应用/编程/校验/复位/读回。此后D116～D125均为同一固件，未再改幅度/频率/检测参数。
++- 当前HEX：`EIDE/build/BoardTesting/phase_window_frozen_C111_20261206_195548/BoardTesting.hex`，SHA256 `7808840fd77b85f2d958a361093042a41deccbf5b037171bfb2f58a068685bfd`。当前源仍D125，40/80kHz、180/36mVpp、0/90°；DC0V、源50Ω、滤波器输入51Ω、原偏置/供电/接线/模式/倍率1.0保持。
++
++## 已验证
++
++- 最新版本35源ARMCC5构建0警告；HEX/Flash范围和5个内存区检查通过，编程及完整读回与新HEX有效字节一致，新map启动状态mode1/2MHz/倍率1.0/ADC错误0，退出调试时CPU运行。
++- SRAM1 93144/114688字节，CCM65536/65536，SRAM2 16384/16384，Backup SRAM748/4096；Flash RO187452/524288。静态最大栈856、预留1024字节，但仍有未知栈信息。
++- 48组合成数值、32真实历史ADC块回放、58组完整FFT回归已通过，7组抗干扰输出相同；这是已完成的主机/构建验证，不冒充未测全频段实板精度。
++- 当前固件11批主测全部352/352个相位窗口有效，352/352条CAL配对且分量完整，mode1/倍率1.0、无削顶/ADC错误；全部非H1最大圆周误差≤1°，发布周期约1.045～1.454秒，各分量频率按打印精度误差0Hz。
++- 主测之外10批源守卫共30PCAL＋40CAL，均成功；本固件落盘合计382PCAL＋392CAL。主测统计使用352条，不把预检或两种流相加冒称更多独立测量。
++
++## 最近代码修改后的批次结论
++
++所有批次均为32窗＋32配对原CAL，详细源设置、逐阶相位/电压最大误差及原文件stem只放handoff第3节，避免三份重复大表。
++
++| 批次 | 相位/响应 | 原始电压统计结论（1mV口径） |
++|---|---|---|
++| D116 弱H1五分量 | 通过；本轮最坏H16 0.867584° | 分量峰值、总Upp、RMS均未超1mV |
++| D117 高频高幅 | 通过 | 总Upp最大2.007690mV；H1峰值最大1.003845mV |
++| D117R 同设置重复 | 通过 | 总Upp最大1.646545mV；其余未超1mV |
++| D118 高频200mV | 通过 | 总Upp最大1.376205mV；其余未超1mV |
++| D119 高频低幅 | 通过 | 各电压项未超1mV |
++| D120 低频高幅 | 通过 | 总Upp最大1.107300mV；其余未超1mV |
++| D121 中频高幅 | 通过 | 各电压项未超1mV |
++| D122 40kHz三分量 | 通过 | 总Upp最大1.773371mV；其余未超1mV |
++| D123 低频低幅 | 通过 | 各电压项未超1mV |
++| D124 中频低幅 | 通过 | 各电压项未超1mV |
++| D125 40kHz双音 | 通过 | 总Upp最大1.474152mV；其余未超1mV |
++
++最近352条中：总Upp＞2mV为1/352（0.2841%）；一条内任一分量峰值＞1mV为1/352（0.2841%）；交流RMS＞1mV为0。逐分量峰值为1/832（0.1202%），超限仅H1，其他谐波峰值无超限。原历史正式3264条对应54/3264、53/3264、0；两种固件/历史口径分开，完整合计见handoff第3.3节。统计＞2mV不是把Upp容差改成2mV；只按原CAL单帧，不用显示平滑或离线候选回算。
++
++## 保留但停止推进的分析
++
++- D113弱H1共同参考误差、D114时间失败、D115旧相位系数失败都已留证；当前相位热路径和四项系数已实测，不重跑全套旧诊断。
++- 冻结幅度模型及当前352条探索性联合目标/直接最大误差候选均没有写入。探索里D117/R合组、D点不充当独立V数据；原C111正式模型没重写。按用户最新要求不继续拟合、构建/应用幅度候选或新增幅度诊断。
++- 旧分散报告、coverage_plan.json及剩余JSON保留原样；其中“等示波器”“继续幅度诊断”“幅相尚未应用/旧固件/旧阈值”等不是当前指令。本次没有为同步旧状态而改其他文件，新交接决定只在三份Markdown。
++
++## 尚未验证与下一步
++
++- 当前D批并未覆盖新固件的H4/H6/H8/H10/H11/H12/H14/H15，全部H2～H16全相位/频幅范围仍未验证。
++- 原固定V001～V012全部未采：12组384相位窗＋384原CAL；不得把当前D批相位通过当独立验收完成。
++- 建议先用4组已训练配置重复补阶次相位回归，128窗＋128CAL，设置和是否执行说明在handoff第4.2节。若用户采用，基础安排合计16组512窗＋512CAL；复测另计，不把建议当已授权或保证固定完成量。
++- 续接先确认是否执行建议回归，逐点等用户确认源设置；无硬件前置变更。相位失败只处理相位；电压/频率错误保留统计，不再作为非相位优化的触发条件。
++- V执行前须按当前HEX记录相位冻结元数据并核对采集器门禁，保留旧规划来源。旧V JSON仍写旧固件、当前回执无coefficients_frozen_for_validation，不能直接运行并绕过检查；工具支持与独立性规则详见handoff第5节。
++- 每个V点32个完整连续窗口，失败原样保留；若用于调参，披露独立性失效并另留最终验收点。其他电压只报告，不能称尚超差的全电压目标通过。
++
++## 本次交接整理及Git状态
++
++- 整理三份旧文档中重复流水和冲突旧状态，保留实板基线、历史排除、测量索引、硬件约束、原未提交工作与剩余计划。本次未创建新交接报告，未修改原始数据/计划JSON/源码/构建产物。
++- 文档验证核对当前11批CSV与元数据/哈希/行数/配对、12个V源设置及未采状态、当前头文件与构建覆盖文件一致；只需文档检查，不为Markdown重新编译或重烧固件。
++- Git为main，远端origin=https://github.com/fwarge/BoardTesting.git。原有Core/Src/main.c、FFT/FFT.c/.h、readme.md、HTML及大量数据/脚本/备份未提交改动保留。本轮不commit/push/pull/reset/restore，不操作相邻2026_G。
++
++## 其他项目进度保留
++
++- 2026-12-05 网页计算器更新已完成：True RMS与AC RMS说明分别换行；频谱按1000:340宽高比自适应高度且最小340px，1600px窗口中约493px高，已核验说明分行、坐标标签及无页面横向溢出。四种阻抗组合统一作用于谐波电压与直流偏置，结果、波形、频谱及复制摘要均采用换算后电压；频率、相位与THD不随阻抗改变。浏览器已验证独立参考数值、全部内置实例、自定义实例保存/改名/刷新恢复/删除和多实例独立控制；1600/1024/375px布局检查通过，图表单位与刻度分离，窄窗口表格内部滚动。仅修改网页与任务记录，固件代码未动。
++
++保留HMI图6 SVG/PNG与既有模式/阻抗控制。本次未重新测网页、HMI全场景或抗干扰全范围，也不改变此前已验证结果。
+diff --git a/docs/task.md b/docs/task.md
+index 4a5e959..f62b3a3 100644
+--- a/docs/task.md
++++ b/docs/task.md
+@@ -1,16 +1,48 @@
+ # 项目任务
+ 
+-- 已修复：谐波阶次匹配使用未吸附到 500 Hz 网格的校准频率，避免基波取整误差随阶次放大而错误排除 H9 等高次谐波；既有频率、幅值、相位标定系数保留。
+-- 已完成：联合拟合分量上限从 3 扩展为 5，可同时测量基波及四个谐波的频率、幅值和正弦初相位，整体峰峰值、真有效值及波形重建覆盖全部入选分量。
+-- 已完成：串口屏分量页五行显示“基波＋最多四个实测谐波”，基波第一行，其余按实际阶次升序排列；例如 H1、H3、H5、H9、空白。t_tag0～4 动态显示阶次，x_freq0～4、x_amp0～4、x_phase0～4 发送各行参数；空余行标签留空，频率/幅值/相位全部清零。频率 kHz、幅值为峰值 mV，三位小数；相位按 θn=wrap[0,360)(φn−nφ1) 换算，基波固定 0.00°，两位小数。
+-- 用户最新确认：基波固定零度，仅测各次谐波相对基波的相位；保持 PC2 单路信号输入，无需新增独立同步参考线。原始每帧初相位 rad 字段保留用于波形重建，界面度数字段改为相对相位。
+-- HMI：五行四列背景图 6 已保存为 docs/image/6_h1_h5_phase.svg 和 .png，列标题“相位/°”。控件配置及实机显示待核验；保留 prints "comp",4 与 prints "retry",5 事件，当前发送接口不变。
+-- 已完成：将 2026_G 的 ADC、FFT、串口屏测量主程序适配到当前 BoardTesting；现按最新要求将测量模式与阻抗匹配状态独立控制。
+-- 测量模式：上电默认常规；运行期间仅由串口屏数据切换。现有 cg 命令选择常规模式（PB7 亮、PB6 灭），kgr 命令选择抗干扰模式（PB6 亮、PB7 灭），均为低电平点亮。
+-- 阻抗状态：上电默认已匹配，PD8 亮。PA0 每次有效按下切换已匹配/未匹配；已匹配倍率 1.0、PD8 亮，未匹配倍率 0.5、PD8 灭。倍率对应关系已由用户明确确认。
+-- 状态独立：串口屏切换模式保留当前阻抗状态与倍率；PA0 切换阻抗状态保留当前测量模式。模式或匹配状态改变时重置 FFT 平均结果。
+-- 硬件：PA0 低电平按下，保留 30 ms 非阻塞消抖，按住不重复、松开不切换。PA0/PC4/PC5 有 10 kΩ 外部上拉及 1 µF 电容，使用 GPIO_NOPULL；三个 LED 低电平点亮。GPIO 与 .ioc 的上电输出为 PB6 高、PB7 低、PD8 低。
+-- 时钟跟随用户 CubeMX 配置：HSE 8 MHz，PLL M/N/P/Q=4/168/2/4；SYSCLK/HCLK 168 MHz，APB1 42 MHz，APB2 84 MHz，TIM8 168 MHz，Q 支路 84 MHz。不要自动改回 Q=7。
+-- 保留 USART1=921600、TIM8 初始 ARR=252−1、ADC DMA 高优先级与 USART2 收发 DMA；源测量主流程未使用 FIR，DDS 初始化保持注释。
+-- 已完成 ARMCC 5 编译、链接及 HEX 校验；实板运行、HSE 起振复核、串口屏与按键验证、换板后的测量标定仍待实测。
+-- 约束：不安装或下载、不修改全局环境、不烧录、不改写 2026_G 源工程。当前目录为 Git 仓库；本次仅修改工作区，未经用户要求不提交、不推送。后续风险操作按用户 AGENTS.md 确认。
++更新：2026-12-06，D125之后。任务状态以本文件为准；实测全表、数据索引和具体续测参数见[handoff.md](handoff.md)，当前验证状态见[progress.md](progress.md)。
++
++## 当前任务边界
++
++- **进行中：只继续常规模式相位校准/验证。相位以外的参数暂不优化，仅统计实际原始串口数据。** 幅度、频率、总Upp、AC-RMS、检测门限、采样/硬件/倍率保持当前值。
++- 不继续旧幅度模型拟合、候选应用、幅度专用补点或示波器幅度核对；此前示波器型号/CSV能力问题撤为非当前待办，不作为阻塞。
++- 相位要求：H1归零、θn=φn−nφ1，32个完整非重叠窗口中最大最短圆周误差≤1°，约1～2秒更新。电压仍按用户≤1mV口径统计；询问Upp＞2mV比例不等于放宽容差，旧JSON中Upp=5mV不覆盖最新要求。
++- 交接内容只维护docs/handoff.md、task.md、progress.md。原始CSV/JSON/JSONL与既有构建/实验资料保留；本次不新建或改写其他报告/计划/源码。
++
++## 已完成
++
++- 已实现常规连续频率输出、相位窗口热路径及缓存联合拟合。最后生产修改为冻结C111的4项常规相位系数，已获同意应用、编程校验/复位/读回。
++- 当前已烧录7808840fd77b85f2d958a361093042a41deccbf5b037171bfb2f58a068685bfd；源码/证据位置见handoff第2节。D116后没有生产代码/幅度系数修改。
++- 当前固件D116～D125含D117R共11批：352个相位窗口＋352条配对CAL，全部相位及响应达本点要求。另10次源守卫30窗＋40CAL，分开计数。电压超差保留统计，不称全范围全部通过。
++- 原17组训练补点已全部采齐；历史正式102组3264条，去重训练98配置3136帧。C096R正确替代C096，不重采C066或把C111当未采。
++- 旧D114时间失败、D115旧相位系数失败及后续相位修正均已处理留证；31.25kHz/H16旧频率网格缺陷已修复，不再列为待修。
++
++## 未完成及下一步
++
++| 事项 | 状态/数量 | 执行边界 |
++|---|---|---|
++| 新固件尚未覆盖阶次的相位回归 | 建议4组，128窗＋128CAL，源设置在handoff第4.2节 | 建议而非已采/已授权执行，先告知用户、逐点确认设置；只查相位 |
++| 原保留V001～V012 | 全部未采，12组384窗＋384CAL | 记录当前相位冻结来源后独立验收，不加入拟合 |
++| 继续相位优化/必要复测 | 仅相位失败时，数量未定 | 已训练/诊断点先处理，改代码/烧录等风险另确认 |
++| 其他电压/频率优化 | **暂不执行** | 原值锁定，只记录实际数据/误差和超差比例 |
++| 抗干扰全范围标定 | 当前不执行，尚未完成 | 不混入常规数据，不改1.337等抗干扰参数 |
++
++若采用4组回归建议，基础安排16组、512窗＋512CAL；只按原固定计划则仍是12组，不把建议当已获批准。必要相位返工另计，不承诺测完这些点就必然全范围达标。当前没有待采的D126参考，尚未让用户设置下一点。
++
++续接先确认用户是否采用4组相位回归建议，逐点说明设置并等ok；当前物理输入仍为D125：H1=40kHz/180mVpp/0°、H2=80kHz/36mVpp/90°，其余关闭。完成回归并记录相位冻结后V001→V012。V脚本的旧固件/冻结门禁须先准备真实来源元数据，不能照搬旧JSON或绕过门禁；详见handoff第5节。
++
++## 长期约束
++
++- 源DC0V，50Ω显示，滤波器输入SMA三通51Ω，PC2原链路、前级偏置旋钮、独立模块供电与共地、常规模式及软件倍率1.0保持。
++- 正式输入H1＋1～4谐波，2～5分量、H2～H16、各分量10～500kHz、合成50～250mVpp；最终源输入网格0.5mVpp/0.5kHz/1°。约5mVpp及以下检测边界不继续测、不为此降门限。
++- CAL 76列用于实际单帧幅频/Upp/AC-RMS，PCAL 52列用于相位窗；不删失败、不用显示均值或候选回算替代原记录，不把V点调到通过后仍称独立验收。
++- 只用已确认设置采集；削顶、ADC错误、模式/倍率异常或输入不符先停下核对。电压超1mV只统计，不自动转向非相位优化。
++- 保持ADC/TIM8/DMA/GPIO、168MHz时钟、USART6/HMI、模式/阻抗独立控制，CCM/SRAM2不新增大数组，不写相邻2026_G。详细硬件规则见handoff第6节。
++- 用户风险规则继续有效：新烧录/复位、接线/供电、安装下载、全局配置、可能影响系统或Git状态的动作先确认。既有不限次数只读ADC抓取不扩展为这些授权。
++- 不安装/下载、不操作GUI、不commit/push/pull/reset/restore。保留用户既有源码、readme.md及HTML未提交修改。
++
++## 其他已完成功能（保留）
++
++- 已完成（2026-12-05）：更新独立网页 harmonic_output_calculator_extreme_presets.html，分离图表单位与纵轴刻度，将“是否保留”改为“是否加入计算”，新增逐行保存实例开关和自定义名称；实例保存整张参数表、直流偏置及阻抗组合。直流偏置上方提供四种信号源/终端阻抗组合，默认50Ω/50Ω，电压倍率依次为1、2、1、0.5。True RMS与AC RMS说明分别换行；频谱按1000:340宽高比自适应高度，最小高度340px。
++
++保留已有五分量联合拟合、H9阶次识别修复、五行HMI标签/相位显示，以及模式和阻抗独立控制，不在当前任务重新实现或顺带优化。HMI图6的SVG/PNG保留在docs/image/。
+diff --git a/harmonic_output_calculator_extreme_presets.html b/harmonic_output_calculator_extreme_presets.html
+index a6767d2..256d89a 100644
+--- a/harmonic_output_calculator_extreme_presets.html
++++ b/harmonic_output_calculator_extreme_presets.html
+@@ -12,11 +12,11 @@
+ }
+ *{box-sizing:border-box}
+ body{margin:0;font-family:Inter,"Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--text)}
+-main{max-width:1220px;margin:24px auto;padding:0 16px 40px}
++main{max-width:1520px;margin:24px auto;padding:0 16px 40px}
+ h1{font-size:28px;margin:0 0 8px}
+ .sub{color:var(--muted);margin-bottom:20px}
+ .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
++.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);min-width:0}
+ .card h2{font-size:18px;margin:0 0 14px}
+ .controls{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
+ .display-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@@ -43,6 +43,8 @@ button{border:0;border-radius:8px;padding:9px 13px;cursor:pointer}
+ .preset-buttons{display:flex;gap:8px;flex-wrap:wrap}
+ .preset-buttons button{background:#eaf0ff;color:#1746a2}
+ .preset-buttons button:hover{filter:brightness(.98)}
++.custom-preset-buttons{margin-top:8px}
++.custom-preset-buttons:empty{display:none}
+ .scan-config{
+   display:grid;
+   grid-template-columns:repeat(2,minmax(0,1fr));
+@@ -83,11 +85,14 @@ button{border:0;border-radius:8px;padding:9px 13px;cursor:pointer}
+ table{width:100%;border-collapse:collapse;min-width:1040px}
+ th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+ th{background:#f8fafc;color:#475467;font-size:13px;position:sticky;top:0}
+-.parameter-table th{text-align:center}
++.parameter-table{min-width:1370px}
++.parameter-table th{text-align:center;white-space:nowrap}
+ .parameter-table tr.excluded-row td{background:#fafafa;color:#98a2b3}
+-.parameter-table tr.excluded-row input,
+-.parameter-table tr.excluded-row select:not(.keep){background:#f2f4f7;color:#98a2b3}
+-.parameter-table .keep{text-align:center;min-width:72px}
++.parameter-table tr.excluded-row input:not(.presetName),
++.parameter-table tr.excluded-row select:not(.keep):not(.savePreset){background:#f2f4f7;color:#98a2b3}
++.parameter-table .keep,.parameter-table .savePreset{text-align:center;min-width:112px}
++.parameter-table .presetName{text-align:left;min-width:170px}
++.parameter-table .del{white-space:nowrap}
+ td:first-child,th:first-child{text-align:center}
+ td input,td select{margin:0;padding:7px 8px;text-align:right;min-width:76px}
+ td .cell-unit{display:grid;grid-template-columns:minmax(80px,1fr) 105px;gap:5px}
+@@ -106,6 +111,7 @@ tr:last-child td{border-bottom:0}
+   font-variant-numeric:tabular-nums
+ }
+ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-radius:10px;background:#fff}
++#spectrum{height:auto;min-height:340px;aspect-ratio:1000/340}
+ .note{font-size:13px;color:var(--muted);line-height:1.65;margin-top:12px}
+ .rms-note{
+   margin-top:10px;
+@@ -147,6 +153,16 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
+     <h2>参数设置 <span class="badge">电压单位已包含 Vpk / Vpp / Vrms</span></h2>
+ 
+     <div class="controls">
++      <label>终端阻抗
++        <select id="termination">
++          <option value="50" selected>信号源50Ω、终端50Ω</option>
++          <option value="high-z">信号源50Ω、终端High Z</option>
++          <option value="high-z-high-z">信号源High Z、终端High Z</option>
++          <option value="high-z-50">信号源High Z、终端50Ω</option>
++        </select>
++        <span class="hint">“信号源”指仪器的负载显示设置；输入电压和直流偏置按仪器显示值填写。以上四种组合的电压倍率依次为 1、2、1、0.5。</span>
++      </label>
++
+       <label>直流偏置
+         <span class="input-unit">
+           <input id="dc" type="number" step="any" value="0">
+@@ -168,8 +184,10 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
+             <th>频率</th>
+             <th>输入电压</th>
+             <th>相位</th>
+-            <th>是否保留</th>
++            <th>是否加入计算</th>
+             <th>操作</th>
++            <th>是否另存为实例</th>
++            <th>实例名称</th>
+           </tr>
+         </thead>
+         <tbody id="rows"></tbody>
+@@ -192,6 +210,7 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
+         <button type="button" data-preset="phase-scan">相位边界扫描</button>
+         <button type="button" data-preset="frequency-scan">频率边界扫描</button>
+       </div>
++      <div id="customPresetButtons" class="preset-buttons custom-preset-buttons"></div>
+ 
+       <div id="phaseScanConfig" class="scan-config" hidden>
+         <label>H3 扫描相位
+@@ -241,7 +260,8 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
+ 
+     <div class="hint">
+       H1 频率可编辑；H2～Hn 频率只读，并自动等于 n × H1 频率。
+-      “是否保留”选“是”时参与全部运算，选“否”时保留参数但不参与波形、有效值、THD和频谱计算。
++      “是否加入计算”选“是”时参与全部运算，选“否”时保留参数但不参与波形、有效值、THD和频谱计算。
++      “是否另存为实例”选“是”时保存当前整张参数表、直流偏置和终端阻抗的快照，选“否”时删除对应实例；修改实例名称会同步更新载入按钮。实例保存在当前浏览器中。
+     </div>
+   </section>
+ 
+@@ -290,8 +310,8 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
+       </div>
+ 
+       <div class="rms-note">
+-        <strong>真有效值 True RMS：</strong>包含直流偏置和全部交流分量；
+-        <strong>交流有效值 AC RMS：</strong>先去除直流偏置，只计算交流分量。
++        <div><strong>真有效值 True RMS：</strong>包含直流偏置和全部交流分量；</div>
++        <div><strong>交流有效值 AC RMS：</strong>先去除直流偏置，只计算交流分量。</div>
+         <div class="equation">True RMS = √(V<sub>DC</sub>² + AC RMS²)。直流偏置为 0 时，两者相等。</div>
+       </div>
+ 
+@@ -391,6 +411,8 @@ svg{display:block;width:100%;height:280px;border:1px solid var(--line);border-ra
+ const NS="http://www.w3.org/2000/svg";
+ const rowsEl=document.getElementById("rows");
+ const resultRows=document.getElementById("resultRows");
++const CUSTOM_PRESETS_KEY="harmonic-output-calculator-custom-presets";
++const customPresets=readCustomPresets();
+ 
+ const FREQ_UNITS={
+   mHz:{factor:1e-3,label:"mHz"},
+@@ -680,10 +702,15 @@ function addRow(
+   keep="yes",
+   rowType="harmonic",
+   rowLabel="",
+-  keepLocked=false
++  keepLocked=false,
++  rowId="",
++  presetName=""
+ ){
+   const tr=document.createElement("tr");
+   tr.dataset.rowType=rowType;
++  tr.dataset.rowId=rowId||crypto.randomUUID();
++  const savedPreset=customPresets.find(preset=>preset.id===tr.dataset.rowId);
++  const name=savedPreset?savedPreset.title:presetName;
+ 
+   if(rowType==="interference"){
+     tr.classList.add("interference-row");
+@@ -726,10 +753,29 @@ function addRow(
+         <option value="no" ${keep==="no"?"selected":""}>${keepLocked?"否（干扰）":"否"}</option>
+       </select>
+     </td>
+-    <td><button class="${rowType!=="interference"&&n===1?"ghost":"danger"} del" ${rowType!=="interference"&&n===1?"disabled":""}>${rowType!=="interference"&&n===1?"固定":"删除"}</button></td>`;
++    <td><button class="${rowType!=="interference"&&n===1?"ghost":"danger"} del" ${rowType!=="interference"&&n===1?"disabled":""}>${rowType!=="interference"&&n===1?"固定":"删除"}</button></td>
++    <td>
++      <select class="savePreset" aria-label="是否另存为实例">
++        <option value="yes" ${savedPreset?"selected":""}>是</option>
++        <option value="no" ${savedPreset?"":"selected"}>否</option>
++      </select>
++    </td>
++    <td><input class="presetName" type="text" value="${esc(name)}" placeholder="自定义实例名称" aria-label="实例名称"></td>`;
+ 
+   rowsEl.appendChild(tr);
+ 
++  tr.querySelector(".savePreset").addEventListener("change",()=>{
++    saveRowPreset(tr);
++  });
++  tr.querySelector(".presetName").addEventListener("input",()=>{
++    const preset=customPresets.find(item=>item.id===tr.dataset.rowId);
++    if(preset){
++      preset.title=getRowPresetName(tr);
++      persistCustomPresets();
++      renderCustomPresets();
++    }
++  });
++
+   tr.querySelector(".del").onclick=()=>{
+     if(
+       tr.dataset.rowType!=="interference" &&
+@@ -872,10 +918,97 @@ const PRESET_LIBRARY={
+   }
+ };
+ 
+-function applyPresetRows(rows){
+-  document.getElementById("dc").value="0";
+-  document.getElementById("dcUnit").value="V";
+-  document.getElementById("dcUnit").dataset.prev="V";
++function readCustomPresets(){
++  try{
++    const presets=JSON.parse(localStorage.getItem(CUSTOM_PRESETS_KEY)||"[]");
++    return Array.isArray(presets)?presets:[];
++  }catch{
++    return [];
++  }
++}
++
++function persistCustomPresets(){
++  try{
++    localStorage.setItem(CUSTOM_PRESETS_KEY,JSON.stringify(customPresets));
++  }catch{
++    document.getElementById("presetDescription").textContent=
++      "浏览器未允许保存本地数据，自定义实例仅在本次页面打开期间有效。";
++  }
++}
++
++function getRowPresetName(tr){
++  return tr.querySelector(".presetName").value.trim()||
++    `自定义实例 H${tr.querySelector(".n").value}`;
++}
++
++function saveRowPreset(tr){
++  const id=tr.dataset.rowId;
++  const index=customPresets.findIndex(preset=>preset.id===id);
++
++  if(tr.querySelector(".savePreset").value==="no"){
++    if(index>=0){
++      customPresets.splice(index,1);
++    }
++  }else{
++    updateAutoFrequencies();
++    tr.querySelector(".presetName").value=getRowPresetName(tr);
++    const preset={
++      id,
++      title:getRowPresetName(tr),
++      dc:document.getElementById("dc").value,
++      dcUnit:document.getElementById("dcUnit").value,
++      termination:document.getElementById("termination").value,
++      rows:[...rowsEl.children].map(row=>({
++        n:Number(row.querySelector(".n").value),
++        frequency:row.querySelector(".f").value,
++        frequencyUnit:row.querySelector(".fUnit").value,
++        amplitude:row.querySelector(".a").value,
++        amplitudeUnit:row.querySelector(".aUnit").value,
++        phase:row.querySelector(".p").value,
++        phaseUnit:row.querySelector(".pUnit").value,
++        keep:row.querySelector(".keep").value,
++        rowType:row.dataset.rowType,
++        rowLabel:row.dataset.rowType==="interference"?row.querySelector(".n").value:"",
++        keepLocked:row.querySelector(".keep").disabled,
++        rowId:row.dataset.rowId,
++        presetName:row.querySelector(".presetName").value
++      }))
++    };
++
++    if(index>=0){
++      customPresets[index]=preset;
++    }else{
++      customPresets.push(preset);
++    }
++  }
++
++  persistCustomPresets();
++  renderCustomPresets();
++}
++
++function renderCustomPresets(){
++  const buttons=document.getElementById("customPresetButtons");
++  buttons.innerHTML="";
++
++  for(const preset of customPresets){
++    const button=document.createElement("button");
++    button.type="button";
++    button.textContent=preset.title;
++    button.addEventListener("click",()=>{
++      hideScanConfigs();
++      applyPresetRows(preset.rows,preset.dc,preset.dcUnit,preset.termination||"50");
++      document.getElementById("presetDescription").textContent=
++        `${preset.title}：已载入保存时的整张参数表、直流偏置和终端阻抗。`;
++    });
++    buttons.appendChild(button);
++  }
++}
++
++function applyPresetRows(rows,dc="0",dcUnit="V",termination=document.getElementById("termination").value){
++  document.getElementById("termination").value=termination;
++  document.getElementById("dc").value=dc;
++  document.getElementById("dcUnit").value=dcUnit;
++  document.getElementById("dcUnit").dataset.prev=dcUnit;
+   rowsEl.innerHTML="";
+ 
+   for(const row of rows){
+@@ -888,9 +1021,11 @@ function applyPresetRows(rows){
+       row.phase,
+       row.phaseUnit,
+       row.keep,
+-      "harmonic",
+-      "",
+-      false
++      row.rowType||"harmonic",
++      row.rowLabel||"",
++      row.keepLocked||false,
++      row.rowId||"",
++      row.presetName||""
+     );
+   }
+ 
+@@ -957,15 +1092,21 @@ function loadPreset(presetId){
+   document.getElementById("presetDescription").textContent=
+     `${preset.title}：${preset.description}`;
+ }
++function getTerminationFactor(){
++  const termination=document.getElementById("termination").value;
++  return termination==="high-z"?2:termination==="high-z-50"?0.5:1;
++}
++
+ function getDc(){
+   const value=Number(document.getElementById("dc").value);
+   const unit=VOLT_UNITS[document.getElementById("dcUnit").value];
+ 
+-  return Number.isFinite(value)?value*unit.factor:0;
++  return Number.isFinite(value)?value*unit.factor*getTerminationFactor():0;
+ }
+ 
+ function getHarmonics(){
+   const f1=getH1Frequency();
++  const terminationFactor=getTerminationFactor();
+   const list=[];
+ 
+   for(const tr of rowsEl.children){
+@@ -991,7 +1132,7 @@ function getHarmonics(){
+     list.push({
+       n,
+       frequency:n*f1,
+-      peak:Math.abs(amplitudeValue)*amplitudeUnit.factorToPeak,
++      peak:Math.abs(amplitudeValue)*amplitudeUnit.factorToPeak*terminationFactor,
+       phaseRad:phaseInput*phaseUnit.factor
+     });
+   }
+@@ -1097,7 +1238,7 @@ function drawWave(values,min,max,voltUnitKey,periods){
+   svg.innerHTML="";
+ 
+   const unit=VOLT_UNITS[voltUnitKey];
+-  const W=800,H=280,L=64,R=14,T=16,B=32;
++  const W=800,H=280,L=96,R=24,T=44,B=32;
+   const pw=W-L-R;
+   const ph=H-T-B;
+   const span=max-min||unit.factor;
+@@ -1124,7 +1265,7 @@ function drawWave(values,min,max,voltUnitKey,periods){
+     );
+   }
+ 
+-  text(svg,8,14,unit.label,{"font-size":"11",fill:"#667085"});
++  text(svg,L,20,unit.label,{"font-size":"12",fill:"#667085"});
+ 
+   if(min<=0&&max>=0){
+     const y0=T+(max/span)*ph;
+@@ -1155,7 +1296,7 @@ function drawSpectrum(harmonics,spectrumVoltUnitKey,axisConfig){
+ 
+   const voltUnit=VOLT_UNITS[spectrumVoltUnitKey];
+   const axisUnit=axisConfig.unit;
+-  const W=1000,H=340,L=78,R=30,T=28,B=68;
++  const W=1000,H=340,L=96,R=30,T=44,B=68;
+   const pw=W-L-R;
+   const ph=H-T-B;
+ 
+@@ -1213,8 +1354,8 @@ function drawSpectrum(harmonics,spectrumVoltUnitKey,axisConfig){
+     );
+   }
+ 
+-  text(svg,10,17,voltUnit.label,{
+-    "font-size":"11",
++  text(svg,L,20,voltUnit.label,{
++    "font-size":"12",
+     fill:"#667085"
+   });
+ 
+@@ -1430,6 +1571,7 @@ function calculate(){
+   drawSpectrum(harmonics,spectrumVoltUnitKey,spectrumAxisConfig);
+ 
+   window.lastSummary=[
++    `终端阻抗: ${document.getElementById("termination").selectedOptions[0].textContent}（输入按信号源显示值，电压倍率 ${getTerminationFactor()}）`,
+     `一次谐波频率: ${Number.isFinite(f1)?quantity(f1,freqUnitKey,FREQ_UNITS):"—"}`,
+     `直流偏置: ${quantity(dc,voltUnitKey,VOLT_UNITS)}`,
+     `最大值: ${quantity(sampled.max,voltUnitKey,VOLT_UNITS)}`,
+@@ -1507,6 +1649,7 @@ document.getElementById("copy").onclick=async()=>{
+ };
+ 
+ document.getElementById("dc").addEventListener("input",calculate);
++document.getElementById("termination").addEventListener("change",calculate);
+ document.getElementById("displayVoltUnit").addEventListener("change",calculate);
+ document.getElementById("displayFreqUnit").addEventListener("change",calculate);
+ document.getElementById("displayPhaseUnit").addEventListener("change",calculate);
+@@ -1535,6 +1678,7 @@ dcUnit.addEventListener("change",()=>{
+ 
+ refreshSpectrumXAxisUnits();
+ updateWavePeriodControl();
++renderCustomPresets();
+ loadPreset("normal");
+ </script>
+ </body>
+diff --git a/readme.md b/readme.md
+index 393aa33..8cadae4 100644
+--- a/readme.md
++++ b/readme.md
+@@ -1,15 +1,15 @@
+ ## 测量指标对比
+ | 测量参数/实现功能 | 电赛指标要求 | 课设指标要求 |
+ | --- | --- | --- |
+-| 输入信号谐波范围 | 由基波分量与 1 个或者 2 个谐波分量组合而
+-成的周期信号 |  |
+-| 输入信号峰峰值范围 | 50mVpp~250mVpp |  |
+-| 输入信号频率成分范围 | 10kHz~500kHz | 
+-| 输入信号峰峰值 | 误差的绝对值≤5mv |  |
+-| 输入信号真有效值 | 误差的绝对值≤5mv |  |
+-| 输入信号各次谐波幅值 | 误差的绝对值≤5mv |  |
+-| 输入信号各次谐波相位 | 0° | 0~180° |
+-| 输入信号基频值 | 误差的绝对值≤1kHz |  |
+-| 输入信号波形图 | 1个或3个完整周期 |  |
++| 输入信号谐波范围 | 由基波分量与 2 个及以内的谐波分量组合而成的周期信号 | 由基波分量与 4 个及以内的谐波分量组合而
++成的周期信号 |
++| 输入信号峰峰值范围 | 50mVpp~250mVpp | 50mVpp~250mVpp |
++| 输入信号频率成分范围 | 10kHz~500kHz | 10kHz~500kHz |
++| 输入信号峰峰值 | 误差的绝对值≤5mv | 误差的绝对值≤5mv |
++| 输入信号真有效值 | 误差的绝对值≤5mv | 误差的绝对值≤1mv |
++| 输入信号各次谐波幅值 | 误差的绝对值≤5mv | 误差的绝对值≤1mv |
++| 输入信号各次谐波相位 | 无要求(默认0°) | 0~360°<br>误差的绝对值 |
++| 输入信号基频值 | 误差的绝对值≤1kHz | 误差的绝对值≤0.5kHz |
++| 输入信号波形图 | 1个或3个完整周期 | 1个或3个完整周期 |
+ | 输入信号频谱图 |  |  |
+-| 抑制单频干扰 | 干扰频率≥1MHz |  |
++| 抑制单频干扰 | 干扰频率≥1MHz | 干扰频率≥600kHz |

@@ -1,0 +1,8 @@
+{
+  "before_fft_sha256": "7d9bbadc0e2b23fe722e80f1b732f51814bbe6fba128c890edc65fa23cf78ba3",
+  "candidate_fft_sha256": "5044a0ed2bd286e0f2c0d9702c3cc8a5eb9dfb677414660d111ecb38941ec619",
+  "onboard_hex_sha256": "9d26864ec5e6fcb3678f1e77752db3ad639def9c3cba396af70e56972db4a4c8",
+  "change": "只改投影遍历顺序；计算公式/累加顺序/归一化/质量门/计时/协议不变",
+  "flashing_approved": false,
+  "flash_written": false
+}

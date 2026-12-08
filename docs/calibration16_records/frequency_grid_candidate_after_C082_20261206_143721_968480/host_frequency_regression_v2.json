@@ -1,0 +1,4866 @@
+{
+  "source_fft_c_sha256": "11b8ab00bb0e83ded8f654c409c479e1ad70e5842f38325506e3373140c7b5ce",
+  "candidate_source_sha256": "7b7d7cd46b3811da3e2defe9dd36197d3418da9bf4bb6c0c0ec0a6e08ac69044",
+  "candidate_source": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\frequency_grid_candidate_after_C082_20261206_143721_968480\\FFT_frequency_candidate_v2.c",
+  "patch": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\frequency_grid_candidate_after_C082_20261206_143721_968480\\conventional_frequency_output_v2.patch",
+  "compile_results": {
+    "before": {
+      "command": [
+        "E:\\mingw64\\bin\\gcc.exe",
+        "-B",
+        "E:/mingw64/bin/",
+        "-std=c99",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-I",
+        "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\frequency_initial_20261204_232640\\native_tests",
+        "-I",
+        "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\FFT",
+        "-DGRID_SOURCE=\"D:/desktop/STM32/HAL/STM32F407VET6/BoardTesting/FFT/FFT.c\"",
+        "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\frequency_grid_candidate_after_C082_20261206_143721_968480\\frequency_output_host_probe.c",
+        "-lm",
+        "-o",
+        "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\frequency_grid_candidate_after_C082_20261206_143721_968480\\before.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "executable": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\frequency_grid_candidate_after_C082_20261206_143721_968480\\before.exe"
+    },
+    "candidate": {
+      "command": [
+        "E:\\mingw64\\bin\\gcc.exe",
+        "-B",
+        "E:/mingw64/bin/",
+        "-std=c99",
+        "-O2",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-I",
+        "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\frequency_initial_20261204_232640\\native_tests",
+        "-I",
+        "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\FFT",
+        "-DGRID_SOURCE=\"D:/desktop/STM32/HAL/STM32F407VET6/BoardTesting/docs/calibration16_records/frequency_grid_candidate_after_C082_20261206_143721_968480/FFT_frequency_candidate_v2.c\"",
+        "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\frequency_grid_candidate_after_C082_20261206_143721_968480\\frequency_output_host_probe.c",
+        "-lm",
+        "-o",
+        "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\frequency_grid_candidate_after_C082_20261206_143721_968480\\candidate_v2.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "executable": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\frequency_grid_candidate_after_C082_20261206_143721_968480\\candidate_v2.exe"
+    }
+  },
+  "cases": [
+    {
+      "name": "grid10k_H2",
+      "fundamental_reference_hz": 10000,
+      "source_components_peak_mv": [
+        [
+          1,
+          25,
+          0
+        ],
+        [
+          2,
+          5,
+          90
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 9999.24804688,
+          "fundamental_output_hz": 10000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10000,
+              "amplitude_frame_peak_mv": 25.0998363495,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 5.03017044067,
+              "phase_frame_deg": 88.9682388306
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 9999.24804688,
+          "fundamental_output_hz": 10000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10000,
+              "amplitude_frame_peak_mv": 25.0998363495,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 5.03017044067,
+              "phase_frame_deg": 88.9682388306
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "grid10k_H2",
+      "fundamental_reference_hz": 10000,
+      "source_components_peak_mv": [
+        [
+          1,
+          25,
+          0
+        ],
+        [
+          2,
+          5,
+          90
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 9999.24804688,
+          "fundamental_output_hz": 10000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10000,
+              "amplitude_frame_peak_mv": 25.0998039246,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 5.03016376495,
+              "phase_frame_deg": 88.9682312012
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 9999.24804688,
+          "fundamental_output_hz": 10000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10000,
+              "amplitude_frame_peak_mv": 25.0998039246,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 5.03016376495,
+              "phase_frame_deg": 88.9682312012
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "grid10k_H2",
+      "fundamental_reference_hz": 10000,
+      "source_components_peak_mv": [
+        [
+          1,
+          25,
+          0
+        ],
+        [
+          2,
+          5,
+          90
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 9999.24804688,
+          "fundamental_output_hz": 10000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10000,
+              "amplitude_frame_peak_mv": 25.0998268127,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 5.03016281128,
+              "phase_frame_deg": 88.968170166
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 9999.24804688,
+          "fundamental_output_hz": 10000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10000,
+              "amplitude_frame_peak_mv": 25.0998268127,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 5.03016281128,
+              "phase_frame_deg": 88.968170166
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "grid20k_five",
+      "fundamental_reference_hz": 20000,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          2,
+          15,
+          45
+        ],
+        [
+          5,
+          15,
+          135
+        ],
+        [
+          9,
+          15,
+          225
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 19998.4960938,
+          "fundamental_output_hz": 20000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 40.2364234924,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 320000,
+              "amplitude_frame_peak_mv": 15.6067371368,
+              "phase_frame_deg": 307.829345703
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 180000,
+              "amplitude_frame_peak_mv": 15.4159812927,
+              "phase_frame_deg": 219.378494263
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 100000,
+              "amplitude_frame_peak_mv": 15.2823410034,
+              "phase_frame_deg": 131.708587646
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 15.1453371048,
+              "phase_frame_deg": 44.0526809692
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 19998.4960938,
+          "fundamental_output_hz": 20000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 40.2364234924,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 320000,
+              "amplitude_frame_peak_mv": 15.6067371368,
+              "phase_frame_deg": 307.829345703
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 180000,
+              "amplitude_frame_peak_mv": 15.4159812927,
+              "phase_frame_deg": 219.378494263
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 100000,
+              "amplitude_frame_peak_mv": 15.2823410034,
+              "phase_frame_deg": 131.708587646
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 15.1453371048,
+              "phase_frame_deg": 44.0526809692
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "grid20k_five",
+      "fundamental_reference_hz": 20000,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          2,
+          15,
+          45
+        ],
+        [
+          5,
+          15,
+          135
+        ],
+        [
+          9,
+          15,
+          225
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 19998.4960938,
+          "fundamental_output_hz": 20000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 40.2365112305,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 320000,
+              "amplitude_frame_peak_mv": 15.6067304611,
+              "phase_frame_deg": 307.829956055
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 180000,
+              "amplitude_frame_peak_mv": 15.4159555435,
+              "phase_frame_deg": 219.378845215
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 100000,
+              "amplitude_frame_peak_mv": 15.2823619843,
+              "phase_frame_deg": 131.70880127
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 15.1453323364,
+              "phase_frame_deg": 44.0527954102
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 19998.4960938,
+          "fundamental_output_hz": 20000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 40.2365112305,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 320000,
+              "amplitude_frame_peak_mv": 15.6067304611,
+              "phase_frame_deg": 307.829956055
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 180000,
+              "amplitude_frame_peak_mv": 15.4159555435,
+              "phase_frame_deg": 219.378845215
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 100000,
+              "amplitude_frame_peak_mv": 15.2823619843,
+              "phase_frame_deg": 131.70880127
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 15.1453323364,
+              "phase_frame_deg": 44.0527954102
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "grid20k_five",
+      "fundamental_reference_hz": 20000,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          2,
+          15,
+          45
+        ],
+        [
+          5,
+          15,
+          135
+        ],
+        [
+          9,
+          15,
+          225
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 19998.4960938,
+          "fundamental_output_hz": 20000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 40.2364997864,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 320000,
+              "amplitude_frame_peak_mv": 15.6067619324,
+              "phase_frame_deg": 307.830200195
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 180000,
+              "amplitude_frame_peak_mv": 15.4159698486,
+              "phase_frame_deg": 219.37890625
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 100000,
+              "amplitude_frame_peak_mv": 15.2823753357,
+              "phase_frame_deg": 131.708831787
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 15.1453256607,
+              "phase_frame_deg": 44.0528068542
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 19998.4960938,
+          "fundamental_output_hz": 20000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 40.2364997864,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 320000,
+              "amplitude_frame_peak_mv": 15.6067619324,
+              "phase_frame_deg": 307.830200195
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 180000,
+              "amplitude_frame_peak_mv": 15.4159698486,
+              "phase_frame_deg": 219.37890625
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 100000,
+              "amplitude_frame_peak_mv": 15.2823753357,
+              "phase_frame_deg": 131.708831787
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 15.1453256607,
+              "phase_frame_deg": 44.0528068542
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "C082_like",
+      "fundamental_reference_hz": 30000,
+      "source_components_peak_mv": [
+        [
+          1,
+          10,
+          0
+        ],
+        [
+          2,
+          20,
+          45
+        ],
+        [
+          5,
+          15,
+          135
+        ],
+        [
+          9,
+          15,
+          225
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 29997.7441406,
+          "fundamental_output_hz": 30000,
+          "components": [
+            {
+              "order": 2,
+              "frequency_output_hz": 60000,
+              "amplitude_frame_peak_mv": 20.259469986,
+              "phase_frame_deg": 44.1704483032
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 15.951461792,
+              "phase_frame_deg": 325.331695557
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 270000,
+              "amplitude_frame_peak_mv": 15.5367565155,
+              "phase_frame_deg": 222.208724976
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 150000,
+              "amplitude_frame_peak_mv": 15.3707342148,
+              "phase_frame_deg": 132.595397949
+            },
+            {
+              "order": 1,
+              "frequency_output_hz": 30000,
+              "amplitude_frame_peak_mv": 10.079158783,
+              "phase_frame_deg": 0
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 29997.7441406,
+          "fundamental_output_hz": 30000,
+          "components": [
+            {
+              "order": 2,
+              "frequency_output_hz": 60000,
+              "amplitude_frame_peak_mv": 20.259469986,
+              "phase_frame_deg": 44.1704483032
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 15.951461792,
+              "phase_frame_deg": 325.331695557
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 270000,
+              "amplitude_frame_peak_mv": 15.5367565155,
+              "phase_frame_deg": 222.208724976
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 150000,
+              "amplitude_frame_peak_mv": 15.3707342148,
+              "phase_frame_deg": 132.595397949
+            },
+            {
+              "order": 1,
+              "frequency_output_hz": 30000,
+              "amplitude_frame_peak_mv": 10.079158783,
+              "phase_frame_deg": 0
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "C082_like",
+      "fundamental_reference_hz": 30000,
+      "source_components_peak_mv": [
+        [
+          1,
+          10,
+          0
+        ],
+        [
+          2,
+          20,
+          45
+        ],
+        [
+          5,
+          15,
+          135
+        ],
+        [
+          9,
+          15,
+          225
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 29997.7441406,
+          "fundamental_output_hz": 30000,
+          "components": [
+            {
+              "order": 2,
+              "frequency_output_hz": 60000,
+              "amplitude_frame_peak_mv": 20.259469986,
+              "phase_frame_deg": 44.1705322266
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 15.9515037537,
+              "phase_frame_deg": 325.332275391
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 270000,
+              "amplitude_frame_peak_mv": 15.5367593765,
+              "phase_frame_deg": 222.20904541
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 150000,
+              "amplitude_frame_peak_mv": 15.3706617355,
+              "phase_frame_deg": 132.59552002
+            },
+            {
+              "order": 1,
+              "frequency_output_hz": 30000,
+              "amplitude_frame_peak_mv": 10.0791969299,
+              "phase_frame_deg": 0
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 29997.7441406,
+          "fundamental_output_hz": 30000,
+          "components": [
+            {
+              "order": 2,
+              "frequency_output_hz": 60000,
+              "amplitude_frame_peak_mv": 20.259469986,
+              "phase_frame_deg": 44.1705322266
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 15.9515037537,
+              "phase_frame_deg": 325.332275391
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 270000,
+              "amplitude_frame_peak_mv": 15.5367593765,
+              "phase_frame_deg": 222.20904541
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 150000,
+              "amplitude_frame_peak_mv": 15.3706617355,
+              "phase_frame_deg": 132.59552002
+            },
+            {
+              "order": 1,
+              "frequency_output_hz": 30000,
+              "amplitude_frame_peak_mv": 10.0791969299,
+              "phase_frame_deg": 0
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "C082_like",
+      "fundamental_reference_hz": 30000,
+      "source_components_peak_mv": [
+        [
+          1,
+          10,
+          0
+        ],
+        [
+          2,
+          20,
+          45
+        ],
+        [
+          5,
+          15,
+          135
+        ],
+        [
+          9,
+          15,
+          225
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 29997.7441406,
+          "fundamental_output_hz": 30000,
+          "components": [
+            {
+              "order": 2,
+              "frequency_output_hz": 60000,
+              "amplitude_frame_peak_mv": 20.2594661713,
+              "phase_frame_deg": 44.1705513
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 15.9514913559,
+              "phase_frame_deg": 325.332397461
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 270000,
+              "amplitude_frame_peak_mv": 15.5367574692,
+              "phase_frame_deg": 222.209228516
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 150000,
+              "amplitude_frame_peak_mv": 15.3706560135,
+              "phase_frame_deg": 132.595611572
+            },
+            {
+              "order": 1,
+              "frequency_output_hz": 30000,
+              "amplitude_frame_peak_mv": 10.0791940689,
+              "phase_frame_deg": 0
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 29997.7441406,
+          "fundamental_output_hz": 30000,
+          "components": [
+            {
+              "order": 2,
+              "frequency_output_hz": 60000,
+              "amplitude_frame_peak_mv": 20.2594661713,
+              "phase_frame_deg": 44.1705513
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 15.9514913559,
+              "phase_frame_deg": 325.332397461
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 270000,
+              "amplitude_frame_peak_mv": 15.5367574692,
+              "phase_frame_deg": 222.209228516
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 150000,
+              "amplitude_frame_peak_mv": 15.3706560135,
+              "phase_frame_deg": 132.595611572
+            },
+            {
+              "order": 1,
+              "frequency_output_hz": 30000,
+              "amplitude_frame_peak_mv": 10.0791940689,
+              "phase_frame_deg": 0
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "grid40k_three",
+      "fundamental_reference_hz": 40000,
+      "source_components_peak_mv": [
+        [
+          1,
+          90,
+          0
+        ],
+        [
+          3,
+          20,
+          135
+        ],
+        [
+          7,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 3,
+          "mode": 1,
+          "raw_fundamental_hz": 39996.9921875,
+          "fundamental_output_hz": 40000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 90.8478240967,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 3,
+              "frequency_output_hz": 120000,
+              "amplitude_frame_peak_mv": 20.4235172272,
+              "phase_frame_deg": 133.894500732
+            },
+            {
+              "order": 7,
+              "frequency_output_hz": 280000,
+              "amplitude_frame_peak_mv": 15.5501890182,
+              "phase_frame_deg": 314.392822266
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 3,
+          "mode": 1,
+          "raw_fundamental_hz": 39996.9921875,
+          "fundamental_output_hz": 40000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 90.8478240967,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 3,
+              "frequency_output_hz": 120000,
+              "amplitude_frame_peak_mv": 20.4235172272,
+              "phase_frame_deg": 133.894500732
+            },
+            {
+              "order": 7,
+              "frequency_output_hz": 280000,
+              "amplitude_frame_peak_mv": 15.5501890182,
+              "phase_frame_deg": 314.392822266
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "grid40k_three",
+      "fundamental_reference_hz": 40000,
+      "source_components_peak_mv": [
+        [
+          1,
+          90,
+          0
+        ],
+        [
+          3,
+          20,
+          135
+        ],
+        [
+          7,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 3,
+          "mode": 1,
+          "raw_fundamental_hz": 39996.9921875,
+          "fundamental_output_hz": 40000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 90.8478317261,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 3,
+              "frequency_output_hz": 120000,
+              "amplitude_frame_peak_mv": 20.4235420227,
+              "phase_frame_deg": 133.894485474
+            },
+            {
+              "order": 7,
+              "frequency_output_hz": 280000,
+              "amplitude_frame_peak_mv": 15.5501785278,
+              "phase_frame_deg": 314.392822266
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 3,
+          "mode": 1,
+          "raw_fundamental_hz": 39996.9921875,
+          "fundamental_output_hz": 40000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 90.8478317261,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 3,
+              "frequency_output_hz": 120000,
+              "amplitude_frame_peak_mv": 20.4235420227,
+              "phase_frame_deg": 133.894485474
+            },
+            {
+              "order": 7,
+              "frequency_output_hz": 280000,
+              "amplitude_frame_peak_mv": 15.5501785278,
+              "phase_frame_deg": 314.392822266
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "grid40k_three",
+      "fundamental_reference_hz": 40000,
+      "source_components_peak_mv": [
+        [
+          1,
+          90,
+          0
+        ],
+        [
+          3,
+          20,
+          135
+        ],
+        [
+          7,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 3,
+          "mode": 1,
+          "raw_fundamental_hz": 39996.9921875,
+          "fundamental_output_hz": 40000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 90.8478393555,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 3,
+              "frequency_output_hz": 120000,
+              "amplitude_frame_peak_mv": 20.423494339,
+              "phase_frame_deg": 133.894454956
+            },
+            {
+              "order": 7,
+              "frequency_output_hz": 280000,
+              "amplitude_frame_peak_mv": 15.5501832962,
+              "phase_frame_deg": 314.39276123
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 3,
+          "mode": 1,
+          "raw_fundamental_hz": 39996.9921875,
+          "fundamental_output_hz": 40000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 90.8478393555,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 3,
+              "frequency_output_hz": 120000,
+              "amplitude_frame_peak_mv": 20.423494339,
+              "phase_frame_deg": 133.894454956
+            },
+            {
+              "order": 7,
+              "frequency_output_hz": 280000,
+              "amplitude_frame_peak_mv": 15.5501832962,
+              "phase_frame_deg": 314.39276123
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "grid250k_H2",
+      "fundamental_reference_hz": 250000,
+      "source_components_peak_mv": [
+        [
+          1,
+          50,
+          0
+        ],
+        [
+          2,
+          20,
+          90
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 249981.203125,
+          "fundamental_output_hz": 250000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 250000,
+              "amplitude_frame_peak_mv": 51.5378990173,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 21.3256225586,
+              "phase_frame_deg": 109.402252197
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 249981.203125,
+          "fundamental_output_hz": 250000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 250000,
+              "amplitude_frame_peak_mv": 51.5378990173,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 21.3256225586,
+              "phase_frame_deg": 109.402252197
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "grid250k_H2",
+      "fundamental_reference_hz": 250000,
+      "source_components_peak_mv": [
+        [
+          1,
+          50,
+          0
+        ],
+        [
+          2,
+          20,
+          90
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 249981.203125,
+          "fundamental_output_hz": 250000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 250000,
+              "amplitude_frame_peak_mv": 51.5379295349,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 21.3256130219,
+              "phase_frame_deg": 109.40234375
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 249981.203125,
+          "fundamental_output_hz": 250000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 250000,
+              "amplitude_frame_peak_mv": 51.5379295349,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 21.3256130219,
+              "phase_frame_deg": 109.40234375
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "grid250k_H2",
+      "fundamental_reference_hz": 250000,
+      "source_components_peak_mv": [
+        [
+          1,
+          50,
+          0
+        ],
+        [
+          2,
+          20,
+          90
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 249981.203125,
+          "fundamental_output_hz": 250000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 250000,
+              "amplitude_frame_peak_mv": 51.537979126,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 21.3256206512,
+              "phase_frame_deg": 109.402305603
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 249981.203125,
+          "fundamental_output_hz": 250000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 250000,
+              "amplitude_frame_peak_mv": 51.537979126,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 21.3256206512,
+              "phase_frame_deg": 109.402305603
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "endpoint31250_low",
+      "fundamental_reference_hz": 31250,
+      "source_components_peak_mv": [
+        [
+          1,
+          22,
+          0
+        ],
+        [
+          16,
+          3.5,
+          359
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 22.1787166595,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 3.7489926815,
+              "phase_frame_deg": 13.1821546555
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31250,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31250,
+              "amplitude_frame_peak_mv": 22.1777153015,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 3.7489926815,
+              "phase_frame_deg": 13.2189970016
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "endpoint31250_low",
+      "fundamental_reference_hz": 31250,
+      "source_components_peak_mv": [
+        [
+          1,
+          22,
+          0
+        ],
+        [
+          16,
+          3.5,
+          359
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 22.1787986755,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 3.74898838997,
+              "phase_frame_deg": 13.1832275391
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31250,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31250,
+              "amplitude_frame_peak_mv": 22.1777954102,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 3.74898838997,
+              "phase_frame_deg": 13.2199707031
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "endpoint31250_low",
+      "fundamental_reference_hz": 31250,
+      "source_components_peak_mv": [
+        [
+          1,
+          22,
+          0
+        ],
+        [
+          16,
+          3.5,
+          359
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 22.1787490845,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 3.74899697304,
+              "phase_frame_deg": 13.1827392578
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31250,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31250,
+              "amplitude_frame_peak_mv": 22.1777477264,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 3.74899697304,
+              "phase_frame_deg": 13.2196044922
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "endpoint31250_high",
+      "fundamental_reference_hz": 31250,
+      "source_components_peak_mv": [
+        [
+          1,
+          110,
+          0
+        ],
+        [
+          16,
+          15,
+          359
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 110.875640869,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 16.0162830353,
+              "phase_frame_deg": 13.1819505692
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31250,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31250,
+              "amplitude_frame_peak_mv": 110.870796204,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 16.0162830353,
+              "phase_frame_deg": 13.2187919617
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "endpoint31250_high",
+      "fundamental_reference_hz": 31250,
+      "source_components_peak_mv": [
+        [
+          1,
+          110,
+          0
+        ],
+        [
+          16,
+          15,
+          359
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 110.87587738,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 16.0163078308,
+              "phase_frame_deg": 13.1828613281
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31250,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31250,
+              "amplitude_frame_peak_mv": 110.871040344,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 16.0163078308,
+              "phase_frame_deg": 13.2197265625
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "endpoint31250_high",
+      "fundamental_reference_hz": 31250,
+      "source_components_peak_mv": [
+        [
+          1,
+          110,
+          0
+        ],
+        [
+          16,
+          15,
+          359
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 110.876022339,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 16.0162773132,
+              "phase_frame_deg": 13.1827392578
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31250,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31250,
+              "amplitude_frame_peak_mv": 110.871185303,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 16.0162773132,
+              "phase_frame_deg": 13.2196044922
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "nongrid31750_H15",
+      "fundamental_reference_hz": 31750,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          15,
+          15,
+          135
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31748.5566406,
+          "fundamental_output_hz": 32000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 32000,
+              "amplitude_frame_peak_mv": 40.3247718811,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 15,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 15.9295358658,
+              "phase_frame_deg": 146.262771606
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 3750
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31748.5566406,
+          "fundamental_output_hz": 31750.9453125,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31750.9453125,
+              "amplitude_frame_peak_mv": 40.3230018616,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 15,
+              "frequency_output_hz": 476264.1875,
+              "amplitude_frame_peak_mv": 15.9181213379,
+              "phase_frame_deg": 145.594955444
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 14.1875
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "nongrid31750_H15",
+      "fundamental_reference_hz": 31750,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          15,
+          15,
+          135
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31748.5566406,
+          "fundamental_output_hz": 32000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 32000,
+              "amplitude_frame_peak_mv": 40.3233833313,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 15,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 15.9293670654,
+              "phase_frame_deg": 146.267822266
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 3750
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31748.5566406,
+          "fundamental_output_hz": 31750.9453125,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31750.9453125,
+              "amplitude_frame_peak_mv": 40.3216133118,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 15,
+              "frequency_output_hz": 476264.1875,
+              "amplitude_frame_peak_mv": 15.9179553986,
+              "phase_frame_deg": 145.599853516
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 14.1875
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "nongrid31750_H15",
+      "fundamental_reference_hz": 31750,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          15,
+          15,
+          135
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31748.5566406,
+          "fundamental_output_hz": 32000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 32000,
+              "amplitude_frame_peak_mv": 40.3238258362,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 15,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 15.9294214249,
+              "phase_frame_deg": 146.268432617
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 3750
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31748.5566406,
+          "fundamental_output_hz": 31750.9453125,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31750.9453125,
+              "amplitude_frame_peak_mv": 40.3220558167,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 15,
+              "frequency_output_hz": 476264.1875,
+              "amplitude_frame_peak_mv": 15.918006897,
+              "phase_frame_deg": 145.600463867
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 14.1875
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "nongrid249750_H2",
+      "fundamental_reference_hz": 249750,
+      "source_components_peak_mv": [
+        [
+          1,
+          50,
+          0
+        ],
+        [
+          2,
+          20,
+          90
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 249745.40625,
+          "fundamental_output_hz": 250000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 250000,
+              "amplitude_frame_peak_mv": 51.4679603577,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 21.2077140808,
+              "phase_frame_deg": 109.395797729
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 500
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 249745.40625,
+          "fundamental_output_hz": 249764.1875,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 249764.1875,
+              "amplitude_frame_peak_mv": 51.46717453,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 499528.375,
+              "amplitude_frame_peak_mv": 21.2056350708,
+              "phase_frame_deg": 109.31439209
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 28.375
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "nongrid249750_H2",
+      "fundamental_reference_hz": 249750,
+      "source_components_peak_mv": [
+        [
+          1,
+          50,
+          0
+        ],
+        [
+          2,
+          20,
+          90
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 249745.40625,
+          "fundamental_output_hz": 250000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 250000,
+              "amplitude_frame_peak_mv": 51.4660148621,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 21.2081184387,
+              "phase_frame_deg": 109.400787354
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 500
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 249745.40625,
+          "fundamental_output_hz": 249764.1875,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 249764.1875,
+              "amplitude_frame_peak_mv": 51.4652290344,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 499528.375,
+              "amplitude_frame_peak_mv": 21.2060413361,
+              "phase_frame_deg": 109.319396973
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 28.375
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "nongrid249750_H2",
+      "fundamental_reference_hz": 249750,
+      "source_components_peak_mv": [
+        [
+          1,
+          50,
+          0
+        ],
+        [
+          2,
+          20,
+          90
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 249745.40625,
+          "fundamental_output_hz": 250000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 250000,
+              "amplitude_frame_peak_mv": 51.4651374817,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 21.2075176239,
+              "phase_frame_deg": 109.401321411
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 500
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 249745.40625,
+          "fundamental_output_hz": 249764.1875,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 249764.1875,
+              "amplitude_frame_peak_mv": 51.4643516541,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 499528.375,
+              "amplitude_frame_peak_mv": 21.2054405212,
+              "phase_frame_deg": 109.319915771
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 28.375
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "nongrid10400_H16",
+      "fundamental_reference_hz": 10400,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          16,
+          15,
+          225
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 10398.6640625,
+          "fundamental_output_hz": 10500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10500,
+              "amplitude_frame_peak_mv": 40.1619148254,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 168000,
+              "amplitude_frame_peak_mv": 15.3899497986,
+              "phase_frame_deg": 211.854949951
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 1600
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 10398.6640625,
+          "fundamental_output_hz": 10399.4462891,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10399.4462891,
+              "amplitude_frame_peak_mv": 40.1611251831,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 166391.140625,
+              "amplitude_frame_peak_mv": 15.387544632,
+              "phase_frame_deg": 211.811553955
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 8.859375
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "nongrid10400_H16",
+      "fundamental_reference_hz": 10400,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          16,
+          15,
+          225
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 10398.6640625,
+          "fundamental_output_hz": 10500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10500,
+              "amplitude_frame_peak_mv": 40.162776947,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 168000,
+              "amplitude_frame_peak_mv": 15.3900299072,
+              "phase_frame_deg": 211.825805664
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 1600
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 10398.6640625,
+          "fundamental_output_hz": 10399.4462891,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10399.4462891,
+              "amplitude_frame_peak_mv": 40.1619873047,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 166391.140625,
+              "amplitude_frame_peak_mv": 15.3876247406,
+              "phase_frame_deg": 211.782592773
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 8.859375
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "nongrid10400_H16",
+      "fundamental_reference_hz": 10400,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          16,
+          15,
+          225
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 10398.6640625,
+          "fundamental_output_hz": 10500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10500,
+              "amplitude_frame_peak_mv": 40.1622161865,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 168000,
+              "amplitude_frame_peak_mv": 15.390045166,
+              "phase_frame_deg": 211.852416992
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 1600
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 10398.6640625,
+          "fundamental_output_hz": 10399.4462891,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10399.4462891,
+              "amplitude_frame_peak_mv": 40.1614265442,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 166391.140625,
+              "amplitude_frame_peak_mv": 15.3876390457,
+              "phase_frame_deg": 211.809082031
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 8.859375
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "near_endpoint31200",
+      "fundamental_reference_hz": 31200,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31197.4609375,
+          "fundamental_output_hz": 31000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31000,
+              "amplitude_frame_peak_mv": 40.317111969,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 496000,
+              "amplitude_frame_peak_mv": 16.0018081665,
+              "phase_frame_deg": 328.40447998
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 3200
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31197.4609375,
+          "fundamental_output_hz": 31199.8085938,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31199.8085938,
+              "amplitude_frame_peak_mv": 40.3185348511,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 499196.9375,
+              "amplitude_frame_peak_mv": 16.012556076,
+              "phase_frame_deg": 329.05670166
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 3.0625
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "near_endpoint31200",
+      "fundamental_reference_hz": 31200,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31197.4609375,
+          "fundamental_output_hz": 31000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31000,
+              "amplitude_frame_peak_mv": 40.3175125122,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 496000,
+              "amplitude_frame_peak_mv": 16.001832962,
+              "phase_frame_deg": 328.404296875
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 3200
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31197.4609375,
+          "fundamental_output_hz": 31199.8085938,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31199.8085938,
+              "amplitude_frame_peak_mv": 40.318939209,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 499196.9375,
+              "amplitude_frame_peak_mv": 16.0125808716,
+              "phase_frame_deg": 329.056396484
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 3.0625
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "near_endpoint31200",
+      "fundamental_reference_hz": 31200,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31197.4609375,
+          "fundamental_output_hz": 31000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31000,
+              "amplitude_frame_peak_mv": 40.3172950745,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 496000,
+              "amplitude_frame_peak_mv": 16.0018253326,
+              "phase_frame_deg": 328.404785156
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 3200
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31197.4609375,
+          "fundamental_output_hz": 31199.8085938,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31199.8085938,
+              "amplitude_frame_peak_mv": 40.3187217712,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 499196.9375,
+              "amplitude_frame_peak_mv": 16.0125732422,
+              "phase_frame_deg": 329.056884766
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 3.0625
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "nongrid11111_H16",
+      "fundamental_reference_hz": 11111,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          5,
+          15,
+          45
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 3,
+          "mode": 1,
+          "raw_fundamental_hz": 11109.7548828,
+          "fundamental_output_hz": 11000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 11000,
+              "amplitude_frame_peak_mv": 40.16639328,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 176000,
+              "amplitude_frame_peak_mv": 15.405705452,
+              "phase_frame_deg": 302.040985107
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 55000,
+              "amplitude_frame_peak_mv": 15.1834497452,
+              "phase_frame_deg": 41.0825538635
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 1776
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 3,
+          "mode": 1,
+          "raw_fundamental_hz": 11109.7548828,
+          "fundamental_output_hz": 11110.5908203,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 11110.5908203,
+              "amplitude_frame_peak_mv": 40.1672668457,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 177769.453125,
+              "amplitude_frame_peak_mv": 15.4082727432,
+              "phase_frame_deg": 302.090484619
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 55552.953125,
+              "amplitude_frame_peak_mv": 15.1848011017,
+              "phase_frame_deg": 41.0886917114
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 6.546875
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "nongrid11111_H16",
+      "fundamental_reference_hz": 11111,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          5,
+          15,
+          45
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 3,
+          "mode": 1,
+          "raw_fundamental_hz": 11109.7548828,
+          "fundamental_output_hz": 11000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 11000,
+              "amplitude_frame_peak_mv": 40.167591095,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 176000,
+              "amplitude_frame_peak_mv": 15.4058427811,
+              "phase_frame_deg": 302.041015625
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 55000,
+              "amplitude_frame_peak_mv": 15.1835489273,
+              "phase_frame_deg": 41.0784301758
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 1776
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 3,
+          "mode": 1,
+          "raw_fundamental_hz": 11109.7548828,
+          "fundamental_output_hz": 11110.5908203,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 11110.5908203,
+              "amplitude_frame_peak_mv": 40.1684684753,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 177769.453125,
+              "amplitude_frame_peak_mv": 15.4084100723,
+              "phase_frame_deg": 302.090576172
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 55552.953125,
+              "amplitude_frame_peak_mv": 15.1849002838,
+              "phase_frame_deg": 41.084564209
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 6.546875
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "nongrid11111_H16",
+      "fundamental_reference_hz": 11111,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          5,
+          15,
+          45
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 3,
+          "mode": 1,
+          "raw_fundamental_hz": 11109.7548828,
+          "fundamental_output_hz": 11000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 11000,
+              "amplitude_frame_peak_mv": 40.166343689,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 176000,
+              "amplitude_frame_peak_mv": 15.4058656693,
+              "phase_frame_deg": 302.059204102
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 55000,
+              "amplitude_frame_peak_mv": 15.1824607849,
+              "phase_frame_deg": 41.088470459
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 1776
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 3,
+          "mode": 1,
+          "raw_fundamental_hz": 11109.7548828,
+          "fundamental_output_hz": 11110.5908203,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 11110.5908203,
+              "amplitude_frame_peak_mv": 40.1672172546,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 177769.453125,
+              "amplitude_frame_peak_mv": 15.4084320068,
+              "phase_frame_deg": 302.108642578
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 55552.953125,
+              "amplitude_frame_peak_mv": 15.1838121414,
+              "phase_frame_deg": 41.0946044922
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 6.546875
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "grid10k_H2_anti",
+      "fundamental_reference_hz": 10000,
+      "source_components_peak_mv": [
+        [
+          1,
+          25,
+          0
+        ],
+        [
+          2,
+          5,
+          90
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 2,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 2,
+          "raw_fundamental_hz": 9999.24804688,
+          "fundamental_output_hz": 10000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10000,
+              "amplitude_frame_peak_mv": 18.6825828552,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 3.74602508545,
+              "phase_frame_deg": 89.9992980957
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 2,
+          "raw_fundamental_hz": 9999.24804688,
+          "fundamental_output_hz": 10000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10000,
+              "amplitude_frame_peak_mv": 18.6825828552,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 3.74602508545,
+              "phase_frame_deg": 89.9992980957
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": true
+    },
+    {
+      "name": "grid20k_five_anti",
+      "fundamental_reference_hz": 20000,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          2,
+          15,
+          45
+        ],
+        [
+          5,
+          15,
+          135
+        ],
+        [
+          9,
+          15,
+          225
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 2,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 2,
+          "raw_fundamental_hz": 19998.4960938,
+          "fundamental_output_hz": 20000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 29.9655170441,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 320000,
+              "amplitude_frame_peak_mv": 11.5456161499,
+              "phase_frame_deg": 315.003540039
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 180000,
+              "amplitude_frame_peak_mv": 11.474354744,
+              "phase_frame_deg": 225.006225586
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 100000,
+              "amplitude_frame_peak_mv": 11.3975601196,
+              "phase_frame_deg": 135.002746582
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 11.2879610062,
+              "phase_frame_deg": 45.0019226074
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 2,
+          "raw_fundamental_hz": 19998.4960938,
+          "fundamental_output_hz": 20000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 29.9655170441,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 320000,
+              "amplitude_frame_peak_mv": 11.5456161499,
+              "phase_frame_deg": 315.003540039
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 180000,
+              "amplitude_frame_peak_mv": 11.474354744,
+              "phase_frame_deg": 225.006225586
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 100000,
+              "amplitude_frame_peak_mv": 11.3975601196,
+              "phase_frame_deg": 135.002746582
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 11.2879610062,
+              "phase_frame_deg": 45.0019226074
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": true
+    },
+    {
+      "name": "C082_like_anti",
+      "fundamental_reference_hz": 30000,
+      "source_components_peak_mv": [
+        [
+          1,
+          10,
+          0
+        ],
+        [
+          2,
+          20,
+          45
+        ],
+        [
+          5,
+          15,
+          135
+        ],
+        [
+          9,
+          15,
+          225
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 2,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 2,
+          "raw_fundamental_hz": 29997.7441406,
+          "fundamental_output_hz": 30000,
+          "components": [
+            {
+              "order": 2,
+              "frequency_output_hz": 60000,
+              "amplitude_frame_peak_mv": 15.107254982,
+              "phase_frame_deg": 45.0002441406
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 11.7977752686,
+              "phase_frame_deg": 314.998657227
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 270000,
+              "amplitude_frame_peak_mv": 11.5181074142,
+              "phase_frame_deg": 224.994750977
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 150000,
+              "amplitude_frame_peak_mv": 11.4523925781,
+              "phase_frame_deg": 135.000366211
+            },
+            {
+              "order": 1,
+              "frequency_output_hz": 30000,
+              "amplitude_frame_peak_mv": 7.50939226151,
+              "phase_frame_deg": 0
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 2,
+          "raw_fundamental_hz": 29997.7441406,
+          "fundamental_output_hz": 30000,
+          "components": [
+            {
+              "order": 2,
+              "frequency_output_hz": 60000,
+              "amplitude_frame_peak_mv": 15.107254982,
+              "phase_frame_deg": 45.0002441406
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 11.7977752686,
+              "phase_frame_deg": 314.998657227
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 270000,
+              "amplitude_frame_peak_mv": 11.5181074142,
+              "phase_frame_deg": 224.994750977
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 150000,
+              "amplitude_frame_peak_mv": 11.4523925781,
+              "phase_frame_deg": 135.000366211
+            },
+            {
+              "order": 1,
+              "frequency_output_hz": 30000,
+              "amplitude_frame_peak_mv": 7.50939226151,
+              "phase_frame_deg": 0
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": true
+    },
+    {
+      "name": "grid40k_three_anti",
+      "fundamental_reference_hz": 40000,
+      "source_components_peak_mv": [
+        [
+          1,
+          90,
+          0
+        ],
+        [
+          3,
+          20,
+          135
+        ],
+        [
+          7,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 2,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 3,
+          "mode": 2,
+          "raw_fundamental_hz": 39996.9921875,
+          "fundamental_output_hz": 40000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 67.701675415,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 3,
+              "frequency_output_hz": 120000,
+              "amplitude_frame_peak_mv": 15.2292766571,
+              "phase_frame_deg": 134.997238159
+            },
+            {
+              "order": 7,
+              "frequency_output_hz": 280000,
+              "amplitude_frame_peak_mv": 11.5228462219,
+              "phase_frame_deg": 314.985961914
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 3,
+          "mode": 2,
+          "raw_fundamental_hz": 39996.9921875,
+          "fundamental_output_hz": 40000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 40000,
+              "amplitude_frame_peak_mv": 67.701675415,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 3,
+              "frequency_output_hz": 120000,
+              "amplitude_frame_peak_mv": 15.2292766571,
+              "phase_frame_deg": 134.997238159
+            },
+            {
+              "order": 7,
+              "frequency_output_hz": 280000,
+              "amplitude_frame_peak_mv": 11.5228462219,
+              "phase_frame_deg": 314.985961914
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": true
+    },
+    {
+      "name": "grid250k_H2_anti",
+      "fundamental_reference_hz": 250000,
+      "source_components_peak_mv": [
+        [
+          1,
+          50,
+          0
+        ],
+        [
+          2,
+          20,
+          90
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 2,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 2,
+          "raw_fundamental_hz": 249981.203125,
+          "fundamental_output_hz": 250000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 250000,
+              "amplitude_frame_peak_mv": 38.3285865784,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 15.8089838028,
+              "phase_frame_deg": 89.9995422363
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 2,
+          "raw_fundamental_hz": 249981.203125,
+          "fundamental_output_hz": 250000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 250000,
+              "amplitude_frame_peak_mv": 38.3285865784,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 15.8089838028,
+              "phase_frame_deg": 89.9995422363
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": true
+    },
+    {
+      "name": "endpoint31250_low_anti",
+      "fundamental_reference_hz": 31250,
+      "source_components_peak_mv": [
+        [
+          1,
+          22,
+          0
+        ],
+        [
+          16,
+          3.5,
+          359
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 2,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 2,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 16.525352478,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 2.76835823059,
+              "phase_frame_deg": 359.003417969
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 2,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 16.525352478,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 2.76835823059,
+              "phase_frame_deg": 359.003417969
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        }
+      },
+      "anti_mode_identical": true
+    },
+    {
+      "name": "endpoint31250_high_anti",
+      "fundamental_reference_hz": 31250,
+      "source_components_peak_mv": [
+        [
+          1,
+          110,
+          0
+        ],
+        [
+          16,
+          15,
+          359
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 2,
+      "injected_noise_rms_mv": 0.0,
+      "quantization_step_mv": 0.0,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 2,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 82.5969390869,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 11.8590669632,
+              "phase_frame_deg": 359.003051758
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 2,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 82.5969390869,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 11.8590669632,
+              "phase_frame_deg": 359.003051758
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        }
+      },
+      "anti_mode_identical": true
+    },
+    {
+      "name": "grid10k_H2_noisy",
+      "fundamental_reference_hz": 10000,
+      "source_components_peak_mv": [
+        [
+          1,
+          25,
+          0
+        ],
+        [
+          2,
+          5,
+          90
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 4.0,
+      "quantization_step_mv": 0.8056640625,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 9999.24804688,
+          "fundamental_output_hz": 10000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10000,
+              "amplitude_frame_peak_mv": 24.9850311279,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 5.10843992233,
+              "phase_frame_deg": 88.9979476929
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 9999.24804688,
+          "fundamental_output_hz": 10000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10000,
+              "amplitude_frame_peak_mv": 24.9850311279,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 5.10843992233,
+              "phase_frame_deg": 88.9979476929
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "grid10k_H2_noisy",
+      "fundamental_reference_hz": 10000,
+      "source_components_peak_mv": [
+        [
+          1,
+          25,
+          0
+        ],
+        [
+          2,
+          5,
+          90
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 4.0,
+      "quantization_step_mv": 0.8056640625,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 9999.24804688,
+          "fundamental_output_hz": 10000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10000,
+              "amplitude_frame_peak_mv": 25.1017169952,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 4.94416189194,
+              "phase_frame_deg": 88.4874267578
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 9999.24804688,
+          "fundamental_output_hz": 10000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10000,
+              "amplitude_frame_peak_mv": 25.1017169952,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 4.94416189194,
+              "phase_frame_deg": 88.4874267578
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "grid10k_H2_noisy",
+      "fundamental_reference_hz": 10000,
+      "source_components_peak_mv": [
+        [
+          1,
+          25,
+          0
+        ],
+        [
+          2,
+          5,
+          90
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 4.0,
+      "quantization_step_mv": 0.8056640625,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 9999.24804688,
+          "fundamental_output_hz": 10000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10000,
+              "amplitude_frame_peak_mv": 25.1024856567,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 4.94605970383,
+              "phase_frame_deg": 89.6190109253
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 9999.24804688,
+          "fundamental_output_hz": 10000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 10000,
+              "amplitude_frame_peak_mv": 25.1024856567,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 2,
+              "frequency_output_hz": 20000,
+              "amplitude_frame_peak_mv": 4.94605970383,
+              "phase_frame_deg": 89.6190109253
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "C082_like_noisy",
+      "fundamental_reference_hz": 30000,
+      "source_components_peak_mv": [
+        [
+          1,
+          10,
+          0
+        ],
+        [
+          2,
+          20,
+          45
+        ],
+        [
+          5,
+          15,
+          135
+        ],
+        [
+          9,
+          15,
+          225
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 4.0,
+      "quantization_step_mv": 0.8056640625,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 29997.7441406,
+          "fundamental_output_hz": 30000,
+          "components": [
+            {
+              "order": 2,
+              "frequency_output_hz": 60000,
+              "amplitude_frame_peak_mv": 20.3987922668,
+              "phase_frame_deg": 43.1471138
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 15.9556865692,
+              "phase_frame_deg": 315.022491455
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 270000,
+              "amplitude_frame_peak_mv": 15.497256279,
+              "phase_frame_deg": 216.346939087
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 150000,
+              "amplitude_frame_peak_mv": 15.372923851,
+              "phase_frame_deg": 128.979354858
+            },
+            {
+              "order": 1,
+              "frequency_output_hz": 30000,
+              "amplitude_frame_peak_mv": 10.0691308975,
+              "phase_frame_deg": 0
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 29997.7441406,
+          "fundamental_output_hz": 30000,
+          "components": [
+            {
+              "order": 2,
+              "frequency_output_hz": 60000,
+              "amplitude_frame_peak_mv": 20.3987922668,
+              "phase_frame_deg": 43.1471138
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 15.9556865692,
+              "phase_frame_deg": 315.022491455
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 270000,
+              "amplitude_frame_peak_mv": 15.497256279,
+              "phase_frame_deg": 216.346939087
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 150000,
+              "amplitude_frame_peak_mv": 15.372923851,
+              "phase_frame_deg": 128.979354858
+            },
+            {
+              "order": 1,
+              "frequency_output_hz": 30000,
+              "amplitude_frame_peak_mv": 10.0691308975,
+              "phase_frame_deg": 0
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "C082_like_noisy",
+      "fundamental_reference_hz": 30000,
+      "source_components_peak_mv": [
+        [
+          1,
+          10,
+          0
+        ],
+        [
+          2,
+          20,
+          45
+        ],
+        [
+          5,
+          15,
+          135
+        ],
+        [
+          9,
+          15,
+          225
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 4.0,
+      "quantization_step_mv": 0.8056640625,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 29997.7441406,
+          "fundamental_output_hz": 30000,
+          "components": [
+            {
+              "order": 2,
+              "frequency_output_hz": 60000,
+              "amplitude_frame_peak_mv": 20.1337127686,
+              "phase_frame_deg": 43.7484436035
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 15.9594078064,
+              "phase_frame_deg": 324.401489258
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 270000,
+              "amplitude_frame_peak_mv": 15.533205986,
+              "phase_frame_deg": 221.730407715
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 150000,
+              "amplitude_frame_peak_mv": 15.277888298,
+              "phase_frame_deg": 132.29119873
+            },
+            {
+              "order": 1,
+              "frequency_output_hz": 30000,
+              "amplitude_frame_peak_mv": 10.1871337891,
+              "phase_frame_deg": 0
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 29997.7441406,
+          "fundamental_output_hz": 30000,
+          "components": [
+            {
+              "order": 2,
+              "frequency_output_hz": 60000,
+              "amplitude_frame_peak_mv": 20.1337127686,
+              "phase_frame_deg": 43.7484436035
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 15.9594078064,
+              "phase_frame_deg": 324.401489258
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 270000,
+              "amplitude_frame_peak_mv": 15.533205986,
+              "phase_frame_deg": 221.730407715
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 150000,
+              "amplitude_frame_peak_mv": 15.277888298,
+              "phase_frame_deg": 132.29119873
+            },
+            {
+              "order": 1,
+              "frequency_output_hz": 30000,
+              "amplitude_frame_peak_mv": 10.1871337891,
+              "phase_frame_deg": 0
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "C082_like_noisy",
+      "fundamental_reference_hz": 30000,
+      "source_components_peak_mv": [
+        [
+          1,
+          10,
+          0
+        ],
+        [
+          2,
+          20,
+          45
+        ],
+        [
+          5,
+          15,
+          135
+        ],
+        [
+          9,
+          15,
+          225
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 4.0,
+      "quantization_step_mv": 0.8056640625,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 29997.7441406,
+          "fundamental_output_hz": 30000,
+          "components": [
+            {
+              "order": 2,
+              "frequency_output_hz": 60000,
+              "amplitude_frame_peak_mv": 20.1235733032,
+              "phase_frame_deg": 43.8759994507
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 15.974946022,
+              "phase_frame_deg": 324.750488281
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 270000,
+              "amplitude_frame_peak_mv": 15.5175409317,
+              "phase_frame_deg": 221.697998047
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 150000,
+              "amplitude_frame_peak_mv": 15.4603385925,
+              "phase_frame_deg": 132.287506104
+            },
+            {
+              "order": 1,
+              "frequency_output_hz": 30000,
+              "amplitude_frame_peak_mv": 9.96509552002,
+              "phase_frame_deg": 0
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 5,
+          "mode": 1,
+          "raw_fundamental_hz": 29997.7441406,
+          "fundamental_output_hz": 30000,
+          "components": [
+            {
+              "order": 2,
+              "frequency_output_hz": 60000,
+              "amplitude_frame_peak_mv": 20.1235733032,
+              "phase_frame_deg": 43.8759994507
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 480000,
+              "amplitude_frame_peak_mv": 15.974946022,
+              "phase_frame_deg": 324.750488281
+            },
+            {
+              "order": 9,
+              "frequency_output_hz": 270000,
+              "amplitude_frame_peak_mv": 15.5175409317,
+              "phase_frame_deg": 221.697998047
+            },
+            {
+              "order": 5,
+              "frequency_output_hz": 150000,
+              "amplitude_frame_peak_mv": 15.4603385925,
+              "phase_frame_deg": 132.287506104
+            },
+            {
+              "order": 1,
+              "frequency_output_hz": 30000,
+              "amplitude_frame_peak_mv": 9.96509552002,
+              "phase_frame_deg": 0
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "endpoint31250_low_noisy",
+      "fundamental_reference_hz": 31250,
+      "source_components_peak_mv": [
+        [
+          1,
+          22,
+          0
+        ],
+        [
+          16,
+          3.5,
+          359
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 4.0,
+      "quantization_step_mv": 0.8056640625,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 22.2002372742,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 3.71244859695,
+              "phase_frame_deg": 14.5788879395
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31250,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31250,
+              "amplitude_frame_peak_mv": 22.1992359161,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 3.71244859695,
+              "phase_frame_deg": 14.615729332
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "endpoint31250_low_noisy",
+      "fundamental_reference_hz": 31250,
+      "source_components_peak_mv": [
+        [
+          1,
+          22,
+          0
+        ],
+        [
+          16,
+          3.5,
+          359
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 4.0,
+      "quantization_step_mv": 0.8056640625,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 22.1196575165,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 3.71462345123,
+              "phase_frame_deg": 14.4228515625
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31250,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31250,
+              "amplitude_frame_peak_mv": 22.1186580658,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 3.71462345123,
+              "phase_frame_deg": 14.4597167969
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "endpoint31250_low_noisy",
+      "fundamental_reference_hz": 31250,
+      "source_components_peak_mv": [
+        [
+          1,
+          22,
+          0
+        ],
+        [
+          16,
+          3.5,
+          359
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 4.0,
+      "quantization_step_mv": 0.8056640625,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 22.2335834503,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 3.70450019836,
+              "phase_frame_deg": 12.3421630859
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31250,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31250,
+              "amplitude_frame_peak_mv": 22.2325820923,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 3.70450019836,
+              "phase_frame_deg": 12.3790283203
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "endpoint31250_high_noisy",
+      "fundamental_reference_hz": 31250,
+      "source_components_peak_mv": [
+        [
+          1,
+          110,
+          0
+        ],
+        [
+          16,
+          15,
+          359
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 4.0,
+      "quantization_step_mv": 0.8056640625,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 110.906219482,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 15.9862794876,
+              "phase_frame_deg": 13.5485401154
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31250,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31250,
+              "amplitude_frame_peak_mv": 110.901382446,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 15.9862794876,
+              "phase_frame_deg": 13.5853681564
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "endpoint31250_high_noisy",
+      "fundamental_reference_hz": 31250,
+      "source_components_peak_mv": [
+        [
+          1,
+          110,
+          0
+        ],
+        [
+          16,
+          15,
+          359
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 4.0,
+      "quantization_step_mv": 0.8056640625,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 110.821075439,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 15.9796915054,
+              "phase_frame_deg": 13.3403320313
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31250,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31250,
+              "amplitude_frame_peak_mv": 110.816238403,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 15.9796915054,
+              "phase_frame_deg": 13.3771972656
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "endpoint31250_high_noisy",
+      "fundamental_reference_hz": 31250,
+      "source_components_peak_mv": [
+        [
+          1,
+          110,
+          0
+        ],
+        [
+          16,
+          15,
+          359
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 4.0,
+      "quantization_step_mv": 0.8056640625,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31500,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31500.0019531,
+              "amplitude_frame_peak_mv": 110.927284241,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 504000.03125,
+              "amplitude_frame_peak_mv": 15.9755468369,
+              "phase_frame_deg": 13.0567626953
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 4000.03125
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31247.6503906,
+          "fundamental_output_hz": 31250,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31250,
+              "amplitude_frame_peak_mv": 110.922447205,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 500000,
+              "amplitude_frame_peak_mv": 15.9755468369,
+              "phase_frame_deg": 13.0936279297
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 0
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "near_endpoint31200_noisy",
+      "fundamental_reference_hz": 31200,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 0.13,
+      "mode": 1,
+      "injected_noise_rms_mv": 4.0,
+      "quantization_step_mv": 0.8056640625,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31197.4609375,
+          "fundamental_output_hz": 31000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31000,
+              "amplitude_frame_peak_mv": 40.3270797729,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 496000,
+              "amplitude_frame_peak_mv": 15.9430971146,
+              "phase_frame_deg": 329.933532715
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 3200
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31197.4609375,
+          "fundamental_output_hz": 31199.8085938,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31199.8085938,
+              "amplitude_frame_peak_mv": 40.3285064697,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 499196.9375,
+              "amplitude_frame_peak_mv": 15.9538068771,
+              "phase_frame_deg": 330.585754395
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 3.0625
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "near_endpoint31200_noisy",
+      "fundamental_reference_hz": 31200,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 1.7,
+      "mode": 1,
+      "injected_noise_rms_mv": 4.0,
+      "quantization_step_mv": 0.8056640625,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31197.4609375,
+          "fundamental_output_hz": 31000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31000,
+              "amplitude_frame_peak_mv": 40.2693214417,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 496000,
+              "amplitude_frame_peak_mv": 15.9436407089,
+              "phase_frame_deg": 328.991577148
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 3200
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31197.4609375,
+          "fundamental_output_hz": 31199.8085938,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31199.8085938,
+              "amplitude_frame_peak_mv": 40.2707519531,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 499196.9375,
+              "amplitude_frame_peak_mv": 15.9543514252,
+              "phase_frame_deg": 329.643676758
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 3.0625
+        }
+      },
+      "anti_mode_identical": null
+    },
+    {
+      "name": "near_endpoint31200_noisy",
+      "fundamental_reference_hz": 31200,
+      "source_components_peak_mv": [
+        [
+          1,
+          40,
+          0
+        ],
+        [
+          16,
+          15,
+          315
+        ]
+      ],
+      "start_phase_rad": 4.9,
+      "mode": 1,
+      "injected_noise_rms_mv": 4.0,
+      "quantization_step_mv": 0.8056640625,
+      "outputs": {
+        "before": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31197.4609375,
+          "fundamental_output_hz": 31000,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31000,
+              "amplitude_frame_peak_mv": 40.3762702942,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 496000,
+              "amplitude_frame_peak_mv": 16.0544395447,
+              "phase_frame_deg": 328.876953125
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 3200
+        },
+        "candidate": {
+          "process_return": true,
+          "valid": true,
+          "count": 2,
+          "mode": 1,
+          "raw_fundamental_hz": 31197.4609375,
+          "fundamental_output_hz": 31199.8085938,
+          "components": [
+            {
+              "order": 1,
+              "frequency_output_hz": 31199.8085938,
+              "amplitude_frame_peak_mv": 40.377696991,
+              "phase_frame_deg": 0
+            },
+            {
+              "order": 16,
+              "frequency_output_hz": 499196.9375,
+              "amplitude_frame_peak_mv": 16.0652198792,
+              "phase_frame_deg": 329.529174805
+            }
+          ],
+          "all_expected_components_present": true,
+          "maximum_component_frequency_error_hz": 3.0625
+        }
+      },
+      "anti_mode_identical": null
+    }
+  ],
+  "total_cases": 58,
+  "scope": "Host compilation includes complete actual FFT.c before and complete one-site candidate; double-RFFT/libm adapters are not target CMSIS or actual-board verification.",
+  "production_source_modified": false,
+  "firmware_build_performed": false,
+  "flash_programming_performed": false,
+  "MCU_access_performed": false,
+  "candidate_conventional_failures": [],
+  "anti_mode_differences": [],
+  "candidate_conventional_maximum_frequency_error_hz": 28.375,
+  "refinement_revision": "v2: retain the existing range-classification guard verbatim; only replace the conventional final reported value after successful validation."
+}

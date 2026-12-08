@@ -1,0 +1,567 @@
+{
+  "scope": "Host-only method sensitivity on3current and3historical diagnostic frames. Not independent accuracy or firmware acceptance. Different numerical answer/less3-frame spread does not establish lower true error. No records discarded; Huber weights affect samples and require renewed calibration/target validation if implemented.",
+  "datasets": [
+    {
+      "data_role": "current_user_confirmed_C111",
+      "receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C111\\adc_snapshot_20261206_180605_896924\\receipt.json",
+      "records": [
+        {
+          "frame_index": 0,
+          "frequency_hz": 249981.203125,
+          "results": {
+            "ordinary_LS": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 120.60241020685315,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 23.489885975707633,
+                  "relative_phase_deg": 71.3667561076713
+                }
+              ],
+              "residual_rms_mv": 3.9735058431563814,
+              "residual_mad_sigma_mv": 3.046437656351714,
+              "weighted_sample_fraction": 0.0,
+              "mean_weight": 1.0,
+              "iterations": 1
+            },
+            "Huber1_5": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 120.60458409348679,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 23.549341854547926,
+                  "relative_phase_deg": 71.40851952133133
+                }
+              ],
+              "residual_rms_mv": 3.977752756160845,
+              "residual_mad_sigma_mv": 3.0373729761099963,
+              "weighted_sample_fraction": 0.171630859375,
+              "mean_weight": 0.9492494615421451,
+              "iterations": 7
+            },
+            "Huber2_5": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 120.59816309563377,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 23.514314438841822,
+                  "relative_phase_deg": 71.4213106472422
+                }
+              ],
+              "residual_rms_mv": 3.974649600803764,
+              "residual_mad_sigma_mv": 3.047163416812078,
+              "weighted_sample_fraction": 0.05126953125,
+              "mean_weight": 0.9849955337860394,
+              "iterations": 7
+            }
+          }
+        },
+        {
+          "frame_index": 1,
+          "frequency_hz": 249981.203125,
+          "results": {
+            "ordinary_LS": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 120.48903858399409,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 23.547301783320144,
+                  "relative_phase_deg": 71.91144505514683
+                }
+              ],
+              "residual_rms_mv": 3.888231889909052,
+              "residual_mad_sigma_mv": 2.776718534896213,
+              "weighted_sample_fraction": 0.0,
+              "mean_weight": 1.0,
+              "iterations": 1
+            },
+            "Huber1_5": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 120.48837905203051,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 23.49710657806834,
+                  "relative_phase_deg": 71.88544615633703
+                }
+              ],
+              "residual_rms_mv": 3.8925523539927043,
+              "residual_mad_sigma_mv": 2.7281419288163327,
+              "weighted_sample_fraction": 0.186279296875,
+              "mean_weight": 0.9383173778797871,
+              "iterations": 7
+            },
+            "Huber2_5": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 120.47533424161678,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 23.535127776784115,
+                  "relative_phase_deg": 71.88005624680818
+                }
+              ],
+              "residual_rms_mv": 3.8890507277710795,
+              "residual_mad_sigma_mv": 2.7580644902359213,
+              "weighted_sample_fraction": 0.0712890625,
+              "mean_weight": 0.9790356384915027,
+              "iterations": 7
+            }
+          }
+        },
+        {
+          "frame_index": 2,
+          "frequency_hz": 249981.203125,
+          "results": {
+            "ordinary_LS": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 120.55088752296065,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 23.459930612888094,
+                  "relative_phase_deg": 71.3166734789888
+                }
+              ],
+              "residual_rms_mv": 3.6806916008787662,
+              "residual_mad_sigma_mv": 2.3814160044873662,
+              "weighted_sample_fraction": 0.0,
+              "mean_weight": 1.0,
+              "iterations": 1
+            },
+            "Huber1_5": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 120.6014529702443,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 23.376439255982383,
+                  "relative_phase_deg": 71.51914059949291
+                }
+              ],
+              "residual_rms_mv": 3.690237809015169,
+              "residual_mad_sigma_mv": 2.331197954799465,
+              "weighted_sample_fraction": 0.220703125,
+              "mean_weight": 0.9234446044658031,
+              "iterations": 7
+            },
+            "Huber2_5": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 120.5884184530105,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 23.41880857801085,
+                  "relative_phase_deg": 71.47533758475194
+                }
+              ],
+              "residual_rms_mv": 3.684262741918715,
+              "residual_mad_sigma_mv": 2.357619473896226,
+              "weighted_sample_fraction": 0.079345703125,
+              "mean_weight": 0.9740776826136932,
+              "iterations": 7
+            }
+          }
+        }
+      ],
+      "three_frame_phase_covering_arc_deg": {
+        "ordinary_LS": {
+          "H1": 0.0,
+          "H2": 0.5947715761579957
+        },
+        "Huber1_5": {
+          "H1": 0.0,
+          "H2": 0.4769266350057251
+        },
+        "Huber2_5": {
+          "H1": 0.0,
+          "H2": 0.4587455995659866
+        }
+      }
+    },
+    {
+      "data_role": "prior_diagnostic_only_source_truth_not_reestablished",
+      "receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\adc_snapshot_20261205_222518_598075\\receipt.json",
+      "records": [
+        {
+          "frame_index": 0,
+          "frequency_hz": 29997.7441406,
+          "results": {
+            "ordinary_LS": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 15.012221832064034,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 8.736505224998105,
+                  "relative_phase_deg": 46.04663482155128
+                },
+                {
+                  "order": 5,
+                  "amplitude_peak_mv": 6.1568376955595765,
+                  "relative_phase_deg": 136.70307784018337
+                },
+                {
+                  "order": 9,
+                  "amplitude_peak_mv": 4.4792022140763885,
+                  "relative_phase_deg": -135.36463786179047
+                },
+                {
+                  "order": 16,
+                  "amplitude_peak_mv": 3.9268818308785844,
+                  "relative_phase_deg": -56.421016426516644
+                }
+              ],
+              "residual_rms_mv": 3.7676401255970164,
+              "residual_mad_sigma_mv": 1.686097514648791,
+              "weighted_sample_fraction": 0.0,
+              "mean_weight": 1.0,
+              "iterations": 1
+            },
+            "Huber1_5": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 15.059192890464479,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 8.746727266921681,
+                  "relative_phase_deg": 45.450659209107485
+                },
+                {
+                  "order": 5,
+                  "amplitude_peak_mv": 6.148309154898021,
+                  "relative_phase_deg": 136.45015136388702
+                },
+                {
+                  "order": 9,
+                  "amplitude_peak_mv": 4.5036903609307695,
+                  "relative_phase_deg": -134.04937627802656
+                },
+                {
+                  "order": 16,
+                  "amplitude_peak_mv": 3.915267217851393,
+                  "relative_phase_deg": -56.204927432429145
+                }
+              ],
+              "residual_rms_mv": 3.774224587321677,
+              "residual_mad_sigma_mv": 1.6710825330780184,
+              "weighted_sample_fraction": 0.284423828125,
+              "mean_weight": 0.8703565693315464,
+              "iterations": 7
+            },
+            "Huber2_5": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 15.056713203997976,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 8.746393732056243,
+                  "relative_phase_deg": 45.517920408799185
+                },
+                {
+                  "order": 5,
+                  "amplitude_peak_mv": 6.15805922141273,
+                  "relative_phase_deg": 136.5149123313406
+                },
+                {
+                  "order": 9,
+                  "amplitude_peak_mv": 4.499451323424879,
+                  "relative_phase_deg": -134.66562847405612
+                },
+                {
+                  "order": 16,
+                  "amplitude_peak_mv": 3.9061152640871324,
+                  "relative_phase_deg": -56.26675676181037
+                }
+              ],
+              "residual_rms_mv": 3.772105845747698,
+              "residual_mad_sigma_mv": 1.6731022549243648,
+              "weighted_sample_fraction": 0.170654296875,
+              "mean_weight": 0.9402284794910842,
+              "iterations": 7
+            }
+          }
+        },
+        {
+          "frame_index": 1,
+          "frequency_hz": 29997.7441406,
+          "results": {
+            "ordinary_LS": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 15.034083904326096,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 8.88317211608797,
+                  "relative_phase_deg": 45.992129710406154
+                },
+                {
+                  "order": 5,
+                  "amplitude_peak_mv": 6.182506580515876,
+                  "relative_phase_deg": 137.24525889371165
+                },
+                {
+                  "order": 9,
+                  "amplitude_peak_mv": 4.5880149152359,
+                  "relative_phase_deg": -131.5541097722221
+                },
+                {
+                  "order": 16,
+                  "amplitude_peak_mv": 3.882793113141412,
+                  "relative_phase_deg": -55.72161417709535
+                }
+              ],
+              "residual_rms_mv": 3.885733914535917,
+              "residual_mad_sigma_mv": 1.8256437455541057,
+              "weighted_sample_fraction": 0.0,
+              "mean_weight": 1.0,
+              "iterations": 1
+            },
+            "Huber1_5": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 15.052356876729226,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 8.824825355509493,
+                  "relative_phase_deg": 45.4663121672292
+                },
+                {
+                  "order": 5,
+                  "amplitude_peak_mv": 6.20669893124081,
+                  "relative_phase_deg": 136.24808379106634
+                },
+                {
+                  "order": 9,
+                  "amplitude_peak_mv": 4.544659340513492,
+                  "relative_phase_deg": -133.65334267276648
+                },
+                {
+                  "order": 16,
+                  "amplitude_peak_mv": 3.93592130828133,
+                  "relative_phase_deg": -59.67679921161801
+                }
+              ],
+              "residual_rms_mv": 3.8914405379496246,
+              "residual_mad_sigma_mv": 1.830476823585819,
+              "weighted_sample_fraction": 0.271240234375,
+              "mean_weight": 0.8828838594228967,
+              "iterations": 7
+            },
+            "Huber2_5": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 15.069282041555986,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 8.827681792898089,
+                  "relative_phase_deg": 45.43669061736615
+                },
+                {
+                  "order": 5,
+                  "amplitude_peak_mv": 6.2181006165342785,
+                  "relative_phase_deg": 136.33741904933171
+                },
+                {
+                  "order": 9,
+                  "amplitude_peak_mv": 4.558318526166841,
+                  "relative_phase_deg": -133.72877036777592
+                },
+                {
+                  "order": 16,
+                  "amplitude_peak_mv": 3.913778654012946,
+                  "relative_phase_deg": -59.8021169411909
+                }
+              ],
+              "residual_rms_mv": 3.8888794779615288,
+              "residual_mad_sigma_mv": 1.8333248394272006,
+              "weighted_sample_fraction": 0.149658203125,
+              "mean_weight": 0.947748414558084,
+              "iterations": 7
+            }
+          }
+        },
+        {
+          "frame_index": 2,
+          "frequency_hz": 29997.7441406,
+          "results": {
+            "ordinary_LS": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 15.006221112784525,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 8.80042539674644,
+                  "relative_phase_deg": 45.803587074738516
+                },
+                {
+                  "order": 5,
+                  "amplitude_peak_mv": 6.22018147512408,
+                  "relative_phase_deg": 137.7774674699118
+                },
+                {
+                  "order": 9,
+                  "amplitude_peak_mv": 4.549546583562039,
+                  "relative_phase_deg": -130.91696132996435
+                },
+                {
+                  "order": 16,
+                  "amplitude_peak_mv": 3.8684236035729347,
+                  "relative_phase_deg": -53.8735410534955
+                }
+              ],
+              "residual_rms_mv": 3.187400688780828,
+              "residual_mad_sigma_mv": 1.524142320781719,
+              "weighted_sample_fraction": 0.0,
+              "mean_weight": 1.0,
+              "iterations": 1
+            },
+            "Huber1_5": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 15.023819025620687,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 8.820502665189846,
+                  "relative_phase_deg": 46.0362615148108
+                },
+                {
+                  "order": 5,
+                  "amplitude_peak_mv": 6.1963142600915155,
+                  "relative_phase_deg": 137.66029603070308
+                },
+                {
+                  "order": 9,
+                  "amplitude_peak_mv": 4.561173298937582,
+                  "relative_phase_deg": -131.70704572888644
+                },
+                {
+                  "order": 16,
+                  "amplitude_peak_mv": 3.8977728368233033,
+                  "relative_phase_deg": -54.428709871030605
+                }
+              ],
+              "residual_rms_mv": 3.190164674565326,
+              "residual_mad_sigma_mv": 1.5164293030678295,
+              "weighted_sample_fraction": 0.2431640625,
+              "mean_weight": 0.8940740674887241,
+              "iterations": 7
+            },
+            "Huber2_5": {
+              "components": [
+                {
+                  "order": 1,
+                  "amplitude_peak_mv": 15.014661556841023,
+                  "relative_phase_deg": 0.0
+                },
+                {
+                  "order": 2,
+                  "amplitude_peak_mv": 8.80661104002778,
+                  "relative_phase_deg": 46.084186519202774
+                },
+                {
+                  "order": 5,
+                  "amplitude_peak_mv": 6.21416797232729,
+                  "relative_phase_deg": 137.72104658316982
+                },
+                {
+                  "order": 9,
+                  "amplitude_peak_mv": 4.5537883089356015,
+                  "relative_phase_deg": -131.40402259826374
+                },
+                {
+                  "order": 16,
+                  "amplitude_peak_mv": 3.8946856817173923,
+                  "relative_phase_deg": -54.029009862401836
+                }
+              ],
+              "residual_rms_mv": 3.188899312373354,
+              "residual_mad_sigma_mv": 1.5227701754931673,
+              "weighted_sample_fraction": 0.1337890625,
+              "mean_weight": 0.9509171047463609,
+              "iterations": 7
+            }
+          }
+        }
+      ],
+      "three_frame_phase_covering_arc_deg": {
+        "ordinary_LS": {
+          "H1": 0.0,
+          "H2": 0.2430477468127492,
+          "H5": 1.0743896297284437,
+          "H9": 4.447676531826119,
+          "H16": 2.5474753730211432
+        },
+        "Huber1_5": {
+          "H1": 0.0,
+          "H2": 0.5856023057033326,
+          "H5": 1.4122122396367445,
+          "H9": 2.342330549140115,
+          "H16": 5.2480893405873985
+        },
+        "Huber2_5": {
+          "H1": 0.0,
+          "H2": 0.6474959018366349,
+          "H5": 1.3836275338380801,
+          "H9": 3.261605875792384,
+          "H16": 5.773107078789053
+        }
+      }
+    }
+  ]
+}

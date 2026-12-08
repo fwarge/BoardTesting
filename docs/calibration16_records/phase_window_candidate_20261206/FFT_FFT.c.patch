@@ -1,0 +1,520 @@
+--- before/FFT/FFT.c
+
++++ candidate/FFT/FFT.c
+
+@@ -67,6 +67,7 @@
+
+ } FFT_CalibrationRawResult;
+ static uint32_t FFT_CalibrationPrintDivider;
+ static char FFT_CalibrationPrintText[FFT_CALIBRATION_TEXT_SIZE];
++static bool FFT_PhaseWindow_IsVerifying(void);
+ 
+ /* RFFT 临时区在频谱生成后即可释放,随后联合拟合才使用矩阵工作区
+    两个阶段生命周期不重叠,所以使用联合体复用 CCM */
+@@ -1489,12 +1490,14 @@
+
+     memset(IFFT_Buf, 0, sizeof(IFFT_Buf));
+     memset(FFT_ReconstructedWave_Buf, 0, sizeof(FFT_ReconstructedWave_Buf));
+     FFT_CalibrationPrintDivider = 0U;
++    FFT_PhaseWindow_Init();
+ }
+ 
+ void FFT_ResultAverage_Reset(void)
+ {
+     memset(&FFT_ResultAverageState, 0, sizeof(FFT_ResultAverageState));
+     FFT_CalibrationPrintDivider = 0U;
++    FFT_PhaseWindow_Reset();
+ }
+ 
+ /* 计算 FFT_LEN 个时域点的平均值,即输入直流分量(mV) */
+@@ -2002,7 +2005,12 @@
+
+                            uint32_t block_sequence)
+ {
+     if(CurrentMeasurementMode == MEASUREMENT_MODE_CONVENTIONAL)
++    {
++        /* 每个验证边界保留一条原始CAL，字段及单帧计算含义不变。 */
++        if(FFT_PhaseWindow_IsVerifying())
++            FFT_CalibrationPrintDivider = FFT_CALIBRATION_PRINT_DECIMATION - 1U;
+         FFT_CalibrationRecord_Print(samples, block_sequence, "CAL");
++    }
+ }
+ 
+ void FFT_AntiInterferenceCalibration_Print(const float32_t *samples,
+@@ -2011,3 +2019,475 @@
+
+     if(CurrentMeasurementMode == MEASUREMENT_MODE_ANTI_INTERFERENCE)
+         FFT_CalibrationRecord_Print(samples, block_sequence, "ACAL");
+ }
++
++/* 独立、非重叠的相位测量窗口。固定频率/阶次时只重复投影，
++   Gram逆矩阵每窗建立一次；矩阵临时量复用原CCM工作区。 */
++fft_phase_window_result_t FFT_PhaseWindow_Result;
++static struct
++{
++    float32_t inverse[FFT_FIT_PARAMETER_COUNT][FFT_FIT_PARAMETER_COUNT];
++    float32_t cos_step[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t sin_step[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t sum_cos[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t sum_sin[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t reference_peak[FFT_SIGNAL_COMPONENT_COUNT];
++    uint32_t start_ms, last_sequence, overrun_start, next_id, last_output_ms;
++    bool active, verifying, pending, have_output;
++} FFT_PhaseWindowState;
++
++static bool FFT_PhaseWindow_IsVerifying(void)
++{
++    return FFT_PhaseWindowState.active && FFT_PhaseWindowState.verifying;
++}
++
++static float32_t FFT_PhaseWindow_Wrap(float32_t radians)
++{
++    float32_t degrees = fmodf(radians * (180.0f / FFT_PI), 360.0f);
++    if(degrees < 0.0f) degrees += 360.0f;
++    if(degrees >= 360.0f) degrees = 0.0f;
++    return degrees;
++}
++
++/* 与原联合拟合使用完全相同的振荡器和每128点归一化规则。 */
++static void FFT_PhaseWindow_Step(float32_t *cosine, float32_t *sine,
++                                  uint16_t sample)
++{
++    uint16_t p;
++    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++    {
++        float32_t next_cos = cosine[p] * FFT_PhaseWindowState.cos_step[p] -
++                            sine[p] * FFT_PhaseWindowState.sin_step[p];
++        sine[p] = sine[p] * FFT_PhaseWindowState.cos_step[p] +
++                  cosine[p] * FFT_PhaseWindowState.sin_step[p];
++        cosine[p] = next_cos;
++        if(((sample & 0x7FU) == 0x7FU) && (sample + 1U < FFT_LEN))
++        {
++            float32_t amplitude;
++            arm_sqrt_f32(cosine[p] * cosine[p] + sine[p] * sine[p], &amplitude);
++            if(amplitude > 0.0f)
++            {
++                cosine[p] /= amplitude;
++                sine[p] /= amplitude;
++            }
++        }
++    }
++}
++
++static bool FFT_PhaseWindow_BuildInverse(void)
++{
++    float32_t cosine[FFT_SIGNAL_COMPONENT_COUNT], sine[FFT_SIGNAL_COMPONENT_COUNT];
++    uint16_t n = FFT_PhaseWindow_Result.count * 2U + 1U;
++    uint16_t i, row, column, p;
++    memset(FFT_Fit_Matrix, 0, sizeof(FFT_Fit_Matrix));
++    memset(FFT_PhaseWindowState.inverse, 0, sizeof(FFT_PhaseWindowState.inverse));
++    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++    {
++        float32_t bin = FFT_PhaseWindow_Result.raw_fundamental_hz *
++                        FFT_LEN / FFT_PhaseWindow_Result.sample_rate_hz *
++                        FFT_PhaseWindow_Result.order[p];
++        float32_t angle = 2.0f * FFT_PI * bin / FFT_LEN;
++        FFT_PhaseWindowState.cos_step[p] = arm_cos_f32(angle);
++        FFT_PhaseWindowState.sin_step[p] = arm_sin_f32(angle);
++        cosine[p] = 1.0f;
++        sine[p] = 0.0f;
++    }
++    for(i = 0U; i < FFT_LEN; i++)
++    {
++        FFT_Fit_Basis[0] = 1.0f;
++        for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++        {
++            FFT_Fit_Basis[2U*p+1U] = cosine[p];
++            FFT_Fit_Basis[2U*p+2U] = sine[p];
++        }
++        for(row = 0U; row < n; row++)
++            for(column = row; column < n; column++)
++                FFT_Fit_Matrix[row][column] += FFT_Fit_Basis[row] * FFT_Fit_Basis[column];
++        FFT_PhaseWindow_Step(cosine, sine, i);
++    }
++    for(row = 0U; row < n; row++)
++    {
++        for(column = row; column < n; column++)
++        {
++            FFT_Fit_Matrix[row][column] /= FFT_LEN;
++            FFT_Fit_Matrix[column][row] = FFT_Fit_Matrix[row][column];
++        }
++        FFT_PhaseWindowState.inverse[row][row] = 1.0f;
++    }
++    for(column = 0U; column < n; column++)
++    {
++        uint16_t pivot = column;
++        float32_t divisor;
++        for(row = column + 1U; row < n; row++)
++            if(fabsf(FFT_Fit_Matrix[row][column]) > fabsf(FFT_Fit_Matrix[pivot][column])) pivot = row;
++        if(!(fabsf(FFT_Fit_Matrix[pivot][column]) > 0.000001f)) return false;
++        if(pivot != column)
++        {
++            for(i = 0U; i < n; i++)
++            {
++                float32_t swap = FFT_Fit_Matrix[column][i];
++                FFT_Fit_Matrix[column][i] = FFT_Fit_Matrix[pivot][i];
++                FFT_Fit_Matrix[pivot][i] = swap;
++                swap = FFT_PhaseWindowState.inverse[column][i];
++                FFT_PhaseWindowState.inverse[column][i] = FFT_PhaseWindowState.inverse[pivot][i];
++                FFT_PhaseWindowState.inverse[pivot][i] = swap;
++            }
++        }
++        divisor = FFT_Fit_Matrix[column][column];
++        for(i = 0U; i < n; i++)
++        {
++            FFT_Fit_Matrix[column][i] /= divisor;
++            FFT_PhaseWindowState.inverse[column][i] /= divisor;
++        }
++        for(row = 0U; row < n; row++)
++        {
++            float32_t factor;
++            if(row == column) continue;
++            factor = FFT_Fit_Matrix[row][column];
++            for(i = 0U; i < n; i++)
++            {
++                FFT_Fit_Matrix[row][i] -= factor * FFT_Fit_Matrix[column][i];
++                FFT_PhaseWindowState.inverse[row][i] -= factor * FFT_PhaseWindowState.inverse[column][i];
++            }
++        }
++    }
++    return true;
++}
++
++static bool FFT_PhaseWindow_Project(const float32_t *samples,
++                                     float32_t *amplitude, float32_t *phase,
++                                     float32_t *residual)
++{
++    float32_t cosine[FFT_SIGNAL_COMPONENT_COUNT], sine[FFT_SIGNAL_COMPONENT_COUNT];
++    float32_t mean = 0.0f, energy = 0.0f;
++    uint16_t n = FFT_PhaseWindow_Result.count * 2U + 1U;
++    uint16_t i, p, row, column;
++    for(i = 0U; i < FFT_LEN; i++)
++    {
++        /* 包含NaN检查，防止无效样本经比较漏过质量门。 */
++        if(!(samples[i] > 2.0f && samples[i] < 3298.0f)) return false;
++        mean += samples[i];
++    }
++    mean /= FFT_LEN;
++    memset(FFT_Fit_Vector, 0, sizeof(FFT_Fit_Vector));
++    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++    {
++        cosine[p] = 1.0f;
++        sine[p] = 0.0f;
++    }
++    for(i = 0U; i < FFT_LEN; i++)
++    {
++        float32_t sample = samples[i] - mean;
++        FFT_Fit_Vector[0] += sample;
++        energy += sample * sample;
++        for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++        {
++            FFT_Fit_Vector[2U*p+1U] += sample * cosine[p];
++            FFT_Fit_Vector[2U*p+2U] += sample * sine[p];
++        }
++        FFT_PhaseWindow_Step(cosine, sine, i);
++    }
++    for(row = 0U; row < n; row++) FFT_Fit_Vector[row] /= FFT_LEN;
++    for(row = 0U; row < n; row++)
++    {
++        FFT_Fit_Solution[row] = 0.0f;
++        for(column = 0U; column < n; column++)
++            FFT_Fit_Solution[row] += FFT_PhaseWindowState.inverse[row][column] * FFT_Fit_Vector[column];
++    }
++    energy /= FFT_LEN;
++    mean = (energy * 0.0001f > 0.05f) ? energy * 0.0001f : 0.05f;
++    for(row = 0U; row < n; row++) energy -= FFT_Fit_Solution[row] * FFT_Fit_Vector[row];
++    if(!(energy >= -mean)) return false;
++    arm_sqrt_f32((energy > 0.0f) ? energy : 0.0f, residual);
++    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++    {
++        float32_t c = FFT_Fit_Solution[2U*p+1U], s = FFT_Fit_Solution[2U*p+2U];
++        arm_sqrt_f32(c*c+s*s, &amplitude[p]);
++        phase[p] = atan2f(c, s);
++    }
++    return true;
++}
++
++static void FFT_PhaseWindow_Finish(uint32_t flags, uint32_t now_ms)
++{
++    uint16_t p;
++    FFT_PhaseWindow_Result.flags |= flags;
++    FFT_PhaseWindow_Result.elapsed_ms = now_ms - FFT_PhaseWindowState.start_ms;
++    FFT_PhaseWindow_Result.overrun_delta = ADCs_DMA_OverrunCount - FFT_PhaseWindowState.overrun_start;
++    FFT_PhaseWindow_Result.adc_error |= ADCs_ErrorCode;
++    if(FFT_PhaseWindow_Result.adc_error != 0U) FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_ADC_ERROR;
++    if(FFT_PhaseWindow_Result.elapsed_ms > FFT_PHASE_WINDOW_MAX_MS)
++        FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_TIMEOUT;
++    if(FFT_PhaseWindow_Result.blocks < FFT_PHASE_WINDOW_MIN_BLOCKS ||
++       FFT_PhaseWindow_Result.elapsed_ms < FFT_PHASE_WINDOW_MIN_MS)
++        FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_INSUFFICIENT;
++    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++    {
++        float32_t c = FFT_PhaseWindowState.sum_cos[p], s = FFT_PhaseWindowState.sum_sin[p];
++        float32_t coherence, raw = atan2f(s, c);
++        arm_sqrt_f32(c*c+s*s, &coherence);
++        if(FFT_PhaseWindow_Result.blocks > 0U) coherence /= FFT_PhaseWindow_Result.blocks;
++        FFT_PhaseWindow_Result.coherence[p] = coherence;
++        if(!(coherence >= 0.98f)) FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_LOW_COHERENCE;
++        FFT_PhaseWindow_Result.raw_phase_deg[p] = FFT_PhaseWindow_Wrap(raw);
++        /* 保留现有系数，不能据此宣称重新标定已完成。 */
++        raw -= FFT_GetConventionalPhaseCalibrationRad(
++                    FFT_PhaseWindow_Result.raw_fundamental_hz * FFT_FREQUENCY_CALIBRATION_FACTOR * FFT_PhaseWindow_Result.order[p]);
++        raw += FFT_PhaseWindow_Result.order[p] * FFT_GetConventionalPhaseCalibrationRad(
++                    FFT_PhaseWindow_Result.raw_fundamental_hz * FFT_FREQUENCY_CALIBRATION_FACTOR);
++        FFT_PhaseWindow_Result.phase_deg[p] = FFT_PhaseWindow_Wrap(raw);
++    }
++    FFT_PhaseWindow_Result.valid = FFT_PhaseWindow_Result.flags == 0U;
++    FFT_PhaseWindowState.active = false;
++    FFT_PhaseWindowState.verifying = false;
++    FFT_PhaseWindowState.pending = true;
++}
++
++void FFT_PhaseWindow_Init(void)
++{
++    memset(&FFT_PhaseWindowState, 0, sizeof(FFT_PhaseWindowState));
++    memset(&FFT_PhaseWindow_Result, 0, sizeof(FFT_PhaseWindow_Result));
++}
++
++void FFT_PhaseWindow_Reset(void)
++{
++    /* Reset没有时钟参数：下次Process/Print补齐结束时间。 */
++    if(FFT_PhaseWindowState.active)
++    {
++        FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_RESET;
++        FFT_PhaseWindowState.verifying = true;
++    }
++    FFT_PhaseWindow_Result.valid = false;
++}
++
++bool FFT_PhaseWindow_Process(const float32_t *samples, uint32_t sample_rate_hz,
++                            uint32_t sequence, uint32_t now_ms)
++{
++    float32_t amplitude[FFT_SIGNAL_COMPONENT_COUNT], phase[FFT_SIGNAL_COMPONENT_COUNT], residual;
++    uint32_t delta;
++    uint16_t p;
++    if(!FFT_PhaseWindowState.active)
++    {
++        if(!FFT_PhaseWindowState.pending)
++            FFT_PhaseWindowState.start_ms = FFT_PhaseWindowState.have_output ?
++                                            FFT_PhaseWindowState.last_output_ms : now_ms;
++        return false;
++    }
++    if(CurrentMeasurementMode != MEASUREMENT_MODE_CONVENTIONAL ||
++       FFT_PhaseWindow_Result.voltage_scale != FFT_GetVoltageMeasurementScale() ||
++       sample_rate_hz != FFT_PhaseWindow_Result.sample_rate_hz)
++        FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_MODEL_CHANGED;
++    if(ADCs_ErrorCode != 0U) FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_ADC_ERROR;
++    if(now_ms - FFT_PhaseWindowState.start_ms >= FFT_PHASE_WINDOW_MAX_MS)
++        FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_TIMEOUT;
++    if(FFT_PhaseWindow_Result.flags != 0U)
++    {
++        FFT_PhaseWindow_Finish(0U, now_ms);
++        return CurrentMeasurementMode == MEASUREMENT_MODE_CONVENTIONAL;
++    }
++    if((FFT_PhaseWindow_Result.blocks >= FFT_PHASE_WINDOW_MIN_BLOCKS &&
++        now_ms - FFT_PhaseWindowState.start_ms >= FFT_PHASE_WINDOW_MIN_MS) ||
++       FFT_PhaseWindow_Result.blocks >= FFT_PHASE_WINDOW_MAX_BLOCKS)
++    {
++        FFT_PhaseWindowState.verifying = true;
++        return false;
++    }
++    delta = sequence - FFT_PhaseWindowState.last_sequence;
++    if(delta == 0U || delta >= 0x80000000UL)
++    {
++        FFT_PhaseWindow_Finish(FFT_PHASE_WINDOW_BAD_SEQUENCE, now_ms);
++        return true;
++    }
++    FFT_PhaseWindow_Result.skipped_blocks += delta - 1U;
++    FFT_PhaseWindowState.last_sequence = sequence;
++    FFT_PhaseWindow_Result.end_sequence = sequence;
++    if(samples == NULL || !FFT_PhaseWindow_Project(samples, amplitude, phase, &residual))
++    {
++        FFT_PhaseWindow_Finish(FFT_PHASE_WINDOW_CLIPPED | FFT_PHASE_WINDOW_FIT_FAILED, now_ms);
++        return true;
++    }
++    if(residual > FFT_PhaseWindow_Result.max_residual_rms_mv) FFT_PhaseWindow_Result.max_residual_rms_mv = residual;
++    if(!(residual <= 6.0f))
++    {
++        FFT_PhaseWindow_Finish(FFT_PHASE_WINDOW_MODEL_CHANGED, now_ms);
++        return true;
++    }
++    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++    {
++        if(!(amplitude[p] >= FFT_SIGNAL_MAG_MIN_MV &&
++             amplitude[p] >= FFT_PhaseWindowState.reference_peak[p] * 0.75f &&
++             amplitude[p] <= FFT_PhaseWindowState.reference_peak[p] * 1.25f))
++        {
++            FFT_PhaseWindow_Finish(FFT_PHASE_WINDOW_MODEL_CHANGED, now_ms);
++            return true;
++        }
++    }
++    if(FFT_PhaseWindow_Result.blocks == 0U) FFT_PhaseWindow_Result.start_sequence = sequence;
++    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++    {
++        float32_t relative = phase[p] - FFT_PhaseWindow_Result.order[p] * phase[0];
++        /* libm圆函数避免对较大相对角使用CMSIS查表时的周期边界误差。 */
++        FFT_PhaseWindowState.sum_cos[p] += cosf(relative);
++        FFT_PhaseWindowState.sum_sin[p] += sinf(relative);
++        if(FFT_PhaseWindow_Result.blocks == 0U || amplitude[p] < FFT_PhaseWindow_Result.min_peak_mv[p])
++            FFT_PhaseWindow_Result.min_peak_mv[p] = amplitude[p];
++        if(amplitude[p] > FFT_PhaseWindow_Result.max_peak_mv[p]) FFT_PhaseWindow_Result.max_peak_mv[p] = amplitude[p];
++    }
++    FFT_PhaseWindow_Result.blocks++;
++    return true;
++}
++
++static bool FFT_PhaseWindow_FullFrameMatches(void)
++{
++    uint16_t p, j;
++    if(FFT_CalibrationRawResult.peak_count != FFT_PhaseWindow_Result.count ||
++       !(fabsf(FFT_CalibrationRawResult.fundamental_freq_hz - FFT_PhaseWindow_Result.raw_fundamental_hz) <= 1.0f)) return false;
++    for(p = 0U; p < FFT_PhaseWindow_Result.count; p++)
++    {
++        for(j = 0U; j < FFT_CalibrationRawResult.peak_count; j++)
++            if(FFT_CalibrationRawResult.harmonic_order[j] == FFT_PhaseWindow_Result.order[p]) break;
++        if(j >= FFT_CalibrationRawResult.peak_count ||
++           !(FFT_CalibrationRawResult.magnitude_mv[j] >= FFT_PhaseWindowState.reference_peak[p] * 0.75f &&
++             FFT_CalibrationRawResult.magnitude_mv[j] <= FFT_PhaseWindowState.reference_peak[p] * 1.25f)) return false;
++    }
++    return true;
++}
++
++void FFT_PhaseWindow_ObserveFullFrame(bool valid, const float32_t *samples,
++                                     uint32_t sample_rate_hz,
++                                     uint32_t sequence, uint32_t now_ms)
++{
++    uint16_t p, j, count;
++    if(FFT_PhaseWindowState.pending) return;
++    if(FFT_PhaseWindowState.active && FFT_PhaseWindowState.verifying)
++    {
++        uint32_t delta = sequence - FFT_PhaseWindowState.last_sequence;
++        FFT_PhaseWindow_Result.verify_sequence = sequence;
++        if(delta == 0U || delta >= 0x80000000UL)
++            FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_BAD_SEQUENCE;
++        if(!valid || !FFT_CalibrationFrameResult.valid || !FFT_PhaseWindow_FullFrameMatches())
++            FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_MODEL_CHANGED;
++        if(samples == NULL) FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_FIT_FAILED;
++        else for(j = 0U; j < FFT_LEN; j++)
++            if(!(samples[j] > 2.0f && samples[j] < 3298.0f)) FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_CLIPPED;
++        FFT_PhaseWindow_Finish(0U, now_ms);
++        return;
++    }
++    if(CurrentMeasurementMode != MEASUREMENT_MODE_CONVENTIONAL) return;
++    if(!valid || !FFT_CalibrationFrameResult.valid || sample_rate_hz == 0U)
++    {
++        memset(&FFT_PhaseWindow_Result, 0, sizeof(FFT_PhaseWindow_Result));
++        FFT_PhaseWindow_Result.id = ++FFT_PhaseWindowState.next_id;
++        FFT_PhaseWindow_Result.verify_sequence = sequence;
++        FFT_PhaseWindow_Result.sample_rate_hz = sample_rate_hz;
++        FFT_PhaseWindow_Result.voltage_scale = FFT_GetVoltageMeasurementScale();
++        FFT_PhaseWindowState.overrun_start = ADCs_DMA_OverrunCount;
++        FFT_PhaseWindow_Finish(FFT_PHASE_WINDOW_FIT_FAILED, now_ms);
++        return;
++    }
++    count = FFT_CalibrationRawResult.peak_count;
++    if(count == 0U || count > FFT_SIGNAL_COMPONENT_COUNT) return;
++    memset(&FFT_PhaseWindow_Result, 0, sizeof(FFT_PhaseWindow_Result));
++    memset(FFT_PhaseWindowState.sum_cos, 0, sizeof(FFT_PhaseWindowState.sum_cos));
++    memset(FFT_PhaseWindowState.sum_sin, 0, sizeof(FFT_PhaseWindowState.sum_sin));
++    FFT_PhaseWindow_Result.id = ++FFT_PhaseWindowState.next_id;
++    FFT_PhaseWindow_Result.raw_fundamental_hz = FFT_CalibrationRawResult.fundamental_freq_hz;
++    FFT_PhaseWindow_Result.sample_rate_hz = sample_rate_hz;
++    FFT_PhaseWindow_Result.voltage_scale = FFT_GetVoltageMeasurementScale();
++    FFT_PhaseWindow_Result.count = count;
++    /* 排序确保第0项是实测H1，不能以最大幅度分量充当基波。 */
++    for(p = 0U; p < count; p++)
++    {
++        uint16_t best = FFT_HARMONIC_ORDER_MAX + 1U;
++        for(j = 0U; j < count; j++)
++            if(FFT_CalibrationRawResult.harmonic_order[j] < best &&
++               (p == 0U || FFT_CalibrationRawResult.harmonic_order[j] > FFT_PhaseWindow_Result.order[p-1U]))
++                best = FFT_CalibrationRawResult.harmonic_order[j];
++        if(best > FFT_HARMONIC_ORDER_MAX) return;
++        FFT_PhaseWindow_Result.order[p] = best;
++        for(j = 0U; j < count; j++) if(FFT_CalibrationRawResult.harmonic_order[j] == best) break;
++        FFT_PhaseWindowState.reference_peak[p] = FFT_CalibrationRawResult.magnitude_mv[j];
++    }
++    FFT_PhaseWindowState.active = true;
++    FFT_PhaseWindowState.verifying = false;
++    FFT_PhaseWindowState.last_sequence = sequence;
++    FFT_PhaseWindowState.overrun_start = ADCs_DMA_OverrunCount;
++    if(FFT_PhaseWindow_Result.order[0] != 1U || !FFT_PhaseWindow_BuildInverse())
++        FFT_PhaseWindow_Finish(FFT_PHASE_WINDOW_FIT_FAILED, now_ms);
++}
++
++void FFT_PhaseWindow_RecordCycles(uint32_t cycles)
++{
++    if(cycles > FFT_PhaseWindow_Result.max_processing_cycles)
++        FFT_PhaseWindow_Result.max_processing_cycles = cycles;
++}
++
++bool FFT_PhaseWindow_ApplyForDisplay(void)
++{
++    uint16_t p, j;
++    if(CurrentMeasurementMode != MEASUREMENT_MODE_CONVENTIONAL ||
++       !FFT_PhaseWindow_Result.valid) return false;
++    for(p = 0U; p < FFT_SpecAnalyzer_Result.peak_count; p++)
++        for(j = 0U; j < FFT_PhaseWindow_Result.count; j++)
++            if(FFT_SpecAnalyzer_Result.every_peak_harmonic_order[p] == FFT_PhaseWindow_Result.order[j])
++                FFT_SpecAnalyzer_Result.every_peak_phase_deg[p] = FFT_PhaseWindow_Result.phase_deg[j];
++    return true;
++}
++
++void FFT_PhaseWindow_Print(uint32_t now_ms)
++{
++    /* 主循环无ADC就绪帧时也调用，采集停滞不能静默保留有效状态。 */
++    if(FFT_PhaseWindowState.active &&
++       now_ms - FFT_PhaseWindowState.start_ms >= FFT_PHASE_WINDOW_MAX_MS)
++        FFT_PhaseWindow_Finish(FFT_PHASE_WINDOW_TIMEOUT, now_ms);
++    if(!FFT_PhaseWindowState.pending) return;
++#if USART1_TX_DEBUG_ENABLE
++    uint16_t p;
++    int length, offset;
++    FFT_PhaseWindow_Result.elapsed_ms = now_ms - FFT_PhaseWindowState.start_ms;
++    FFT_PhaseWindow_Result.overrun_delta = ADCs_DMA_OverrunCount - FFT_PhaseWindowState.overrun_start;
++    FFT_PhaseWindow_Result.adc_error |= ADCs_ErrorCode;
++    if(FFT_PhaseWindow_Result.adc_error != 0U)
++    {
++        FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_ADC_ERROR;
++        FFT_PhaseWindow_Result.valid = false;
++    }
++    /* 包括最终完整FFT和显示开销，串口发送上界另按100ms预算计入。 */
++    if(FFT_PhaseWindow_Result.elapsed_ms + 100U > FFT_PHASE_WINDOW_MAX_MS)
++    {
++        FFT_PhaseWindow_Result.flags |= FFT_PHASE_WINDOW_TIMEOUT;
++        FFT_PhaseWindow_Result.valid = false;
++    }
++    offset = snprintf(FFT_CalibrationPrintText, sizeof(FFT_CalibrationPrintText),
++        "PCAL,1,%lu,%u,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%.6f,%.6f,%.6f,%u",
++        (unsigned long)FFT_PhaseWindow_Result.id, (unsigned int)FFT_PhaseWindow_Result.valid,
++        (unsigned long)FFT_PhaseWindow_Result.flags, (unsigned long)FFT_PhaseWindow_Result.sample_rate_hz,
++        (unsigned long)FFT_PhaseWindow_Result.start_sequence, (unsigned long)FFT_PhaseWindow_Result.end_sequence,
++        (unsigned long)FFT_PhaseWindow_Result.verify_sequence, (unsigned long)FFT_PhaseWindow_Result.blocks,
++        (unsigned long)(FFT_PhaseWindow_Result.blocks * FFT_LEN),
++        (unsigned long)FFT_PhaseWindowState.start_ms, (unsigned long)now_ms,
++        (unsigned long)FFT_PhaseWindow_Result.elapsed_ms,
++        (unsigned long)FFT_PhaseWindow_Result.skipped_blocks, (unsigned long)FFT_PhaseWindow_Result.overrun_delta,
++        (unsigned long)FFT_PhaseWindow_Result.adc_error, (unsigned long)FFT_PhaseWindow_Result.max_processing_cycles,
++        (double)FFT_PhaseWindow_Result.raw_fundamental_hz, (double)FFT_PhaseWindow_Result.voltage_scale,
++        (double)FFT_PhaseWindow_Result.max_residual_rms_mv, (unsigned int)FFT_PhaseWindow_Result.count);
++    if(offset <= 0 || offset >= (int)sizeof(FFT_CalibrationPrintText)) return;
++    for(p = 0U; p < FFT_SIGNAL_COMPONENT_COUNT; p++)
++    {
++        length = snprintf(FFT_CalibrationPrintText + offset, sizeof(FFT_CalibrationPrintText) - offset,
++            ",%u,%.6f,%.6f,%.6f,%.6f,%.6f", (unsigned int)FFT_PhaseWindow_Result.order[p],
++            (double)FFT_PhaseWindow_Result.raw_phase_deg[p], (double)FFT_PhaseWindow_Result.phase_deg[p],
++            (double)FFT_PhaseWindow_Result.coherence[p], (double)FFT_PhaseWindow_Result.min_peak_mv[p],
++            (double)FFT_PhaseWindow_Result.max_peak_mv[p]);
++        if(length <= 0 || length >= (int)(sizeof(FFT_CalibrationPrintText) - offset)) return;
++        offset += length;
++    }
++    if(offset + 2 >= (int)sizeof(FFT_CalibrationPrintText)) return;
++    FFT_CalibrationPrintText[offset++] = '\r'; FFT_CalibrationPrintText[offset++] = '\n';
++    if(HAL_UART_Transmit(&huart1, (uint8_t *)FFT_CalibrationPrintText, (uint16_t)offset, 100U) != 0) return;
++#else
++    (void)now_ms;
++#endif
++    FFT_PhaseWindowState.last_output_ms = now_ms;
++    FFT_PhaseWindowState.have_output = true;
++    FFT_PhaseWindowState.pending = false;
++}

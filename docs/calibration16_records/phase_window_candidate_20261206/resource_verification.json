@@ -1,0 +1,43 @@
+{
+  "regions": [
+    {
+      "name": "ER_IROM1",
+      "bytes": 187404,
+      "limit": 524288
+    },
+    {
+      "name": "RW_CCM",
+      "bytes": 65536,
+      "limit": 65536
+    },
+    {
+      "name": "RW_IRAM1",
+      "bytes": 93144,
+      "limit": 114688
+    },
+    {
+      "name": "RW_IRAM2",
+      "bytes": 16384,
+      "limit": 16384
+    },
+    {
+      "name": "RW_BKPSRAM",
+      "bytes": 748,
+      "limit": 4096
+    }
+  ],
+  "region_deltas": {
+    "ER_IROM1": 5352,
+    "RW_CCM": 0,
+    "RW_IRAM1": 784,
+    "RW_IRAM2": 0,
+    "RW_BKPSRAM": 0
+  },
+  "static_max_stack_bytes": 856,
+  "reserved_stack_bytes": 1024,
+  "unknown_stack_information_remains": true,
+  "changed_existing_RAM_symbols": 11,
+  "source_hashes_match_host_and_target_build": true,
+  "target_cycles_not_measured": true,
+  "flashed": false
+}

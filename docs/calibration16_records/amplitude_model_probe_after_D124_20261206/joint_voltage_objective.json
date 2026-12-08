@@ -1,0 +1,361 @@
+{
+  "study": "联合单帧电压目标的探索性离线优化",
+  "models": {
+    "frequency_cubic": {
+      "coefficients": [
+        0.0058922178564905165,
+        0.10356385307066482,
+        -0.12952024480355565,
+        0.09006513266460192
+      ],
+      "history": [
+        {
+          "iteration": 0,
+          "objective_power": 2,
+          "max_error_mv": 1.1419934724913219,
+          "step_accepted": true
+        },
+        {
+          "iteration": 1,
+          "objective_power": 2,
+          "max_error_mv": 1.1357064724913357,
+          "step_accepted": true
+        },
+        {
+          "iteration": 2,
+          "objective_power": 6,
+          "max_error_mv": 1.1358284724913403,
+          "step_accepted": true
+        },
+        {
+          "iteration": 3,
+          "objective_power": 6,
+          "max_error_mv": 0.9891154724913349,
+          "step_accepted": true
+        },
+        {
+          "iteration": 4,
+          "objective_power": 6,
+          "max_error_mv": 0.9818674724913308,
+          "step_accepted": true
+        },
+        {
+          "iteration": 5,
+          "objective_power": 6,
+          "max_error_mv": 0.9826304724913371,
+          "step_accepted": false
+        }
+      ],
+      "training": {
+        "max_voltage_error_mv": 0.9826304724913371,
+        "all_within_1mv": true,
+        "max_by_type": {
+          "peak": 0.7491632628708516,
+          "vpp": 0.9826304724913371,
+          "rms": 0.34557707498704104
+        }
+      },
+      "leave_one_configuration_out": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "max_voltage_error_mv": 0.5879520104141989,
+          "all_within_1mv": true,
+          "max_by_type": {
+            "peak": 0.20877034687604556,
+            "vpp": 0.5879520104141989,
+            "rms": 0.1102698129183537
+          }
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "max_voltage_error_mv": 0.8445590000000038,
+          "all_within_1mv": true,
+          "max_by_type": {
+            "peak": 0.7883124561209378,
+            "vpp": 0.8445590000000038,
+            "rms": 0.28511723519996224
+          }
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "max_voltage_error_mv": 0.6535774335166948,
+          "all_within_1mv": true,
+          "max_by_type": {
+            "peak": 0.6535774335166948,
+            "vpp": 0.4727330000000052,
+            "rms": 0.21974689072021647
+          }
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "max_voltage_error_mv": 0.8315505999999999,
+          "all_within_1mv": true,
+          "max_by_type": {
+            "peak": 0.6977953736655778,
+            "vpp": 0.8315505999999999,
+            "rms": 0.297305874987039
+          }
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "max_voltage_error_mv": 0.8595889999999997,
+          "all_within_1mv": true,
+          "max_by_type": {
+            "peak": 0.4229725671995652,
+            "vpp": 0.8595889999999997,
+            "rms": 0.3295830648000333
+          }
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "max_voltage_error_mv": 0.9122769999999889,
+          "all_within_1mv": true,
+          "max_by_type": {
+            "peak": 0.4545649699962411,
+            "vpp": 0.9122769999999889,
+            "rms": 0.3105019648000251
+          }
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "max_voltage_error_mv": 1.485392472491327,
+          "all_within_1mv": false,
+          "max_by_type": {
+            "peak": 0.6858925295984619,
+            "vpp": 1.485392472491327,
+            "rms": 0.477950268114526
+          }
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "max_voltage_error_mv": 0.9763870000000026,
+          "all_within_1mv": true,
+          "max_by_type": {
+            "peak": 0.4685808060741863,
+            "vpp": 0.9763870000000026,
+            "rms": 0.3521188226800547
+          }
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "max_voltage_error_mv": 0.9828491000000028,
+          "all_within_1mv": true,
+          "max_by_type": {
+            "peak": 0.49099974763503695,
+            "vpp": 0.9828491000000028,
+            "rms": 0.3518503749870412
+          }
+        }
+      ],
+      "held_out_max_voltage_error_mv": 1.485392472491327,
+      "held_out_all_within_1mv": false
+    },
+    "gain_linear_offset_linear": {
+      "coefficients": [
+        0.008089556419593923,
+        0.057214804337347276,
+        -0.03401655628780325,
+        0.17882131931958148
+      ],
+      "history": [
+        {
+          "iteration": 0,
+          "objective_power": 2,
+          "max_error_mv": 1.4085334724913423,
+          "step_accepted": true
+        },
+        {
+          "iteration": 1,
+          "objective_power": 2,
+          "max_error_mv": 1.3450874724913433,
+          "step_accepted": true
+        },
+        {
+          "iteration": 2,
+          "objective_power": 6,
+          "max_error_mv": 1.344324472491337,
+          "step_accepted": true
+        },
+        {
+          "iteration": 3,
+          "objective_power": 6,
+          "max_error_mv": 1.1305494724913387,
+          "step_accepted": true
+        },
+        {
+          "iteration": 4,
+          "objective_power": 6,
+          "max_error_mv": 1.087794472491339,
+          "step_accepted": true
+        },
+        {
+          "iteration": 5,
+          "objective_power": 6,
+          "max_error_mv": 1.0917304724913208,
+          "step_accepted": true
+        },
+        {
+          "iteration": 6,
+          "objective_power": 6,
+          "max_error_mv": 1.0896254724913206,
+          "step_accepted": true
+        },
+        {
+          "iteration": 7,
+          "objective_power": 6,
+          "max_error_mv": 1.0897774724913347,
+          "step_accepted": false
+        }
+      ],
+      "training": {
+        "max_voltage_error_mv": 1.0897774724913347,
+        "all_within_1mv": false,
+        "max_by_type": {
+          "peak": 0.8148637864646622,
+          "vpp": 1.0897774724913347,
+          "rms": 0.3640815681145284
+        }
+      },
+      "leave_one_configuration_out": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "max_voltage_error_mv": 1.0377355104142083,
+          "all_within_1mv": false,
+          "max_by_type": {
+            "peak": 0.3221748463829375,
+            "vpp": 1.0377355104142083,
+            "rms": 0.16056461291835333
+          }
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "max_voltage_error_mv": 0.784653902539894,
+          "all_within_1mv": true,
+          "max_by_type": {
+            "peak": 0.784653902539894,
+            "vpp": 0.529358000000002,
+            "rms": 0.23790826480002636
+          }
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "max_voltage_error_mv": 0.7098389999999881,
+          "all_within_1mv": true,
+          "max_by_type": {
+            "peak": 0.6921337082344472,
+            "vpp": 0.7098389999999881,
+            "rms": 0.30743149072021936
+          }
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "max_voltage_error_mv": 0.9650573999999992,
+          "all_within_1mv": true,
+          "max_by_type": {
+            "peak": 0.8529313828524074,
+            "vpp": 0.9650573999999992,
+            "rms": 0.3649919749870385
+          }
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "max_voltage_error_mv": 2.1493680000000097,
+          "all_within_1mv": false,
+          "max_by_type": {
+            "peak": 1.0681760976045922,
+            "vpp": 2.1493680000000097,
+            "rms": 0.7617806648000283
+          }
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "max_voltage_error_mv": 0.5694269999999904,
+          "all_within_1mv": true,
+          "max_by_type": {
+            "peak": 0.2863025754077597,
+            "vpp": 0.5694269999999904,
+            "rms": 0.18623263519997124
+          }
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "max_voltage_error_mv": 1.7034864724913348,
+          "all_within_1mv": false,
+          "max_by_type": {
+            "peak": 0.6589620299137664,
+            "vpp": 1.7034864724913348,
+            "rms": 0.483168768114524
+          }
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "max_voltage_error_mv": 1.1934699999999978,
+          "all_within_1mv": false,
+          "max_by_type": {
+            "peak": 0.5751655020299538,
+            "vpp": 1.1934699999999978,
+            "rms": 0.441941622680055
+          }
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "max_voltage_error_mv": 0.8519515999999996,
+          "all_within_1mv": true,
+          "max_by_type": {
+            "peak": 0.42553070088661826,
+            "vpp": 0.8519515999999996,
+            "rms": 0.3111932749870405
+          }
+        }
+      ],
+      "held_out_max_voltage_error_mv": 2.1493680000000097,
+      "held_out_all_within_1mv": false
+    }
+  },
+  "reconstruction_calls": 1108,
+  "diagnostics_used_for_exploratory_fit": true,
+  "no_V_data_used": true,
+  "production_code_changed": false,
+  "flash_written": false,
+  "historical_pass_status_changed": false,
+  "amplitude_acceptance_window_unchanged": true,
+  "ready_for_application": false
+}

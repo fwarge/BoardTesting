@@ -1,0 +1,36 @@
+{
+  "model_frozen_before_new_data": true,
+  "coefficients": [
+    0.005155355813579866,
+    0.09391582078032526,
+    -0.11151379656112519,
+    0.08498385087807012
+  ],
+  "sensitivity": [
+    {
+      "point": "D117",
+      "frozen_H1_gain": 1.03485779842322,
+      "max_peak_error_mv": 0.5129162018541962,
+      "mean_peak_error_mv": -0.38344375210330384,
+      "analytic_90degree_2A1_max_vpp_error_mv": 1.0258324037083923
+    },
+    {
+      "point": "D117R",
+      "frozen_H1_gain": 1.03485779842322,
+      "max_peak_error_mv": 0.3306518721069125,
+      "mean_peak_error_mv": -0.19549381659355447,
+      "analytic_90degree_2A1_max_vpp_error_mv": 0.661303744213825
+    },
+    {
+      "point": "D118",
+      "frozen_H1_gain": 1.03485779842322,
+      "max_peak_error_mv": 0.29318140416172866,
+      "mean_peak_error_mv": -0.07928548159060256,
+      "analytic_90degree_2A1_max_vpp_error_mv": 0.5863628083234573
+    }
+  ],
+  "not_actual_multitone_reconstruction": true,
+  "not_applied": true,
+  "no_pass_claim": true,
+  "note": "不使用显示长窗口幅度均值代替原CAL逐帧，不凭近似结果调整全局倍率。"
+}

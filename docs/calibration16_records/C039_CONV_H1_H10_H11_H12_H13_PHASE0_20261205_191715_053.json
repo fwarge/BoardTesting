@@ -1,0 +1,90 @@
+{
+  "point_id": "C039_CONV_H1_H10_H11_H12_H13_PHASE0",
+  "port": "COM14",
+  "baud": 921600,
+  "format": "8N1",
+  "started_utc": "2026-12-05T11:17:15.0708659Z",
+  "completed_utc": "2026-12-05T11:17:51.4738907Z",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C039_CONV_H1_H10_H11_H12_H13_PHASE0_20261205_191715_053.csv",
+  "accepted_records": 32,
+  "usable_records": 32,
+  "requested_usable_records": 32,
+  "discarded_lines": 0,
+  "error": null,
+  "reference_status": "pending_source_amplitude_and_physical_termination_recheck",
+  "dataset_role": "amplitude_or_termination_anomaly_diagnostic",
+  "eligible_for_main_calibration_fit": false,
+  "used_for_fitting": false,
+  "fit_exclusion_reason": "Measured total Vpp about1.96 times planned. User explicitly answered that source amplitude or physical termination needs rechecking. Reference truth is unresolved; this is not an acceptance or calibration-fit sample.",
+  "planned_reference": {
+    "point_id": "C039_CONV_H1_H10_H11_H12_H13_PHASE0",
+    "components": [
+      {
+        "order": 1,
+        "frequency_hz": 20000,
+        "amplitude_mVpp": 80,
+        "amplitude_peak_mv": 40,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 10,
+        "frequency_hz": 200000,
+        "amplitude_mVpp": 30,
+        "amplitude_peak_mv": 15,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 11,
+        "frequency_hz": 220000,
+        "amplitude_mVpp": 30,
+        "amplitude_peak_mv": 15,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 12,
+        "frequency_hz": 240000,
+        "amplitude_mVpp": 30,
+        "amplitude_peak_mv": 15,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 13,
+        "frequency_hz": 260000,
+        "amplitude_mVpp": 30,
+        "amplitude_peak_mv": 15,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      }
+    ],
+    "ideal_total_vpp_mv": 138.22406560010091,
+    "ideal_ac_rms_mv": 35.35533905932738,
+    "minimum_mv": -69.11203280005043,
+    "maximum_mv": 69.11203280005047,
+    "stationary_points_checked": 26,
+    "method": "Bracket all derivative sign changes across16384 intervals, bisect55 times, evaluate all extrema and endpoints.",
+    "status": "planned_not_measured",
+    "source_settings_confirmed": false,
+    "measurement_mode": 1,
+    "source_load_ohm": 50,
+    "physical_termination_ohm": 51,
+    "physical_termination_location": "filter input",
+    "source_offset_v": 0,
+    "external_interference": false,
+    "expected_orders": [
+      1,
+      10,
+      11,
+      12,
+      13
+    ],
+    "expected_component_count": 5,
+    "source_waveform": "H1 plus H10/H11/H12/H13 only",
+    "setup_change": "Replace H6/H7/H8/H9 with H10/H11/H12/H13; keep H1,total5 components,all phases0 degrees."
+  },
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C039_CONV_H1_H10_H11_H12_H13_PHASE0_20261205_191715_053_summary.json",
+  "user_response": "需要重新核对幅度或端接"
+}

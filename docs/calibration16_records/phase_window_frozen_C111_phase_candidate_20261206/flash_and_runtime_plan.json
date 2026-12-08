@@ -1,0 +1,18 @@
+{
+  "status": "applied_flashed_readback_verified_D116_this_configuration_pass",
+  "flashing_approved": true,
+  "source_application_approved": true,
+  "flash_written": true,
+  "build_directory": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\phase_window_frozen_C111_20261206_195548",
+  "hex_sha256": "7808840fd77b85f2d958a361093042a41deccbf5b037171bfb2f58a068685bfd",
+  "onboard_baseline_hex": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\phase_window_component_major_20261206_193244\\BoardTesting.hex",
+  "onboard_baseline_hex_sha256": "f20d64450b4dc8dbeb8e0f21398257d2d7ee626108921d3104fd6082c82a052b",
+  "rollback_image": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\phase_window_component_major_20261206_193244\\BoardTesting.hex",
+  "source_scope": "Only FFT.h four conventional phase macros C0/C2/C3/C4, exactly staged header; no refit, no amplitude/frequency/ADC/window/anti change.",
+  "frozen_fit_sha256": "604545f9faecdd27e8d3c4add567aa389a628b24fba037480ddf8926476208c9",
+  "formal_coverage_increment": 0,
+  "next_diagnostic": "D116_FROZEN_C111_PHASE_C082",
+  "production_header_modified": true,
+  "runtime_receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\phase_window_frozen_C111_20261206_195548\\deployment_20261206_200419_072144\\runtime_validation.json",
+  "runtime_result": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\phase_window_frozen_C111_phase_candidate_20261206\\D116_runtime_result.json"
+}

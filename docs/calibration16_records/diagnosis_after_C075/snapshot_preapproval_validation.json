@@ -1,0 +1,40 @@
+{
+  "tcl_control_flow_tests": [
+    {
+      "case": "success",
+      "halting_calls": 3,
+      "resume_calls": 3,
+      "final_mock_state": "running",
+      "expected_error": null,
+      "no_real_device_commands": true
+    },
+    {
+      "case": "not_ready",
+      "halting_calls": 1,
+      "resume_calls": 1,
+      "final_mock_state": "running",
+      "expected_error": "ADC snapshot incomplete; resume was attempted",
+      "no_real_device_commands": true
+    },
+    {
+      "case": "invalid_pointer",
+      "halting_calls": 1,
+      "resume_calls": 1,
+      "final_mock_state": "running",
+      "expected_error": "ADC snapshot incomplete; resume was attempted",
+      "no_real_device_commands": true
+    },
+    {
+      "case": "read_failure",
+      "halting_calls": 1,
+      "resume_calls": 1,
+      "final_mock_state": "running",
+      "expected_error": "ADC snapshot incomplete; resume was attempted",
+      "no_real_device_commands": true
+    }
+  ],
+  "explicit_approval_guard_test": "passed",
+  "real_openocd_executions": 0,
+  "live_halt_or_snapshot_performed": false,
+  "mock_directories_contain_no_real_adc_frames": true
+}

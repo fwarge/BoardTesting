@@ -1,0 +1,110 @@
+{
+  "point_id": "A001_ANTI",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\A001_ANTI_20261204_221158_926.csv",
+  "csv_sha256": "e68eb79f215302f8acd41dd882c954b9409ddaa942825e1ea25afe4f86aa9db5",
+  "records": 32,
+  "reference_status": "confirmed_by_user",
+  "known_conditions": {
+    "source_load_ohm": 50,
+    "impedance_matched": true,
+    "measurement_mode": 2,
+    "software_voltage_factor": 1.0,
+    "analog_chain": [
+      "signal source",
+      "bias module",
+      "filter",
+      "ADC"
+    ]
+  },
+  "proposed_reference": null,
+  "used_for_fitting": false,
+  "statistics": {
+    "fundamental_raw_hz": {
+      "mean": 49989.46020459375,
+      "median": 49989.539062,
+      "stddev": 0.44608485364987266,
+      "minimum": 49987.015625,
+      "maximum": 49989.539062
+    },
+    "fundamental_frame_hz": {
+      "mean": 50500.0,
+      "median": 50500.0,
+      "stddev": 0.0,
+      "minimum": 50500.0,
+      "maximum": 50500.0
+    },
+    "vpp_frame_mv": {
+      "mean": 73.3112496875,
+      "median": 73.28330199999999,
+      "stddev": 0.3412063654959141,
+      "minimum": 72.821747,
+      "maximum": 74.092964
+    },
+    "rms_frame_mv": {
+      "mean": 25.91944090625,
+      "median": 25.909560499999998,
+      "stddev": 0.12063468661353483,
+      "minimum": 25.746376,
+      "maximum": 26.19582
+    },
+    "row0_amplitude_raw_peak_mv": {
+      "mean": 48.619544625,
+      "median": 48.601003500000004,
+      "stddev": 0.226356257398384,
+      "minimum": 48.294807,
+      "maximum": 49.138134
+    },
+    "row0_amplitude_frame_peak_mv": {
+      "mean": 36.655624875,
+      "median": 36.641650999999996,
+      "stddev": 0.1706032804878316,
+      "minimum": 36.410873,
+      "maximum": 37.046482
+    },
+    "adc_mean_mv": {
+      "mean": 163.31679578125,
+      "median": 163.348175,
+      "stddev": 0.2689034694195185,
+      "minimum": 162.822266,
+      "maximum": 163.843735
+    },
+    "dc_adc_fit_mv": {
+      "mean": 163.320947125,
+      "median": 163.2994075,
+      "stddev": 0.22874216691312638,
+      "minimum": 162.816101,
+      "maximum": 163.77977
+    }
+  },
+  "confirmed_reference": {
+    "source_waveform": "sine only",
+    "fundamental_hz": 50000,
+    "source_vpp_mv": 100,
+    "source_peak_mv": 50,
+    "start_phase_deg": 0,
+    "source_offset_v": 0,
+    "external_interference": false,
+    "source_load_ohm": 50,
+    "impedance_matched": true,
+    "analog_chain": [
+      "signal source",
+      "bias module",
+      "filter",
+      "ADC"
+    ],
+    "reference_plane": "signal-source output before bias module and filter",
+    "expected_input_vpp_mv": 100,
+    "expected_input_ac_rms_mv": 35.35533905932737,
+    "confirmation": "User explicitly confirmed A001 settings and frontend order in this chat."
+  },
+  "current_calibrated_errors_mean": {
+    "fundamental_hz": 500.0,
+    "vpp_mv": -26.688750312500005,
+    "ac_rms_mv": -9.435898153077371,
+    "h1_peak_mv": -13.344375125
+  },
+  "fitting_status": "A001 recorded; waiting for frequency, amplitude and harmonic-phase coverage before fitting coefficients.",
+  "dataset_role": "single_tone_diagnostic",
+  "eligible_for_main_calibration_fit": false,
+  "classification_reason": "Latest user constraint requires fundamental plus 1 to 4 higher harmonics for formal calibration. Preserve this pure-fundamental record as diagnostic evidence."
+}

@@ -1,0 +1,15 @@
+{
+  "point_id": "D115_INPUT_ABSENT_CONFIRMATION",
+  "port": "COM14",
+  "baud": 921600,
+  "format": "8N1",
+  "started_utc": "2026-12-06T11:40:12.5349136Z",
+  "completed_utc": "2026-12-06T11:40:17.6184137Z",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D115_INPUT_ABSENT_CONFIRMATION_20261206_194012_517.csv",
+  "accepted_records": 0,
+  "usable_records": 0,
+  "requested_usable_records": 4,
+  "discarded_lines": 3,
+  "error": null,
+  "reference_status": "Signal-source settings must be recorded separately before fitting."
+}

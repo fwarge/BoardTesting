@@ -1,0 +1,126 @@
+{
+  "port": "COM14",
+  "baud": 921600,
+  "records_count": 5,
+  "anti_interference_link_passed": true,
+  "reference_settings_confirmed": false,
+  "used_for_calibration": false,
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\ANTI_LINK_CHECK_20261204_221126_620.csv",
+  "records": [
+    {
+      "type": "ACAL",
+      "mode": "2",
+      "load_factor": "1.000000",
+      "valid": "1",
+      "components_count": "1",
+      "fundamental_raw_hz": "49989.539062",
+      "fundamental_hz": "50500.000",
+      "vpp_mv": "74.740067",
+      "rms_mv": "26.424604",
+      "components": [
+        {
+          "order": "1",
+          "frequency_hz": "50500.000",
+          "raw_peak_mv": "49.567429",
+          "calibrated_peak_mv": "37.370033",
+          "raw_relative_phase_deg": "0.000000",
+          "relative_phase_deg": "0.000000"
+        }
+      ],
+      "saturated": "0",
+      "adc_error": "0"
+    },
+    {
+      "type": "ACAL",
+      "mode": "2",
+      "load_factor": "1.000000",
+      "valid": "1",
+      "components_count": "1",
+      "fundamental_raw_hz": "49989.539062",
+      "fundamental_hz": "50500.000",
+      "vpp_mv": "74.612381",
+      "rms_mv": "26.379459",
+      "components": [
+        {
+          "order": "1",
+          "frequency_hz": "50500.000",
+          "raw_peak_mv": "49.482719",
+          "calibrated_peak_mv": "37.306190",
+          "raw_relative_phase_deg": "0.000000",
+          "relative_phase_deg": "0.000000"
+        }
+      ],
+      "saturated": "0",
+      "adc_error": "0"
+    },
+    {
+      "type": "ACAL",
+      "mode": "2",
+      "load_factor": "1.000000",
+      "valid": "1",
+      "components_count": "1",
+      "fundamental_raw_hz": "49989.539062",
+      "fundamental_hz": "50500.000",
+      "vpp_mv": "74.882286",
+      "rms_mv": "26.474886",
+      "components": [
+        {
+          "order": "1",
+          "frequency_hz": "50500.000",
+          "raw_peak_mv": "49.661777",
+          "calibrated_peak_mv": "37.441143",
+          "raw_relative_phase_deg": "0.000000",
+          "relative_phase_deg": "0.000000"
+        }
+      ],
+      "saturated": "0",
+      "adc_error": "0"
+    },
+    {
+      "type": "ACAL",
+      "mode": "2",
+      "load_factor": "1.000000",
+      "valid": "1",
+      "components_count": "1",
+      "fundamental_raw_hz": "49989.539062",
+      "fundamental_hz": "50500.000",
+      "vpp_mv": "74.556808",
+      "rms_mv": "26.359812",
+      "components": [
+        {
+          "order": "1",
+          "frequency_hz": "50500.000",
+          "raw_peak_mv": "49.445854",
+          "calibrated_peak_mv": "37.278404",
+          "raw_relative_phase_deg": "0.000000",
+          "relative_phase_deg": "0.000000"
+        }
+      ],
+      "saturated": "0",
+      "adc_error": "0"
+    },
+    {
+      "type": "ACAL",
+      "mode": "2",
+      "load_factor": "1.000000",
+      "valid": "1",
+      "components_count": "1",
+      "fundamental_raw_hz": "49989.539062",
+      "fundamental_hz": "50500.000",
+      "vpp_mv": "74.644951",
+      "rms_mv": "26.390976",
+      "components": [
+        {
+          "order": "1",
+          "frequency_hz": "50500.000",
+          "raw_peak_mv": "49.504326",
+          "calibrated_peak_mv": "37.322475",
+          "raw_relative_phase_deg": "0.000000",
+          "relative_phase_deg": "0.000000"
+        }
+      ],
+      "saturated": "0",
+      "adc_error": "0"
+    }
+  ]
+}

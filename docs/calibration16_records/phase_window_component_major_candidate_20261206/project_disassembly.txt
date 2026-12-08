@@ -1,0 +1,209 @@
+    FFT_PhaseWindow_Project
+        0x08005ccc:    e92d4fff    -..O    PUSH     {r0-r11,lr}
+        0x08005cd0:    4607        .F      MOV      r7,r0
+        0x08005cd2:    ed2d8b0a    -...    VPUSH    {d8-d12}
+        0x08005cd6:    b081        ..      SUB      sp,sp,#4
+        0x08005cd8:    ed9f9a91    ....    VLDR     s18,[pc,#580] ; [0x8005f20] = 0
+        0x08005cdc:    4891        .H      LDR      r0,[pc,#580] ; [0x8005f24] = 0x2000f0a8
+        0x08005cde:    2101        .!      MOVS     r1,#1
+        0x08005ce0:    eeb00a49    ..I.    VMOV.F32 s0,s18
+        0x08005ce4:    f8b080aa    ....    LDRH     r8,[r0,#0xaa]
+        0x08005ce8:    078b        ..      LSLS     r3,r1,#30
+        0x08005cea:    eb010048    ..H.    ADD      r0,r1,r8,LSL #1
+        0x08005cee:    b285        ..      UXTH     r5,r0
+        0x08005cf0:    2000        .       MOVS     r0,#0
+        0x08005cf2:    4a8d        .J      LDR      r2,[pc,#564] ; [0x8005f28] = 0x454e2000
+        0x08005cf4:    eef0aa40    ..@.    VMOV.F32 s21,s0
+        0x08005cf8:    ea5f3401    _..4    LSLS.W   r4,r1,#12
+        0x08005cfc:    eb070180    ....    ADD      r1,r7,r0,LSL #2
+        0x08005d00:    edd10a00    ....    VLDR     s1,[r1,#0]
+        0x08005d04:    ee101a90    ....    VMOV     r1,s1
+        0x08005d08:    4299        .B      CMP      r1,r3
+        0x08005d0a:    dd7d        }.      BLE      0x8005e08 ; FFT_PhaseWindow_Project + 316
+        0x08005d0c:    ee101a90    ....    VMOV     r1,s1
+        0x08005d10:    4291        .B      CMP      r1,r2
+        0x08005d12:    da79        y.      BGE      0x8005e08 ; FFT_PhaseWindow_Project + 316
+        0x08005d14:    ee300a80    0...    VADD.F32 s0,s1,s0
+        0x08005d18:    1c40        @.      ADDS     r0,r0,#1
+        0x08005d1a:    b280        ..      UXTH     r0,r0
+        0x08005d1c:    42a0        .B      CMP      r0,r4
+        0x08005d1e:    d3ed        ..      BCC      0x8005cfc ; FFT_PhaseWindow_Project + 48
+        0x08005d20:    ed9fba82    ....    VLDR     s22,[pc,#520] ; [0x8005f2c] = 0x39800000
+        0x08005d24:    212c        ,!      MOVS     r1,#0x2c
+        0x08005d26:    4882        .H      LDR      r0,[pc,#520] ; [0x8005f30] = 0x1000c1e4
+        0x08005d28:    ee60ba0b    `...    VMUL.F32 s23,s0,s22
+        0x08005d2c:    f7fbfe86    ....    BL       __aeabi_memclr4 ; 0x8001a3c
+        0x08005d30:    4980        .I      LDR      r1,[pc,#512] ; [0x8005f34] = 0x1000c000
+        0x08005d32:    2000        .       MOVS     r0,#0
+        0x08005d34:    eb070280    ....    ADD      r2,r7,r0,LSL #2
+        0x08005d38:    edd10a79    ..y.    VLDR     s1,[r1,#0x1e4]
+        0x08005d3c:    ed920a00    ....    VLDR     s0,[r2,#0]
+        0x08005d40:    1c40        @.      ADDS     r0,r0,#1
+        0x08005d42:    b280        ..      UXTH     r0,r0
+        0x08005d44:    ee300a6b    0.k.    VSUB.F32 s0,s0,s23
+        0x08005d48:    46a2        .F      MOV      r10,r4
+        0x08005d4a:    4689        .F      MOV      r9,r1
+        0x08005d4c:    4550        PE      CMP      r0,r10
+        0x08005d4e:    ee40aa00    @...    VMLA.F32 s21,s0,s0
+        0x08005d52:    ee700a80    p...    VADD.F32 s1,s1,s0
+        0x08005d56:    edc10a79    ..y.    VSTR     s1,[r1,#0x1e4]
+        0x08005d5a:    d3eb        ..      BCC      0x8005d34 ; FFT_PhaseWindow_Project + 104
+        0x08005d5c:    f8dfb1c4    ....    LDR      r11,[pc,#452] ; [0x8005f24] = 0x2000f0a8
+        0x08005d60:    2600        .&      MOVS     r6,#0
+        0x08005d62:    f10b0bb0    ....    ADD      r11,r11,#0xb0
+        0x08005d66:    e04b        K.      B        0x8005e00 ; FFT_PhaseWindow_Project + 308
+        0x08005d68:    eb0b0086    ....    ADD      r0,r11,r6,LSL #2
+        0x08005d6c:    eef09a49    ..I.    VMOV.F32 s19,s18
+        0x08005d70:    edd0ca79    ..y.    VLDR     s25,[r0,#0x1e4]
+        0x08005d74:    ed90ca7e    ..~.    VLDR     s24,[r0,#0x1f8]
+        0x08005d78:    eef78a00    ....    VMOV.F32 s17,#1.00000000
+        0x08005d7c:    eeb08a69    ..i.    VMOV.F32 s16,s19
+        0x08005d80:    eeb0aa69    ..i.    VMOV.F32 s20,s19
+        0x08005d84:    f05f0400    _...    MOVS.W   r4,#0
+        0x08005d88:    eb070084    ....    ADD      r0,r7,r4,LSL #2
+        0x08005d8c:    ed900a00    ....    VLDR     s0,[r0,#0]
+        0x08005d90:    43e0        .C      MVNS     r0,r4
+        0x08005d92:    0640        @.      LSLS     r0,r0,#25
+        0x08005d94:    ee300a6b    0.k.    VSUB.F32 s0,s0,s23
+        0x08005d98:    ee00aa28    ..(.    VMLA.F32 s20,s0,s17
+        0x08005d9c:    ee409a08    @...    VMLA.F32 s19,s0,s16
+        0x08005da0:    ee280aac    (...    VMUL.F32 s0,s17,s25
+        0x08005da4:    ee080a4c    ..L.    VMLS.F32 s0,s16,s24
+        0x08005da8:    ee288a2c    (.,.    VMUL.F32 s16,s16,s25
+        0x08005dac:    ee088a8c    ....    VMLA.F32 s16,s17,s24
+        0x08005db0:    eef08a40    ..@.    VMOV.F32 s17,s0
+        0x08005db4:    d118        ..      BNE      0x8005de8 ; FFT_PhaseWindow_Project + 284
+        0x08005db6:    1c60        `.      ADDS     r0,r4,#1
+        0x08005db8:    4550        PE      CMP      r0,r10
+        0x08005dba:    d215        ..      BCS      0x8005de8 ; FFT_PhaseWindow_Project + 284
+        0x08005dbc:    ee280aa8    (...    VMUL.F32 s0,s17,s17
+        0x08005dc0:    4668        hF      MOV      r0,sp
+        0x08005dc2:    ee080a08    ....    VMLA.F32 s0,s16,s16
+        0x08005dc6:    f005f97f    ....    BL       arm_sqrt_f32 ; 0x800b0c8
+        0x08005dca:    ed9d0a00    ....    VLDR     s0,[sp,#0]
+        0x08005dce:    eeb50ac0    ....    VCMPE.F32 s0,#0.0
+        0x08005dd2:    eef1fa10    ....    VMRS     APSR_nzcv,FPSCR
+        0x08005dd6:    dd07        ..      BLE      0x8005de8 ; FFT_PhaseWindow_Project + 284
+        0x08005dd8:    eef00a68    ..h.    VMOV.F32 s1,s17
+        0x08005ddc:    eec08a80    ....    VDIV.F32 s17,s1,s0
+        0x08005de0:    eec80a00    ....    VDIV.F32 s1,s16,s0
+        0x08005de4:    eeb08a60    ..`.    VMOV.F32 s16,s1
+        0x08005de8:    1c64        d.      ADDS     r4,r4,#1
+        0x08005dea:    b2a4        ..      UXTH     r4,r4
+        0x08005dec:    4554        TE      CMP      r4,r10
+        0x08005dee:    d3cb        ..      BCC      0x8005d88 ; FFT_PhaseWindow_Project + 188
+        0x08005df0:    eb0900c6    ....    ADD      r0,r9,r6,LSL #3
+        0x08005df4:    1c76        v.      ADDS     r6,r6,#1
+        0x08005df6:    ed80aa7a    ..z.    VSTR     s20,[r0,#0x1e8]
+        0x08005dfa:    edc09a7b    ..{.    VSTR     s19,[r0,#0x1ec]
+        0x08005dfe:    b2b6        ..      UXTH     r6,r6
+        0x08005e00:    4546        FE      CMP      r6,r8
+        0x08005e02:    d3b1        ..      BCC      0x8005d68 ; FFT_PhaseWindow_Project + 156
+        0x08005e04:    2000        .       MOVS     r0,#0
+        0x08005e06:    e000        ..      B        0x8005e0a ; FFT_PhaseWindow_Project + 318
+        0x08005e08:    e057        W.      B        0x8005eba ; FFT_PhaseWindow_Project + 494
+        0x08005e0a:    464e        NF      MOV      r6,r9
+        0x08005e0c:    e00a        ..      B        0x8005e24 ; FFT_PhaseWindow_Project + 344
+        0x08005e0e:    bf00        ..      NOP      
+        0x08005e10:    eb060180    ....    ADD      r1,r6,r0,LSL #2
+        0x08005e14:    1c40        @.      ADDS     r0,r0,#1
+        0x08005e16:    ed910a79    ..y.    VLDR     s0,[r1,#0x1e4]
+        0x08005e1a:    b280        ..      UXTH     r0,r0
+        0x08005e1c:    ee200a0b     ...    VMUL.F32 s0,s0,s22
+        0x08005e20:    ed810a79    ..y.    VSTR     s0,[r1,#0x1e4]
+        0x08005e24:    42a8        .B      CMP      r0,r5
+        0x08005e26:    d3f3        ..      BCC      0x8005e10 ; FFT_PhaseWindow_Project + 324
+        0x08005e28:    2100        .!      MOVS     r1,#0
+        0x08005e2a:    465b        [F      MOV      r3,r11
+        0x08005e2c:    e020         .      B        0x8005e70 ; FFT_PhaseWindow_Project + 420
+        0x08005e2e:    bf00        ..      NOP      
+        0x08005e30:    eb060281    ....    ADD      r2,r6,r1,LSL #2
+        0x08005e34:    eb010441    ..A.    ADD      r4,r1,r1,LSL #1
+        0x08005e38:    eb0404c1    ....    ADD      r4,r4,r1,LSL #3
+        0x08005e3c:    ed829a84    ....    VSTR     s18,[r2,#0x210]
+        0x08005e40:    2000        .       MOVS     r0,#0
+        0x08005e42:    eb030484    ....    ADD      r4,r3,r4,LSL #2
+        0x08005e46:    e00f        ..      B        0x8005e68 ; FFT_PhaseWindow_Project + 412
+        0x08005e48:    eb040780    ....    ADD      r7,r4,r0,LSL #2
+        0x08005e4c:    ed920a84    ....    VLDR     s0,[r2,#0x210]
+        0x08005e50:    edd70a00    ....    VLDR     s1,[r7,#0]
+        0x08005e54:    eb060780    ....    ADD      r7,r6,r0,LSL #2
+        0x08005e58:    1c40        @.      ADDS     r0,r0,#1
+        0x08005e5a:    ed971a79    ..y.    VLDR     s2,[r7,#0x1e4]
+        0x08005e5e:    b280        ..      UXTH     r0,r0
+        0x08005e60:    ee000a81    ....    VMLA.F32 s0,s1,s2
+        0x08005e64:    ed820a84    ....    VSTR     s0,[r2,#0x210]
+        0x08005e68:    42a8        .B      CMP      r0,r5
+        0x08005e6a:    d3ed        ..      BCC      0x8005e48 ; FFT_PhaseWindow_Project + 380
+        0x08005e6c:    1c49        I.      ADDS     r1,r1,#1
+        0x08005e6e:    b289        ..      UXTH     r1,r1
+        0x08005e70:    42a9        .B      CMP      r1,r5
+        0x08005e72:    d3dd        ..      BCC      0x8005e30 ; FFT_PhaseWindow_Project + 356
+        0x08005e74:    ee2a0a8b    *...    VMUL.F32 s0,s21,s22
+        0x08005e78:    eddf0a2f    ../.    VLDR     s1,[pc,#188] ; [0x8005f38] = 0x38d1b717
+        0x08005e7c:    492f        /I      LDR      r1,[pc,#188] ; [0x8005f3c] = 0x3d4ccccd
+        0x08005e7e:    ee600a20    `. .    VMUL.F32 s1,s0,s1
+        0x08005e82:    ee100a90    ....    VMOV     r0,s1
+        0x08005e86:    4288        .B      CMP      r0,r1
+        0x08005e88:    dc01        ..      BGT      0x8005e8e ; FFT_PhaseWindow_Project + 450
+        0x08005e8a:    eddf0a2d    ..-.    VLDR     s1,[pc,#180] ; [0x8005f40] = 0x3d4ccccd
+        0x08005e8e:    2000        .       MOVS     r0,#0
+        0x08005e90:    e00a        ..      B        0x8005ea8 ; FFT_PhaseWindow_Project + 476
+        0x08005e92:    bf00        ..      NOP      
+        0x08005e94:    eb060180    ....    ADD      r1,r6,r0,LSL #2
+        0x08005e98:    1c40        @.      ADDS     r0,r0,#1
+        0x08005e9a:    ed911a84    ....    VLDR     s2,[r1,#0x210]
+        0x08005e9e:    edd11a79    ..y.    VLDR     s3,[r1,#0x1e4]
+        0x08005ea2:    b280        ..      UXTH     r0,r0
+        0x08005ea4:    ee010a61    ..a.    VMLS.F32 s0,s2,s3
+        0x08005ea8:    42a8        .B      CMP      r0,r5
+        0x08005eaa:    d3f3        ..      BCC      0x8005e94 ; FFT_PhaseWindow_Project + 456
+        0x08005eac:    eef10a60    ..`.    VNEG.F32 s1,s1
+        0x08005eb0:    eeb40ae0    ....    VCMPE.F32 s0,s1
+        0x08005eb4:    eef1fa10    ....    VMRS     APSR_nzcv,FPSCR
+        0x08005eb8:    d206        ..      BCS      0x8005ec8 ; FFT_PhaseWindow_Project + 508
+        0x08005eba:    2000        .       MOVS     r0,#0
+        0x08005ebc:    b001        ..      ADD      sp,sp,#4
+        0x08005ebe:    ecbd8b0a    ....    VPOP     {d8-d12}
+        0x08005ec2:    b004        ..      ADD      sp,sp,#0x10
+        0x08005ec4:    e8bd8ff0    ....    POP      {r4-r11,pc}
+        0x08005ec8:    eeb50ac0    ....    VCMPE.F32 s0,#0.0
+        0x08005ecc:    eef1fa10    ....    VMRS     APSR_nzcv,FPSCR
+        0x08005ed0:    dc01        ..      BGT      0x8005ed6 ; FFT_PhaseWindow_Project + 522
+        0x08005ed2:    eeb00a49    ..I.    VMOV.F32 s0,s18
+        0x08005ed6:    980e        ..      LDR      r0,[sp,#0x38]
+        0x08005ed8:    f005f8f6    ....    BL       arm_sqrt_f32 ; 0x800b0c8
+        0x08005edc:    2400        .$      MOVS     r4,#0
+        0x08005ede:    e01b        ..      B        0x8005f18 ; FFT_PhaseWindow_Project + 588
+        0x08005ee0:    eb0600c4    ....    ADD      r0,r6,r4,LSL #3
+        0x08005ee4:    ed908a85    ....    VLDR     s16,[r0,#0x214]
+        0x08005ee8:    edd08a86    ....    VLDR     s17,[r0,#0x218]
+        0x08005eec:    980c        ..      LDR      r0,[sp,#0x30]
+        0x08005eee:    ee280a08    (...    VMUL.F32 s0,s16,s16
+        0x08005ef2:    eb000084    ....    ADD      r0,r0,r4,LSL #2
+        0x08005ef6:    ee080aa8    ....    VMLA.F32 s0,s17,s17
+        0x08005efa:    f005f8e5    ....    BL       arm_sqrt_f32 ; 0x800b0c8
+        0x08005efe:    eef00a68    ..h.    VMOV.F32 s1,s17
+        0x08005f02:    eeb00a48    ..H.    VMOV.F32 s0,s16
+        0x08005f06:    f003fd9f    ....    BL       __hardfp_atan2f ; 0x8009a48
+        0x08005f0a:    980d        ..      LDR      r0,[sp,#0x34]
+        0x08005f0c:    eb000084    ....    ADD      r0,r0,r4,LSL #2
+        0x08005f10:    1c64        d.      ADDS     r4,r4,#1
+        0x08005f12:    ed800a00    ....    VSTR     s0,[r0,#0]
+        0x08005f16:    b2a4        ..      UXTH     r4,r4
+        0x08005f18:    4544        DE      CMP      r4,r8
+        0x08005f1a:    d3e1        ..      BCC      0x8005ee0 ; FFT_PhaseWindow_Project + 532
+        0x08005f1c:    2001        .       MOVS     r0,#1
+        0x08005f1e:    e7cd        ..      B        0x8005ebc ; FFT_PhaseWindow_Project + 496
+    $d
+        0x08005f20:    00000000    ....    DCD    0
+        0x08005f24:    2000f0a8    ...     DCD    536932520
+        0x08005f28:    454e2000    . NE    DCD    1162747904
+        0x08005f2c:    39800000    ...9    DCD    964689920
+        0x08005f30:    1000c1e4    ....    DCD    268485092
+        0x08005f34:    1000c000    ....    DCD    268484608
+        0x08005f38:    38d1b717    ...8    DCD    953267991
+        0x08005f3c:    3d4ccccd    ..L=    DCD    1028443341
+        0x08005f40:    3d4ccccd    ..L=    DCD    1028443341
+    $t
+    i.FFT_PhaseWindow_RecordCycles

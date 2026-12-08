@@ -1,0 +1,39 @@
+{
+  "status": "read_only_source_inspection_and_host_byte_replay_completed",
+  "source_sha256": {
+    "Core/Src/main.c": "d0921c599ec091635a6a09d469aec66b3681b056763858f438a84e893d7d8a71",
+    "Core/Src/gpio.c": "0032ad834cacbf15f2e415edae8248f9ba5620a3660fa24871ed6fa26641a545",
+    "Core/Src/adc.c": "25b6bc06b644c38abd04bba27e3da51ceb19a49ed180df686ef5c004cbe6a063",
+    "ADCs/ADCs.c": "58580b8ee82e61c92542905c785bfa60c0f4a12338cb8159e1ebff5a1f8de9e7",
+    "ADCs/ADCs.h": "8911bccf9583c5e4ca11da74d54c8654690ae24ff21c386dc5b05067a09b4eaf",
+    "FFT/FFT.c": "11b8ab00bb0e83ded8f654c409c479e1ad70e5842f38325506e3373140c7b5ce"
+  },
+  "inspection_time_china_standard": "2026-12-06T13:43:23.094297+08:00",
+  "observations": [
+    "Core/Src/adc.c configures all three ADCs for channel12 / PC2, GPIO_MODE_ANALOG and GPIO_NOPULL.",
+    "main.c initializes generic GPIO before ADC setup; observed later USART6 uses PC6/7, not PC2. No obvious later PC2 reconfiguration was found in the inspected startup path.",
+    "ADCs_ConvData_Ready becomes true only after backward packed-word expansion completes.",
+    "DMA callbacks skip software buffers that are READY or ACTIVE; current application releases the buffer after FFT/CAL/display calls.",
+    "FFT_FreqSpec_Process and FFT_MagSpec_Process accept const input and copy to internal work buffers before DSP processing."
+  ],
+  "packed_expand_host_replay": {
+    "status": "PASS",
+    "pattern_shifts": [
+      0,
+      1,
+      17,
+      137,
+      2048,
+      4095
+    ],
+    "samples_per_pattern": 4096,
+    "total_sample_comparisons": 24576,
+    "method": "Bytearray model of the inspected backward loop, 2048 packed32-bit words expanded to4096 float32 mV values; every12-bit code is covered once per pattern.",
+    "compiled_actual_C_function": false,
+    "target_execution_test": false
+  },
+  "live_GPIO_ADC_register_readback_performed": false,
+  "new_MCU_pause_performed": false,
+  "firmware_changed": false,
+  "conclusion": "No obvious startup pin-conflict or backward-unpack overwrite explanation was found in this limited inspection. This does not rule out hardware coupling, live register state, DMA timing, peripheral packing, or other software paths."
+}

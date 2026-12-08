@@ -1,0 +1,21 @@
+{
+  "scope": "仅常规模式4项相位系数；不重新拟合，不改幅度/频率/窗口/ADC/抗干扰系数",
+  "changes": {
+    "FFT_CONVENTIONAL_PHASE_CAL_C0": "-0.015259993355f",
+    "FFT_CONVENTIONAL_PHASE_CAL_C2": "-0.702045546137f",
+    "FFT_CONVENTIONAL_PHASE_CAL_C3": "0.976783778292f",
+    "FFT_CONVENTIONAL_PHASE_CAL_C4": "-0.820295666378f"
+  },
+  "frozen_fit": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_refit_after_C111_20261206_180112_285639.json",
+  "frozen_fit_sha256": "604545f9faecdd27e8d3c4add567aa389a628b24fba037480ddf8926476208c9",
+  "D115_not_used_to_fit": true,
+  "production_header_modified": true,
+  "flashing_approved": true,
+  "flash_written": true,
+  "independent_validation": false,
+  "reference_point": "C082/D113/D115; V points remain held out",
+  "source_application_approved": true,
+  "status": "applied_flashed_readback_verified_D116_this_configuration_pass",
+  "runtime_receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\EIDE\\build\\BoardTesting\\phase_window_frozen_C111_20261206_195548\\deployment_20261206_200419_072144\\runtime_validation.json",
+  "runtime_result": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\phase_window_frozen_C111_phase_candidate_20261206\\D116_runtime_result.json"
+}

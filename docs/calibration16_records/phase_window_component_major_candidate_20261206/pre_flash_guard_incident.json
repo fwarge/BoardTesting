@@ -1,0 +1,21 @@
+{
+  "first_guard": "docs/calibration16_records/D115_PRE_FLASH_C082_SOURCE_GUARD_20261206_193836_253.json",
+  "first_flash_attempt_stopped_before_debugger": true,
+  "flash_written": false,
+  "user_confirmation": "设置未动，输出与供电正常",
+  "recheck": "docs/calibration16_records/D115_PRE_FLASH_SOURCE_RECHECK_20261206_194147_146.json",
+  "observed_window_flags_reset_model_changed": 265,
+  "mode_status_receipt": "docs/calibration16_records/D115_state_diagnostic_20261206_194345_901608/receipt.json",
+  "runtime_mode": 1,
+  "runtime_scale": 1.0,
+  "runtime_adc_error": 0,
+  "fault_record_count": 0,
+  "fault_checksum_valid": true,
+  "cause_not_uniquely_identified": true,
+  "flash_user_approval_retained": true,
+  "formal_coverage_increment": 0,
+  "status": "resolved_by_stable_CAL_recheck_then_approved_flash",
+  "stable_guard": "docs/calibration16_records/D115_PRE_FLASH_STABLE_RECHECK_20261206_194406_455.json",
+  "physical_or_control_cause_not_proven": true,
+  "no_additional_source_adjustment_requested": true
+}

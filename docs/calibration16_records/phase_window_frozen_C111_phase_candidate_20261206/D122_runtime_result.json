@@ -1,0 +1,93 @@
+{
+  "total_window_outcomes": 32,
+  "valid_windows": 32,
+  "invalid_windows": 0,
+  "all_outcomes_retained": true,
+  "max_absolute_phase_error_deg": {
+    "3": 0.14248699999998848,
+    "7": 0.15893599999998287
+  },
+  "phase_pass_32_windows": true,
+  "formal_coverage_increment": 0,
+  "eligible_for_main_calibration_fit": false,
+  "note": "仅判断本批相位；不代替原始CAL幅度/频率验收，不重新标记历史批次。",
+  "metadata": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D122_PHASE_F40K_H1_H3_H7_STRONG_H1_20261206_203119_571.json",
+  "csv_sha256": "5cde9a5d07d00c218c30cc4b74f6a86bad65e1e5a5f7fd7e88cf7585393397ed",
+  "elapsed_ms_range": [
+    1055,
+    1059
+  ],
+  "blocks_range": [
+    272,
+    273
+  ],
+  "host_interval_s_range": [
+    1.0491232,
+    1.0595271000000004
+  ],
+  "max_processing_cycles": 532438,
+  "max_processing_ms": 3.1692738095238093,
+  "window_id_range": [
+    1763,
+    1794
+  ],
+  "response_pass": true,
+  "phase_stats": {
+    "1": {
+      "reference_deg": 0,
+      "circular_mean_deg": 0.0,
+      "raw_circular_mean_deg": 0.0,
+      "mean_signed_error_deg": 0.0,
+      "max_absolute_error_deg": 0.0,
+      "std_unwrapped_error_deg": 0.0,
+      "covering_arc_deg": 0.0,
+      "oracle_constant_minimax_floor_deg": 0.0,
+      "oracle_floor_is_not_applied_correction": true,
+      "all32_pass": true
+    },
+    "3": {
+      "reference_deg": 135,
+      "circular_mean_deg": 134.88390359379113,
+      "raw_circular_mean_deg": 135.62549778129116,
+      "mean_signed_error_deg": -0.11609640620886807,
+      "max_absolute_error_deg": 0.14248699999998848,
+      "std_unwrapped_error_deg": 0.010724669510989656,
+      "covering_arc_deg": 0.04167199999994864,
+      "oracle_constant_minimax_floor_deg": 0.02083599999997432,
+      "oracle_floor_is_not_applied_correction": true,
+      "all32_pass": true
+    },
+    "7": {
+      "reference_deg": 315,
+      "circular_mean_deg": 315.12220478118525,
+      "raw_circular_mean_deg": 314.5751104686852,
+      "mean_signed_error_deg": 0.12220478118524625,
+      "max_absolute_error_deg": 0.15893599999998287,
+      "std_unwrapped_error_deg": 0.0161349478676719,
+      "covering_arc_deg": 0.07333399999998846,
+      "oracle_constant_minimax_floor_deg": 0.03666699999999423,
+      "oracle_floor_is_not_applied_correction": true,
+      "all32_pass": true
+    }
+  },
+  "source_capture_error": null,
+  "independent_validation": false,
+  "original_CAL_records": 32,
+  "original_CAL_invalid_records": 0,
+  "original_CAL_32_complete": true,
+  "original_CAL_all_paired": true,
+  "single_frame_metrics_max_error": {
+    "H1_frequency_hz": 0.0,
+    "H1_peak_mv": 0.7998960000000039,
+    "H3_frequency_hz": 0.0,
+    "H3_peak_mv": 0.13994200000000134,
+    "H7_frequency_hz": 0.0,
+    "H7_peak_mv": 0.16377499999999934,
+    "total_vpp_mv": 1.773371472491334,
+    "ac_rms_mv": 0.5623240681145205
+  },
+  "amplitude_pass_1mv": false,
+  "frequency_printed_exact": true,
+  "overall_this_configuration_pass": false,
+  "global_accuracy_pass_claim": false
+}

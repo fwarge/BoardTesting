@@ -1,0 +1,12 @@
+{
+  "point_id": "C017_CONV_H1_H5_PHASE0",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C017_CONV_H1_H5_PHASE0_20261205_151354_948.csv",
+  "csv_sha256": "3a572591206119734a2a24b453446b0d9658872fc9b1a388f19ca159c36b8e21",
+  "available_records": 11,
+  "requested_records": 32,
+  "capture_receipt_present": false,
+  "dataset_role": "incomplete_capture_retained_for_diagnosis",
+  "eligible_for_main_calibration_fit": false,
+  "reason": "Only11 rows were preserved, no completed capture receipt and no live capture process/session. Exact cause of termination is unconfirmed. Replaced by a separate complete32-row recapture; original CSV is unchanged.",
+  "replacement_csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C017R_CONV_H1_H5_PHASE0_20261205_151819_949.csv"
+}

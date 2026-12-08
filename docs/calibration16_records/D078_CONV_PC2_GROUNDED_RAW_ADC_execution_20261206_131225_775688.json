@@ -1,0 +1,61 @@
+{
+  "point_id": "D078_CONV_PC2_GROUNDED_RAW_ADC",
+  "user_approval_text": "同意",
+  "command": [
+    "E:\\python\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_snapshot_adc.py",
+    "--frames",
+    "1",
+    "--reference-plan",
+    "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D077_CONV_PC2_GROUNDED_NOISE_reference_plan.json",
+    "--execute",
+    "--user-approved-pause"
+  ],
+  "started_at_china_standard_time": "2026-12-06T13:12:25.775688+08:00",
+  "maximum_halt_read_resume_attempts": 1,
+  "dataset_role": "grounded_raw_ADC_diagnostic_only",
+  "eligible_for_main_calibration_fit": false,
+  "formal_coverage_increment": 0,
+  "exit_code": 0,
+  "stdout": "{\n  \"receipt\": \"D:\\\\desktop\\\\STM32\\\\HAL\\\\STM32F407VET6\\\\BoardTesting\\\\docs\\\\calibration16_records\\\\diagnosis_after_C075\\\\adc_snapshot_20261206_131225_971441\\\\receipt.json\",\n  \"completed_frames\": 1,\n  \"exit_code\": 0,\n  \"pause_logs\": [\n    \"C075_SNAPSHOT_RESUMED index=0 elapsed_ms=214 capture_code=0 resume_code=0\"\n  ]\n}\n",
+  "stderr": "",
+  "snapshot_result": {
+    "receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\adc_snapshot_20261206_131225_971441\\receipt.json",
+    "completed_frames": 1,
+    "exit_code": 0,
+    "pause_logs": [
+      "C075_SNAPSHOT_RESUMED index=0 elapsed_ms=214 capture_code=0 resume_code=0"
+    ]
+  },
+  "completed_at_china_standard_time": "2026-12-06T13:12:27.291693+08:00",
+  "post_resume_UART_check": {
+    "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D078_POST_RESUME_GROUNDED_UART_20261206_131252_924.csv",
+    "csv_sha256": "c7d4ec6d6d4a9de7fb47e80f0cba3557c06e546a7baa69469bc9798106249e9d",
+    "records": 2,
+    "block_sequences": [
+      609062,
+      609156
+    ],
+    "mode": 1,
+    "scaling_factors": [
+      1,
+      1
+    ],
+    "valid_tone_records": 0,
+    "all_component_slots_zero": true,
+    "adc_error_records": 0,
+    "near_rail_flag_records": 2,
+    "observed_adc_ac_rms_mv": [
+      3.105798,
+      3.74917
+    ],
+    "running_verified": true,
+    "formal_coverage_increment": 0,
+    "eligible_for_main_calibration_fit": false
+  },
+  "analysis_summary": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D078_CONV_PC2_GROUNDED_RAW_ADC_20261206_131225_971441_summary.json",
+  "remaining_authorized_halt_operations": 0
+}

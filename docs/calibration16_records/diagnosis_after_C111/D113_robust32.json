@@ -1,0 +1,2359 @@
+{
+  "method": "Same5-tone nominal frequency and all32 raw frames,7IRLS iterations, Huber thresholds1.5or2.5MAD sigma; sample weighting only,no frame deletion. Host-only sensitivity test,not acceptance.",
+  "results": [
+    {
+      "global_index_0_based": 0,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.937763587171007,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.907829372129832,
+              "relative_phase_deg": 45.211296728205355
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.778725110929882,
+              "relative_phase_deg": 136.39692323412953
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.627463119049482,
+              "relative_phase_deg": -133.61758140002348
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.227850367097206,
+              "relative_phase_deg": -57.50802753028756
+            }
+          ],
+          "residual_rms_mv": 3.76434225296411,
+          "residual_mad_sigma_mv": 1.8345458959874015,
+          "weighted_sample_fraction": 0.2509765625,
+          "mean_weight": 0.8940882207709474,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.935667471552064,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.91944089857716,
+              "relative_phase_deg": 45.42580268231461
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.78488380379069,
+              "relative_phase_deg": 136.9113686468811
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.65743892881724,
+              "relative_phase_deg": -132.72040852041232
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.226743575804745,
+              "relative_phase_deg": -55.95114349589812
+            }
+          ],
+          "residual_rms_mv": 3.756042448428753,
+          "residual_mad_sigma_mv": 1.8534363835438157,
+          "weighted_sample_fraction": 0.12939453125,
+          "mean_weight": 0.9528535947971581,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 1,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.926155500842263,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.874605951650402,
+              "relative_phase_deg": 45.55009527359379
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.793850352256117,
+              "relative_phase_deg": 136.83250425916071
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.59697174281588,
+              "relative_phase_deg": -133.28435576324296
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.252053934906986,
+              "relative_phase_deg": -56.27756704159151
+            }
+          ],
+          "residual_rms_mv": 3.2585080454240236,
+          "residual_mad_sigma_mv": 1.4126029258482267,
+          "weighted_sample_fraction": 0.2890625,
+          "mean_weight": 0.8654132483305222,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.92359549488889,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.86740785046248,
+              "relative_phase_deg": 45.551121581082946
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.804787618245259,
+              "relative_phase_deg": 136.92427168332904
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.590461097424985,
+              "relative_phase_deg": -133.213887573771
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.245765631254427,
+              "relative_phase_deg": -56.14087949194601
+            }
+          ],
+          "residual_rms_mv": 3.2487666617727786,
+          "residual_mad_sigma_mv": 1.4116825794489674,
+          "weighted_sample_fraction": 0.184814453125,
+          "mean_weight": 0.9411357399193169,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 2,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.937543618557864,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.879319394535536,
+              "relative_phase_deg": 45.41956482283089
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.813695437157211,
+              "relative_phase_deg": 136.67970324744684
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.58457362003461,
+              "relative_phase_deg": -133.95462902249255
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.287857831863743,
+              "relative_phase_deg": -57.62107794069516
+            }
+          ],
+          "residual_rms_mv": 3.3041362357491333,
+          "residual_mad_sigma_mv": 1.3400210439180014,
+          "weighted_sample_fraction": 0.2607421875,
+          "mean_weight": 0.8734032353950015,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.905607111010692,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.885509749572293,
+              "relative_phase_deg": 45.75222353817769
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.813874079826974,
+              "relative_phase_deg": 137.51738414259376
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.596572011809204,
+              "relative_phase_deg": -132.50923944538147
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.307941184204237,
+              "relative_phase_deg": -55.114924887004236
+            }
+          ],
+          "residual_rms_mv": 3.301392415288793,
+          "residual_mad_sigma_mv": 1.348679967754693,
+          "weighted_sample_fraction": 0.168701171875,
+          "mean_weight": 0.9358928445415838,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 3,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.92867583586044,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.917370792427352,
+              "relative_phase_deg": 45.522801881726224
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.742379868336023,
+              "relative_phase_deg": 136.83605393571918
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.604415246053522,
+              "relative_phase_deg": -133.09531556898014
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.227970049957564,
+              "relative_phase_deg": -56.214095862210456
+            }
+          ],
+          "residual_rms_mv": 3.7236128271730853,
+          "residual_mad_sigma_mv": 1.7712214790117593,
+          "weighted_sample_fraction": 0.259033203125,
+          "mean_weight": 0.8847885789166657,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.942848816010235,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.923056324914434,
+              "relative_phase_deg": 45.55243298862679
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.729532117420492,
+              "relative_phase_deg": 136.90656415106253
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.618820591869511,
+              "relative_phase_deg": -132.92528733773958
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.222091487151143,
+              "relative_phase_deg": -55.8763605834514
+            }
+          ],
+          "residual_rms_mv": 3.7216433526529857,
+          "residual_mad_sigma_mv": 1.7691046851353927,
+          "weighted_sample_fraction": 0.151123046875,
+          "mean_weight": 0.9472279985321529,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 4,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.894386526302359,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.979452419370908,
+              "relative_phase_deg": 45.43098524674639
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.816685949298758,
+              "relative_phase_deg": 136.09212919074128
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.674760608124098,
+              "relative_phase_deg": -135.04600519893302
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.216536780447319,
+              "relative_phase_deg": -58.91295548029302
+            }
+          ],
+          "residual_rms_mv": 3.955536367314077,
+          "residual_mad_sigma_mv": 1.884473732575468,
+          "weighted_sample_fraction": 0.260986328125,
+          "mean_weight": 0.8829760855685027,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.87670285885332,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.993692684832606,
+              "relative_phase_deg": 45.23302208340408
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.819339738162835,
+              "relative_phase_deg": 135.54421364433279
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.681637853847542,
+              "relative_phase_deg": -136.054552284108
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.208750425550717,
+              "relative_phase_deg": -60.61388591667446
+            }
+          ],
+          "residual_rms_mv": 3.950127585666394,
+          "residual_mad_sigma_mv": 1.892795873912306,
+          "weighted_sample_fraction": 0.154541015625,
+          "mean_weight": 0.9480496758252069,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 5,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.909858945318495,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.93005324850378,
+              "relative_phase_deg": 44.7777695348704
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.720810954845145,
+              "relative_phase_deg": 134.36794801166457
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.712347642082669,
+              "relative_phase_deg": -137.50578385680683
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.21881093120888,
+              "relative_phase_deg": -63.6152811616339
+            }
+          ],
+          "residual_rms_mv": 3.9334150581970975,
+          "residual_mad_sigma_mv": 2.1040417817685912,
+          "weighted_sample_fraction": 0.2685546875,
+          "mean_weight": 0.89199387808274,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.905621577989768,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.927469785952667,
+              "relative_phase_deg": 44.77882628922481
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.708663664538603,
+              "relative_phase_deg": 134.22932413862293
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.741563748232785,
+              "relative_phase_deg": -137.82976317930024
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.23458866392783,
+              "relative_phase_deg": -63.993712555920865
+            }
+          ],
+          "residual_rms_mv": 3.9299654602365117,
+          "residual_mad_sigma_mv": 2.10860402630654,
+          "weighted_sample_fraction": 0.1298828125,
+          "mean_weight": 0.9592132953108912,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 6,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.87189345852706,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.92747047296325,
+              "relative_phase_deg": 45.44201803868044
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.767083661459282,
+              "relative_phase_deg": 136.81534602155017
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.61820417288431,
+              "relative_phase_deg": -133.75264244472564
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.31406976689709,
+              "relative_phase_deg": -57.19956346343582
+            }
+          ],
+          "residual_rms_mv": 3.5538314246330884,
+          "residual_mad_sigma_mv": 1.3360340486465638,
+          "weighted_sample_fraction": 0.279541015625,
+          "mean_weight": 0.8526059935874428,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.868239700427718,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.939023455970275,
+              "relative_phase_deg": 45.28645848787741
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.766663885120943,
+              "relative_phase_deg": 136.550026428777
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.619205744518709,
+              "relative_phase_deg": -134.41446106851515
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.340391659485244,
+              "relative_phase_deg": -58.422562387913615
+            }
+          ],
+          "residual_rms_mv": 3.5529569341802123,
+          "residual_mad_sigma_mv": 1.3347233135674654,
+          "weighted_sample_fraction": 0.201416015625,
+          "mean_weight": 0.9164146060223204,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 7,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.957984972762716,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.888274185272724,
+              "relative_phase_deg": 45.52030282100324
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.728655916006984,
+              "relative_phase_deg": 136.29244723795188
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.58206792694458,
+              "relative_phase_deg": -134.29614336543807
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.22799543311516,
+              "relative_phase_deg": -57.56028582697172
+            }
+          ],
+          "residual_rms_mv": 3.4831883838531685,
+          "residual_mad_sigma_mv": 1.8018610038112355,
+          "weighted_sample_fraction": 0.285400390625,
+          "mean_weight": 0.8875776525430744,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.956840069474062,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.885462414664467,
+              "relative_phase_deg": 45.74796675648712
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.721121469712475,
+              "relative_phase_deg": 136.8155851229455
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.577169269074684,
+              "relative_phase_deg": -133.4209784610274
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.227718444710122,
+              "relative_phase_deg": -55.8087463895539
+            }
+          ],
+          "residual_rms_mv": 3.4813199408856765,
+          "residual_mad_sigma_mv": 1.8091515198816335,
+          "weighted_sample_fraction": 0.133056640625,
+          "mean_weight": 0.9591500939087986,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 8,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 10.002310144453528,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.895971930469884,
+              "relative_phase_deg": 45.67358732339182
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.770780322123906,
+              "relative_phase_deg": 136.89098663637895
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.691836885191861,
+              "relative_phase_deg": -133.12603438402593
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.33560865976625,
+              "relative_phase_deg": -56.30803322881519
+            }
+          ],
+          "residual_rms_mv": 4.04087778995693,
+          "residual_mad_sigma_mv": 1.930212849371576,
+          "weighted_sample_fraction": 0.29345703125,
+          "mean_weight": 0.8739369197080317,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 10.023402403018103,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.916048978436415,
+              "relative_phase_deg": 45.71976993107051
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.774117212286535,
+              "relative_phase_deg": 136.99389633121018
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.710447189280837,
+              "relative_phase_deg": -132.95409951786502
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.326008314642408,
+              "relative_phase_deg": -56.0649255993921
+            }
+          ],
+          "residual_rms_mv": 4.039197171813433,
+          "residual_mad_sigma_mv": 1.949622181804214,
+          "weighted_sample_fraction": 0.158447265625,
+          "mean_weight": 0.9459070830990542,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 9,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.936907120932046,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.887029626433215,
+              "relative_phase_deg": 45.491810726926815
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.836597415473333,
+              "relative_phase_deg": 136.48819671040565
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.617104204752126,
+              "relative_phase_deg": -133.78857329502273
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.211760789134264,
+              "relative_phase_deg": -57.58452428481564
+            }
+          ],
+          "residual_rms_mv": 4.279030496623413,
+          "residual_mad_sigma_mv": 1.4937338976108705,
+          "weighted_sample_fraction": 0.307861328125,
+          "mean_weight": 0.833603926679155,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.928610378447525,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.884684970789554,
+              "relative_phase_deg": 45.400729116034924
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.847271548383327,
+              "relative_phase_deg": 136.22569038984142
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.615097151056933,
+              "relative_phase_deg": -134.19902435949564
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.193412419483177,
+              "relative_phase_deg": -58.3564632467743
+            }
+          ],
+          "residual_rms_mv": 4.271464844002894,
+          "residual_mad_sigma_mv": 1.4988439424822124,
+          "weighted_sample_fraction": 0.229736328125,
+          "mean_weight": 0.9053306614043242,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 10,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.975587998645766,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.817644240972328,
+              "relative_phase_deg": 45.43911037390666
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.790177608759432,
+              "relative_phase_deg": 136.25665002797598
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.600512216689301,
+              "relative_phase_deg": -134.32654634864912
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.224378684508059,
+              "relative_phase_deg": -57.59433274614594
+            }
+          ],
+          "residual_rms_mv": 3.6769163372604248,
+          "residual_mad_sigma_mv": 1.6037367514057956,
+          "weighted_sample_fraction": 0.2666015625,
+          "mean_weight": 0.8760253727343004,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.98288720153006,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.817375310593352,
+              "relative_phase_deg": 45.327066057880785
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.787422098631597,
+              "relative_phase_deg": 135.91488658962942
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.585336374143246,
+              "relative_phase_deg": -134.9211244033446
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.213337725403568,
+              "relative_phase_deg": -58.504102947843876
+            }
+          ],
+          "residual_rms_mv": 3.6737328773278963,
+          "residual_mad_sigma_mv": 1.6141174363389776,
+          "weighted_sample_fraction": 0.16259765625,
+          "mean_weight": 0.9415701255523673,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 11,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.897156419298007,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.99356514618331,
+              "relative_phase_deg": 45.58239496299903
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.727681526760628,
+              "relative_phase_deg": 136.95271634031826
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.586671272279705,
+              "relative_phase_deg": -133.54610829901637
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.300970941338477,
+              "relative_phase_deg": -57.211218621574176
+            }
+          ],
+          "residual_rms_mv": 4.456605390427415,
+          "residual_mad_sigma_mv": 2.1100592221266465,
+          "weighted_sample_fraction": 0.26123046875,
+          "mean_weight": 0.8843341461161108,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.911689497963275,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 20.02227175491202,
+              "relative_phase_deg": 45.87282471174686
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.736198874656397,
+              "relative_phase_deg": 137.76694089559365
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.576778576377121,
+              "relative_phase_deg": -132.14106800976717
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.321970212253069,
+              "relative_phase_deg": -54.83402895019174
+            }
+          ],
+          "residual_rms_mv": 4.4490186095280855,
+          "residual_mad_sigma_mv": 2.118747335860063,
+          "weighted_sample_fraction": 0.15478515625,
+          "mean_weight": 0.9484401373169774,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 12,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.926134298579386,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.801017761204186,
+              "relative_phase_deg": 45.93072794113118
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.787064995808528,
+              "relative_phase_deg": 137.53600089942248
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.658615991057182,
+              "relative_phase_deg": -132.19335700825047
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.281551769802991,
+              "relative_phase_deg": -54.014440107332234
+            }
+          ],
+          "residual_rms_mv": 3.4873234168190823,
+          "residual_mad_sigma_mv": 1.5009776346658064,
+          "weighted_sample_fraction": 0.265380859375,
+          "mean_weight": 0.8768697926338606,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.922357752245444,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.786839413715438,
+              "relative_phase_deg": 46.03701257482919
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.81361520323633,
+              "relative_phase_deg": 137.78593716387152
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.65629127632015,
+              "relative_phase_deg": -131.7143662765369
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.287451096733058,
+              "relative_phase_deg": -53.095513475439475
+            }
+          ],
+          "residual_rms_mv": 3.484377236115369,
+          "residual_mad_sigma_mv": 1.5234240026320631,
+          "weighted_sample_fraction": 0.16455078125,
+          "mean_weight": 0.940665545993566,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 13,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.94332954569867,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.82998558658259,
+              "relative_phase_deg": 45.60428679406414
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.80076272681504,
+              "relative_phase_deg": 136.20865496569104
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.616455506366155,
+              "relative_phase_deg": -134.1199305654336
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.219298410669536,
+              "relative_phase_deg": -58.004594808741786
+            }
+          ],
+          "residual_rms_mv": 3.8482833014207833,
+          "residual_mad_sigma_mv": 1.574174288356932,
+          "weighted_sample_fraction": 0.27099609375,
+          "mean_weight": 0.8696237666325163,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.945327843581378,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.831513473374873,
+              "relative_phase_deg": 45.345144576937855
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.803867470712962,
+              "relative_phase_deg": 135.53727199650257
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.619367237814082,
+              "relative_phase_deg": -135.3568618788413
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.215703873628179,
+              "relative_phase_deg": -60.26453285258458
+            }
+          ],
+          "residual_rms_mv": 3.8487827776922767,
+          "residual_mad_sigma_mv": 1.5849255355151952,
+          "weighted_sample_fraction": 0.17529296875,
+          "mean_weight": 0.9345121278649641,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 14,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.88206299514374,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.827214928073992,
+              "relative_phase_deg": 45.36335390141852
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.804441925373732,
+              "relative_phase_deg": 136.57083194399684
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.615844697675827,
+              "relative_phase_deg": -133.91672641747414
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.22741666157699,
+              "relative_phase_deg": -57.08900172620952
+            }
+          ],
+          "residual_rms_mv": 3.2371963326627586,
+          "residual_mad_sigma_mv": 1.3737728958742228,
+          "weighted_sample_fraction": 0.2998046875,
+          "mean_weight": 0.8556869111236187,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.867934826951121,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.813590662683094,
+              "relative_phase_deg": 45.368471136417384
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.816305726002701,
+              "relative_phase_deg": 136.66319614350436
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.611816412588595,
+              "relative_phase_deg": -133.75724326139562
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.211435078472032,
+              "relative_phase_deg": -56.81288305969065
+            }
+          ],
+          "residual_rms_mv": 3.2322521287040167,
+          "residual_mad_sigma_mv": 1.3793822873951094,
+          "weighted_sample_fraction": 0.199951171875,
+          "mean_weight": 0.9344792787724803,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 15,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.965393979274369,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.919417864706833,
+              "relative_phase_deg": 46.33988999546
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.78089095885764,
+              "relative_phase_deg": 138.26431980078723
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.619873209204735,
+              "relative_phase_deg": -130.30622062818622
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.23142148817656,
+              "relative_phase_deg": -51.36496161980176
+            }
+          ],
+          "residual_rms_mv": 3.031031861811968,
+          "residual_mad_sigma_mv": 1.3465682622465183,
+          "weighted_sample_fraction": 0.25634765625,
+          "mean_weight": 0.8851344869585626,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.958323391984488,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.943181226271086,
+              "relative_phase_deg": 46.510103331858886
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.78303821121642,
+              "relative_phase_deg": 138.44192042835118
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.629146318176637,
+              "relative_phase_deg": -129.78928624023126
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.211657834759622,
+              "relative_phase_deg": -50.59140777088942
+            }
+          ],
+          "residual_rms_mv": 3.02850888400743,
+          "residual_mad_sigma_mv": 1.3380491821751288,
+          "weighted_sample_fraction": 0.148193359375,
+          "mean_weight": 0.9475921245905621,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 16,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.915535469661366,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.872503156777622,
+              "relative_phase_deg": 45.797508555325805
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.795145566906266,
+              "relative_phase_deg": 137.35997958228927
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.605123629019895,
+              "relative_phase_deg": -132.3925723298089
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.249641228128091,
+              "relative_phase_deg": -54.34357041749672
+            }
+          ],
+          "residual_rms_mv": 3.560963888121564,
+          "residual_mad_sigma_mv": 1.3949519206081924,
+          "weighted_sample_fraction": 0.283935546875,
+          "mean_weight": 0.8595198715205267,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.903119636874338,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.8772585799798,
+              "relative_phase_deg": 45.92539692343115
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.806139734325379,
+              "relative_phase_deg": 137.70094638519095
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.613830176847685,
+              "relative_phase_deg": -131.8591263907863
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.26028927322946,
+              "relative_phase_deg": -53.41006621185079
+            }
+          ],
+          "residual_rms_mv": 3.5604986240215197,
+          "residual_mad_sigma_mv": 1.4008307620885254,
+          "weighted_sample_fraction": 0.184814453125,
+          "mean_weight": 0.9243018800964443,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 17,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.932064073234168,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.911302774305064,
+              "relative_phase_deg": 45.7082323056934
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.847080580337755,
+              "relative_phase_deg": 137.0732196469272
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.651516972202286,
+              "relative_phase_deg": -133.03275192028877
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.22917876480243,
+              "relative_phase_deg": -55.740955905436294
+            }
+          ],
+          "residual_rms_mv": 3.507241169037844,
+          "residual_mad_sigma_mv": 1.5341739550173379,
+          "weighted_sample_fraction": 0.256591796875,
+          "mean_weight": 0.8796449510688102,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.91793014283741,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.916492628064116,
+              "relative_phase_deg": 45.62605325863012
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.865199361122002,
+              "relative_phase_deg": 136.95064249348013
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.655050219618161,
+              "relative_phase_deg": -133.4096607619656
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.211800199070144,
+              "relative_phase_deg": -56.35492291031642
+            }
+          ],
+          "residual_rms_mv": 3.5046107955448744,
+          "residual_mad_sigma_mv": 1.553815028526841,
+          "weighted_sample_fraction": 0.1552734375,
+          "mean_weight": 0.9412433179669452,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 18,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.93183233524884,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.856353460646904,
+              "relative_phase_deg": 46.15028345408405
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.77802545892777,
+              "relative_phase_deg": 138.64147025077168
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.613197427152818,
+              "relative_phase_deg": -130.1370394762081
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.234148608346194,
+              "relative_phase_deg": -50.71223136317872
+            }
+          ],
+          "residual_rms_mv": 3.9343121770625284,
+          "residual_mad_sigma_mv": 1.3888435980935954,
+          "weighted_sample_fraction": 0.282470703125,
+          "mean_weight": 0.8448313003889232,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.924638110379966,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.851835630456367,
+              "relative_phase_deg": 46.156214257398005
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.778024656801648,
+              "relative_phase_deg": 138.82555457102697
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.59966150893859,
+              "relative_phase_deg": -129.80978942919444
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.228562733888417,
+              "relative_phase_deg": -50.179418994621756
+            }
+          ],
+          "residual_rms_mv": 3.932766326999685,
+          "residual_mad_sigma_mv": 1.3945691796443893,
+          "weighted_sample_fraction": 0.21044921875,
+          "mean_weight": 0.907579629533745,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 19,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.915175861214207,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.85965998866002,
+              "relative_phase_deg": 45.22756518412598
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.793459222153732,
+              "relative_phase_deg": 135.70825944920819
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.607155844982206,
+              "relative_phase_deg": -135.51615625376235
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.242834153549328,
+              "relative_phase_deg": -60.30848437886743
+            }
+          ],
+          "residual_rms_mv": 3.5825547594039526,
+          "residual_mad_sigma_mv": 1.7005667766965311,
+          "weighted_sample_fraction": 0.2744140625,
+          "mean_weight": 0.8801254342592838,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.903468784288753,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.863108669284273,
+              "relative_phase_deg": 45.1712418900737
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.782901287085854,
+              "relative_phase_deg": 135.60636332166212
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.612008295760667,
+              "relative_phase_deg": -135.768153751078
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.22958880000642,
+              "relative_phase_deg": -60.741178504204754
+            }
+          ],
+          "residual_rms_mv": 3.575944552693815,
+          "residual_mad_sigma_mv": 1.706905916556445,
+          "weighted_sample_fraction": 0.16015625,
+          "mean_weight": 0.9498688251597174,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 20,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.932816025331215,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.87858091461029,
+              "relative_phase_deg": 46.384577615957994
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.753693101513857,
+              "relative_phase_deg": 138.5739821462845
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.583662341957005,
+              "relative_phase_deg": -130.14744842675145
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.139547165561263,
+              "relative_phase_deg": -51.00670161887683
+            }
+          ],
+          "residual_rms_mv": 3.419456623141266,
+          "residual_mad_sigma_mv": 1.7493084924357445,
+          "weighted_sample_fraction": 0.23193359375,
+          "mean_weight": 0.9040038078375713,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.909042657823198,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.866598307383,
+              "relative_phase_deg": 46.632394891030515
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.754708721634099,
+              "relative_phase_deg": 139.0849128569248
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.585863482146095,
+              "relative_phase_deg": -129.16533698212447
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.116732132383428,
+              "relative_phase_deg": -49.283003493703745
+            }
+          ],
+          "residual_rms_mv": 3.4190381885563976,
+          "residual_mad_sigma_mv": 1.757475769335651,
+          "weighted_sample_fraction": 0.119140625,
+          "mean_weight": 0.9589952970527458,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 21,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.937072029911773,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.782185162146877,
+              "relative_phase_deg": 45.90124553150085
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.825273261269356,
+              "relative_phase_deg": 137.8259109989795
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.67784986932914,
+              "relative_phase_deg": -131.00746304721753
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.300801513076602,
+              "relative_phase_deg": -52.80455132517454
+            }
+          ],
+          "residual_rms_mv": 3.649656635970466,
+          "residual_mad_sigma_mv": 1.950369577378777,
+          "weighted_sample_fraction": 0.2333984375,
+          "mean_weight": 0.9051382842846184,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.927237096377617,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.77010160442728,
+              "relative_phase_deg": 46.16399233069157
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.841736473842797,
+              "relative_phase_deg": 138.53951431080324
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.698029673961514,
+              "relative_phase_deg": -129.573853119248
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.319059691693766,
+              "relative_phase_deg": -50.43348089890817
+            }
+          ],
+          "residual_rms_mv": 3.642180717150479,
+          "residual_mad_sigma_mv": 1.962532109968357,
+          "weighted_sample_fraction": 0.119140625,
+          "mean_weight": 0.9616734284138583,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 22,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 10.01464066316191,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.854435808689058,
+              "relative_phase_deg": 46.451279535514345
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.776242645221876,
+              "relative_phase_deg": 139.05178155294732
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.539496319657816,
+              "relative_phase_deg": -129.10407897674747
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.15682085221551,
+              "relative_phase_deg": -48.72979649052968
+            }
+          ],
+          "residual_rms_mv": 3.591404057408492,
+          "residual_mad_sigma_mv": 1.6315973707851334,
+          "weighted_sample_fraction": 0.2607421875,
+          "mean_weight": 0.8805870626121874,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 10.0331669594339,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.868120125522328,
+              "relative_phase_deg": 46.863933741265555
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.767794986720876,
+              "relative_phase_deg": 140.07361730943933
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.534825233766561,
+              "relative_phase_deg": -127.32242227708764
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.12789790150851,
+              "relative_phase_deg": -45.533003262102284
+            }
+          ],
+          "residual_rms_mv": 3.589325482830187,
+          "residual_mad_sigma_mv": 1.6376435446072268,
+          "weighted_sample_fraction": 0.157470703125,
+          "mean_weight": 0.9438286623864647,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 23,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.943228933899833,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.844413763487967,
+              "relative_phase_deg": 45.87384499244803
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.803739991394826,
+              "relative_phase_deg": 136.8413410576968
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.639925298162966,
+              "relative_phase_deg": -133.0826875781329
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.30997717644247,
+              "relative_phase_deg": -55.921473817023525
+            }
+          ],
+          "residual_rms_mv": 4.046277368252825,
+          "residual_mad_sigma_mv": 2.0517337584996094,
+          "weighted_sample_fraction": 0.27392578125,
+          "mean_weight": 0.8842081609978348,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.962370393418603,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.80541687305769,
+              "relative_phase_deg": 45.78907282226106
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.795359598922147,
+              "relative_phase_deg": 136.68859637758953
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.64619886740551,
+              "relative_phase_deg": -133.3750684755537
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.314057600844857,
+              "relative_phase_deg": -56.49764413210323
+            }
+          ],
+          "residual_rms_mv": 4.04086868661307,
+          "residual_mad_sigma_mv": 2.055050587191413,
+          "weighted_sample_fraction": 0.1494140625,
+          "mean_weight": 0.9530087245504757,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 24,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.926200714470673,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.84960276641144,
+              "relative_phase_deg": 46.007068077747135
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.777613601331355,
+              "relative_phase_deg": 137.69706352751825
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.57160792376206,
+              "relative_phase_deg": -132.0926071399888
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.213011938692238,
+              "relative_phase_deg": -54.21915413326906
+            }
+          ],
+          "residual_rms_mv": 3.5424722798223116,
+          "residual_mad_sigma_mv": 1.6822614248718044,
+          "weighted_sample_fraction": 0.26025390625,
+          "mean_weight": 0.8869342711211239,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.91136002292495,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.843981949048377,
+              "relative_phase_deg": 46.18398405552887
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.780415711209585,
+              "relative_phase_deg": 138.10341109496017
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.551578149632372,
+              "relative_phase_deg": -131.53404996026893
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.216274706620425,
+              "relative_phase_deg": -53.25997123898924
+            }
+          ],
+          "residual_rms_mv": 3.5416864002700548,
+          "residual_mad_sigma_mv": 1.7067861954529449,
+          "weighted_sample_fraction": 0.14111328125,
+          "mean_weight": 0.9499560097294368,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 25,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.923568406252352,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.875169115628395,
+              "relative_phase_deg": 46.30761671361074
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.79271001406284,
+              "relative_phase_deg": 137.85735489180922
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.559771348922148,
+              "relative_phase_deg": -131.0242978825886
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.12987603276769,
+              "relative_phase_deg": -52.3729383402474
+            }
+          ],
+          "residual_rms_mv": 4.5488628389970085,
+          "residual_mad_sigma_mv": 2.3304796308996325,
+          "weighted_sample_fraction": 0.275146484375,
+          "mean_weight": 0.879364855220122,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.945030971137466,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.875591371810426,
+              "relative_phase_deg": 46.287929549616194
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.817863093649601,
+              "relative_phase_deg": 137.8223200959178
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.561780176374844,
+              "relative_phase_deg": -131.07733237165735
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.102295882410475,
+              "relative_phase_deg": -52.47973492476831
+            }
+          ],
+          "residual_rms_mv": 4.5475528887188315,
+          "residual_mad_sigma_mv": 2.338748389263781,
+          "weighted_sample_fraction": 0.15869140625,
+          "mean_weight": 0.9487408802117329,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 26,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 10.041151980594504,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.803927433349173,
+              "relative_phase_deg": 45.81364086080532
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.805933088780552,
+              "relative_phase_deg": 136.79610494197374
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.592743555679185,
+              "relative_phase_deg": -133.42215033233458
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.300470373805238,
+              "relative_phase_deg": -56.71681416949036
+            }
+          ],
+          "residual_rms_mv": 3.136700123187584,
+          "residual_mad_sigma_mv": 1.597243856033047,
+          "weighted_sample_fraction": 0.2783203125,
+          "mean_weight": 0.8898541089406221,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 10.046570461164384,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.790846932331014,
+              "relative_phase_deg": 45.74267906017906
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.82144785820405,
+              "relative_phase_deg": 136.6674647284799
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.575974697125387,
+              "relative_phase_deg": -133.67353502229167
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.31489732085674,
+              "relative_phase_deg": -57.19512827691119
+            }
+          ],
+          "residual_rms_mv": 3.132198685278986,
+          "residual_mad_sigma_mv": 1.6168106124252495,
+          "weighted_sample_fraction": 0.129150390625,
+          "mean_weight": 0.9600444164984662,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 27,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 10.014651930583138,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.843274742897385,
+              "relative_phase_deg": 45.58578703735816
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.81309590040949,
+              "relative_phase_deg": 137.42197101705096
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.604416321124937,
+              "relative_phase_deg": -131.94193841759807
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.20177873400022,
+              "relative_phase_deg": -54.34826367013329
+            }
+          ],
+          "residual_rms_mv": 3.6671230550881226,
+          "residual_mad_sigma_mv": 1.623664848451757,
+          "weighted_sample_fraction": 0.271484375,
+          "mean_weight": 0.873641176946662,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 10.032994259832087,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.852908776826744,
+              "relative_phase_deg": 45.774358944866975
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.814514394759499,
+              "relative_phase_deg": 137.99288824398616
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.61235298706341,
+              "relative_phase_deg": -131.00175750897915
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.211062623044548,
+              "relative_phase_deg": -52.637991565647326
+            }
+          ],
+          "residual_rms_mv": 3.663846559222946,
+          "residual_mad_sigma_mv": 1.6453209714912833,
+          "weighted_sample_fraction": 0.16455078125,
+          "mean_weight": 0.9421454918908205,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 28,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.972797892864277,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.83072520711974,
+              "relative_phase_deg": 45.86964223927864
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.74546762229911,
+              "relative_phase_deg": 137.3816372534313
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.685045240485945,
+              "relative_phase_deg": -132.46097808231406
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.28776265558743,
+              "relative_phase_deg": -55.084711111018805
+            }
+          ],
+          "residual_rms_mv": 4.063885913919501,
+          "residual_mad_sigma_mv": 2.0545143670301322,
+          "weighted_sample_fraction": 0.278076171875,
+          "mean_weight": 0.8858750311806103,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.995341115374426,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.812354666910295,
+              "relative_phase_deg": 46.17987328262487
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.761171405511408,
+              "relative_phase_deg": 138.1948678824398
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.700686359135434,
+              "relative_phase_deg": -131.0854976322157
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.296618962024137,
+              "relative_phase_deg": -52.73803563862043
+            }
+          ],
+          "residual_rms_mv": 4.058480048496372,
+          "residual_mad_sigma_mv": 2.066757327641176,
+          "weighted_sample_fraction": 0.142578125,
+          "mean_weight": 0.9563871410106403,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 29,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.965782992771613,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.872106633892717,
+              "relative_phase_deg": 45.690964495390915
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.742066968850219,
+              "relative_phase_deg": 137.57296203723195
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.594420119127923,
+              "relative_phase_deg": -132.2471301421483
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.297606391920722,
+              "relative_phase_deg": -54.13558501225452
+            }
+          ],
+          "residual_rms_mv": 3.751512375550613,
+          "residual_mad_sigma_mv": 1.6535312042773478,
+          "weighted_sample_fraction": 0.278076171875,
+          "mean_weight": 0.874949729680654,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.953927950238995,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.878294693517006,
+              "relative_phase_deg": 45.58400163818885
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.736369676297512,
+              "relative_phase_deg": 137.38303920764605
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.605017847104712,
+              "relative_phase_deg": -132.5813997628543
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.301233659879026,
+              "relative_phase_deg": -54.71031691233566
+            }
+          ],
+          "residual_rms_mv": 3.749265916574415,
+          "residual_mad_sigma_mv": 1.669000310965117,
+          "weighted_sample_fraction": 0.158935546875,
+          "mean_weight": 0.9422885338122711,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 30,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 10.042006041376496,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.8826338106047,
+              "relative_phase_deg": 45.178257789679506
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.756624282732526,
+              "relative_phase_deg": 135.9286223791851
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.598619320404994,
+              "relative_phase_deg": -135.34544512004254
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.298498373359289,
+              "relative_phase_deg": -59.484786641720575
+            }
+          ],
+          "residual_rms_mv": 3.3294574433877497,
+          "residual_mad_sigma_mv": 1.3447255728990597,
+          "weighted_sample_fraction": 0.263427734375,
+          "mean_weight": 0.8727239477238061,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 10.0862868232215,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.891027216898376,
+              "relative_phase_deg": 45.35093666948711
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.735646631282204,
+              "relative_phase_deg": 136.3430179142097
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.599407378934455,
+              "relative_phase_deg": -134.70267140718653
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.295973739410215,
+              "relative_phase_deg": -58.2246253340021
+            }
+          ],
+          "residual_rms_mv": 3.327533281507408,
+          "residual_mad_sigma_mv": 1.3579404758089952,
+          "weighted_sample_fraction": 0.164794921875,
+          "mean_weight": 0.934884774374415,
+          "iterations": 7
+        }
+      }
+    },
+    {
+      "global_index_0_based": 31,
+      "results": {
+        "Huber1_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.931766847944614,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.883677994186577,
+              "relative_phase_deg": 46.11306624751395
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.809814354652158,
+              "relative_phase_deg": 137.97522418408096
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.59345099203824,
+              "relative_phase_deg": -131.11776922751943
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.28659548671694,
+              "relative_phase_deg": -52.21032427965048
+            }
+          ],
+          "residual_rms_mv": 4.2683056150238,
+          "residual_mad_sigma_mv": 1.8786568950300546,
+          "weighted_sample_fraction": 0.279541015625,
+          "mean_weight": 0.8731303354199056,
+          "iterations": 7
+        },
+        "Huber2_5": {
+          "components": [
+            {
+              "order": 1,
+              "amplitude_peak_mv": 9.922140380704397,
+              "relative_phase_deg": 0.0
+            },
+            {
+              "order": 2,
+              "amplitude_peak_mv": 19.89149839111784,
+              "relative_phase_deg": 46.08381408389015
+            },
+            {
+              "order": 5,
+              "amplitude_peak_mv": 14.822928570066454,
+              "relative_phase_deg": 137.95751765566843
+            },
+            {
+              "order": 9,
+              "amplitude_peak_mv": 14.600902106315587,
+              "relative_phase_deg": -131.19912683741987
+            },
+            {
+              "order": 16,
+              "amplitude_peak_mv": 14.27722726280323,
+              "relative_phase_deg": -52.21628707455682
+            }
+          ],
+          "residual_rms_mv": 4.2667683616190075,
+          "residual_mad_sigma_mv": 1.88374213505247,
+          "weighted_sample_fraction": 0.169189453125,
+          "mean_weight": 0.94125705184332,
+          "iterations": 7
+        }
+      }
+    }
+  ],
+  "phase_covering_arcs_deg": {
+    "Huber1_5": {
+      "H1": 0.0,
+      "H2": 1.6735100006439438,
+      "H5": 4.683833541282752,
+      "H9": 8.401704880059356,
+      "H16": 14.885484671104223
+    },
+    "Huber2_5": {
+      "H1": 0.0,
+      "H2": 2.085107452040745,
+      "H5": 5.8442931708164,
+      "H9": 10.507340902212604,
+      "H16": 18.46070929381858
+    }
+  },
+  "eligible_for_main_calibration_fit": false,
+  "formal_coverage_increment": 0
+}

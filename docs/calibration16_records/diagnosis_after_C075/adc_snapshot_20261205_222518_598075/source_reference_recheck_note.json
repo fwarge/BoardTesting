@@ -1,0 +1,11 @@
+{
+  "raw_snapshot_receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C075\\adc_snapshot_20261205_222518_598075\\receipt.json",
+  "raw_frames": 3,
+  "reference_status": "diagnostic_only_prior_exact_source_truth_unresolved",
+  "user_followup": "已调好，重新测量",
+  "new_confirmed_retest": "C075R_CONV_H1_H2_H5_H9_H16_F30K_MIXED_LOW",
+  "new_retest_summary": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C075R_CONV_H1_H2_H5_H9_H16_F30K_MIXED_LOW_20261205_223319_080_summary.json",
+  "eligible_for_main_calibration_fit": false,
+  "absolute_acceptance_use": false,
+  "note": "C075R confirms the rechecked setup. Its recovery does not prove the earlier source values, a unique cause of the amplitude shift, or validity of prior raw-frame absolute phase comparisons. Same-sample numeric and residual diagnostics remain usable."
+}

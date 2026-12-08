@@ -1,0 +1,85 @@
+{
+  "point_id": "C072_CONV_H1_H14_H15_H16_F10K_H1_20_PHASE180",
+  "components": [
+    {
+      "order": 1,
+      "frequency_hz": 10000,
+      "amplitude_mVpp": 20,
+      "amplitude_peak_mv": 10.0,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 14,
+      "frequency_hz": 140000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 180,
+      "relative_phase_deg": 180
+    },
+    {
+      "order": 15,
+      "frequency_hz": 150000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 180,
+      "relative_phase_deg": 180
+    },
+    {
+      "order": 16,
+      "frequency_hz": 160000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 180,
+      "relative_phase_deg": 180
+    }
+  ],
+  "ideal_total_vpp_mv": 93.24373672978946,
+  "ideal_ac_rms_mv": 19.685019685029527,
+  "minimum_mv": -46.62186836489472,
+  "maximum_mv": 46.62186836489474,
+  "stationary_points_checked": 32,
+  "method": "Bracket derivative sign changes across 16384 intervals, bisect 55 times, evaluate stationary points and endpoints; independently verify with 262144 samples.",
+  "dense_grid_total_vpp_mv": 93.24373645839707,
+  "dense_grid_absolute_difference_mv": 2.713923947794683e-07,
+  "status": "measured",
+  "source_settings_confirmed": true,
+  "measurement_mode": 1,
+  "source_load_ohm": 50,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "source_offset_v": 0,
+  "external_interference": false,
+  "expected_orders": [
+    1,
+    14,
+    15,
+    16
+  ],
+  "expected_component_count": 4,
+  "source_waveform": "H1 plus H14/H15/H16 only",
+  "base_frequency_hz": 10000,
+  "expected_fundamental_hz": 10000,
+  "coverage_family": "fundamental_strength_control",
+  "planned_dataset_role": "fundamental_strength_control_training_candidate",
+  "planned_eligible_for_main_calibration_fit": true,
+  "control_reference_point_id": "C068_CONV_H1_H14_H15_H16_F10K_PHASE180",
+  "intentionally_changed_parameters": {
+    "H1_amplitude_mVpp": {
+      "control": 80,
+      "planned": 20
+    }
+  },
+  "selection_rationale": "Only H1 source amplitude changes from C068; compare strong, baseline and weak fundamental while preserving frequencies, harmonic amplitudes, phases and loading.",
+  "independent_validation": false,
+  "initial_fit_report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_fit_initial_20261205_211400_302987.json",
+  "confirmation": "User replied ok to C072 settings in the current chat before capture.",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C072_CONV_H1_H14_H15_H16_F10K_H1_20_PHASE180_20261205_212742_952.csv",
+  "csv_sha256": "260918384fc9b91aeb174ab88cb4f5dd3642ef6017433089e6177a00a68dea60",
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C072_CONV_H1_H14_H15_H16_F10K_H1_20_PHASE180_20261205_212742_952_summary.json",
+  "report_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C072_CONV_H1_H14_H15_H16_F10K_H1_20_PHASE180_20261205_212742_952_report.md",
+  "records": 32,
+  "raw_records": 32,
+  "eligible_for_main_calibration_fit": true,
+  "used_for_fitting": false
+}

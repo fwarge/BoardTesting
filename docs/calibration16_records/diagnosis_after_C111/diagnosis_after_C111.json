@@ -1,0 +1,91 @@
+{
+  "dataset_role": "raw_adc_phase_diagnosis_C111",
+  "eligible_for_main_calibration_fit": false,
+  "formal_coverage_increment": 0,
+  "source_configuration": "C111_CONV_H1_H2_F250K_TOTAL249_PHASE90",
+  "receipt": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C111\\adc_snapshot_20261206_180605_896924\\receipt.json",
+  "raw_frames": 3,
+  "pause_durations_ms": [
+    228,
+    208,
+    227
+  ],
+  "resume_verified": true,
+  "remaining_authorized_halt_operations": 0,
+  "post_resume_UART": {
+    "rows": 8,
+    "component_orders": [
+      1,
+      2
+    ],
+    "no_saturation_or_ADC_errors": true,
+    "block_sequence_range": [
+      399046,
+      401108
+    ],
+    "H1_peak_mv": {
+      "mean": 124.22465125000001,
+      "minimum": 123.869377,
+      "maximum": 124.380371
+    },
+    "H2_peak_mv": {
+      "mean": 24.930559375,
+      "minimum": 24.81378,
+      "maximum": 25.081604
+    },
+    "H2_relative_phase_deg": {
+      "mean": 91.083035375,
+      "minimum": 90.794769,
+      "maximum": 91.339081
+    },
+    "H2_maximum_phase_error_deg": 1.339080999999993,
+    "csv_sha256": "d2a29ccd437fa402be5ee2e39e925fb8ff37dbcfc5aaf407c8bd88705aa86a92"
+  },
+  "single_vs_double_phase_difference_max_deg": 0.000541017552592,
+  "pre_centering_phase_change_max_deg": 0.00010928310000224428,
+  "residual_rms_before_frequency_optimization_mv": [
+    3.97350584316,
+    3.88823188991,
+    3.68069160088
+  ],
+  "residual_rms_after_frequency_optimization_mv": [
+    3.5322778531438876,
+    3.489746860003611,
+    3.2239314312795617
+  ],
+  "optimized_frequency_changes_hz": [
+    -5.35349326764117,
+    -5.044860241265269,
+    -5.225169544632081
+  ],
+  "relative_phase_change_after_frequency_optimization_max_deg": 0.015284395445974042,
+  "modulo3_extra_model_residual_energy_reduction_fraction": [
+    0.003043316287711262,
+    0.00431191256115937,
+    0.003327549215786596
+  ],
+  "current_C111_H2_ordinary_phase_arc_deg": 0.5947715761579957,
+  "current_C111_H2_Huber2_5_phase_arc_deg": 0.4587455995659866,
+  "historical_diagnostic_H16_ordinary_phase_arc_deg": 2.5474753730211432,
+  "historical_diagnostic_H16_Huber2_5_phase_arc_deg": 5.773107078789053,
+  "conclusion": "On these samples, float precision/DC centering/local frequency refinement cannot explain or fix the observed phase problem; modulo3 gain/offset/sinusoid freedom removes little optimized residual energy. Robust weighting changes the answer but is not consistently beneficial for high orders. No unique physical cause established; no firmware change justified from this limited evidence alone.",
+  "limitations": [
+    "Only3 current frames under strongH1/H2, insufficient for whole-range accuracy or repeatability acceptance.",
+    "Host double RFFT/libm adapters are not targetCMSIS precision equivalence.",
+    "HistoricalC075 raw frames have uncertain absolute source truth; only same-sample numerical comparisons and method sensitivity/dispersion are used.",
+    "Residual energy alone does not distinguish ADC noise, source/front-end noise, waveform distortion, or coupling."
+  ],
+  "host_analysis_files": [
+    "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C111\\raw_frame_replay_results_C111.json",
+    "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C111\\double_fit_cohorts_frequency_C111.json",
+    "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C111\\robust_regression_sensitivity.json"
+  ],
+  "new_firmware_changes": false,
+  "flash_programming": false,
+  "MCU_reset": false,
+  "formal_groups_unchanged": 102,
+  "formal_records_unchanged": 3264,
+  "validation_remaining": 12,
+  "report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\diagnosis_after_C111\\diagnosis_after_C111.md",
+  "report_sha256": "64dc26a6c944ee57caafaeb84cf34ef6e6bb1cfdda1c0c1713d8f3500bedbc64"
+}

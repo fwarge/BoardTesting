@@ -1,0 +1,69 @@
+{
+  "point_id": "C073_CONV_H1_H3_H16_F20K_MIXED_PHASE45_225",
+  "components": [
+    {
+      "order": 1,
+      "frequency_hz": 20000,
+      "amplitude_mVpp": 80,
+      "amplitude_peak_mv": 40.0,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 3,
+      "frequency_hz": 60000,
+      "amplitude_mVpp": 40,
+      "amplitude_peak_mv": 20.0,
+      "sine_phase_deg": 45,
+      "relative_phase_deg": 45
+    },
+    {
+      "order": 16,
+      "frequency_hz": 320000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15.0,
+      "sine_phase_deg": 225,
+      "relative_phase_deg": 225
+    }
+  ],
+  "ideal_total_vpp_mv": 127.03738064793612,
+  "ideal_ac_rms_mv": 33.354160160315836,
+  "minimum_mv": -61.82888064432596,
+  "maximum_mv": 65.20850000361015,
+  "stationary_points_checked": 32,
+  "method": "Bracket derivative sign changes across 16384 intervals, bisect 55 times, evaluate stationary points and endpoints; independently verify with 262144 samples.",
+  "dense_grid_total_vpp_mv": 127.0373806235234,
+  "dense_grid_absolute_difference_mv": 2.44127136284078e-08,
+  "status": "measured",
+  "source_settings_confirmed": true,
+  "measurement_mode": 1,
+  "source_load_ohm": 50,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "source_offset_v": 0,
+  "external_interference": false,
+  "expected_orders": [
+    1,
+    3,
+    16
+  ],
+  "expected_component_count": 3,
+  "source_waveform": "H1 plus H3/H16 only",
+  "base_frequency_hz": 20000,
+  "expected_fundamental_hz": 20000,
+  "coverage_family": "mixed_order_independent_phase_three_components",
+  "planned_dataset_role": "mixed_order_three_component_independent_phase_training_candidate",
+  "planned_eligible_for_main_calibration_fit": true,
+  "independent_validation": false,
+  "initial_fit_report": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\amplitude_phase_fit_initial_20261205_211400_302987.json",
+  "selection_rationale": "After the strong/baseline/weak H1 contrast, cover the missing three-component case with sparse low/high orders and different per-harmonic phases. Uses20kHz, previously measured per-order phase angles, and intermediate H3 amplitude; the reserved independent acceptance settings stay unused.",
+  "confirmation": "User replied ok to C073 settings in the current chat before capture.",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C073_CONV_H1_H3_H16_F20K_MIXED_PHASE45_225_20261205_213216_255.csv",
+  "csv_sha256": "120d0e6fdb4d8069d50bbcb97cb4717dd5ecd4ce60fb827a59c79ef99c4722c5",
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C073_CONV_H1_H3_H16_F20K_MIXED_PHASE45_225_20261205_213216_255_summary.json",
+  "report_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C073_CONV_H1_H3_H16_F20K_MIXED_PHASE45_225_20261205_213216_255_report.md",
+  "records": 32,
+  "raw_records": 32,
+  "eligible_for_main_calibration_fit": true,
+  "used_for_fitting": false
+}

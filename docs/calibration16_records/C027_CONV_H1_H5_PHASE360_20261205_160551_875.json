@@ -1,0 +1,84 @@
+{
+  "point_id": "C027_CONV_H1_H5_PHASE360",
+  "port": "COM14",
+  "baud": 921600,
+  "format": "8N1",
+  "started_utc": "2026-12-05T08:05:51.8971416Z",
+  "completed_utc": "2026-12-05T08:06:27.7797896Z",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C027_CONV_H1_H5_PHASE360_20261205_160551_875.csv",
+  "accepted_records": 32,
+  "usable_records": 32,
+  "requested_usable_records": 32,
+  "discarded_lines": 0,
+  "error": null,
+  "reference_status": "confirmed_by_user_acknowledgment_and_component_check",
+  "dataset_role": "phase360_endpoint_same_configuration_repeatability_check",
+  "eligible_for_main_calibration_fit": false,
+  "confirmed_reference": {
+    "source_waveform": "H1 plus H2/H3/H4/H5",
+    "fundamental_hz": 20000,
+    "source_offset_v": 0,
+    "external_interference": false,
+    "source_load_ohm": 50,
+    "impedance_matched": true,
+    "measurement_mode": 1,
+    "analog_chain": [
+      "signal source",
+      "bias module",
+      "filter",
+      "ADC"
+    ],
+    "reference_plane": "signal-source output before bias module and filter",
+    "components": [
+      {
+        "order": 1,
+        "frequency_hz": 20000,
+        "amplitude_mVpp": 80.0,
+        "amplitude_peak_mv": 40.0,
+        "sine_phase_deg": 0,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 2,
+        "frequency_hz": 40000,
+        "amplitude_mVpp": 30.0,
+        "amplitude_peak_mv": 15.0,
+        "sine_phase_deg": 360,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 3,
+        "frequency_hz": 60000,
+        "amplitude_mVpp": 30.0,
+        "amplitude_peak_mv": 15.0,
+        "sine_phase_deg": 360,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 4,
+        "frequency_hz": 80000,
+        "amplitude_mVpp": 30.0,
+        "amplitude_peak_mv": 15.0,
+        "sine_phase_deg": 360,
+        "relative_phase_deg": 0
+      },
+      {
+        "order": 5,
+        "frequency_hz": 100000,
+        "amplitude_mVpp": 30.0,
+        "amplitude_peak_mv": 15.0,
+        "sine_phase_deg": 360,
+        "relative_phase_deg": 0
+      }
+    ],
+    "expected_input_vpp_mv": 140.14619595352178,
+    "expected_input_ac_rms_mv": 35.35533905932738,
+    "confirmation": "User replied ok to C027: H1 phase0 degrees,H2-H5 requested source setting360 degrees (automatic0 readback permitted). Actual source UI readback was not observed. Frequencies and amplitudes unchanged. Each record matches expected frequencies and orders; amplitude and phase truth comes from acknowledged source settings,not measured output.",
+    "input_termination_ohm": 51,
+    "input_termination_location": "SMA tee shunt at filter-module input",
+    "termination_confirmation": "User explicitly confirmed the 51-ohm resistor remains at filter input and is firmly connected.",
+    "phase_endpoint_note": "Harmonic source setting360 degrees is physically equivalent to0 degrees. Relative references are normalized to0. Automatic source readback0 is acceptable,without claiming the actual readback was observed. This endpoint is a repeatability/wrapping check,not an independent physical phase configuration."
+  },
+  "fit_exclusion_reason": "Physical duplicate of C017R phase0 configuration; retained for endpoint repeatability and normalization checks instead of adding a second phase0 training weight.",
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C027_CONV_H1_H5_PHASE360_20261205_160551_875_summary.json"
+}

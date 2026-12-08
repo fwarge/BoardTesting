@@ -1,0 +1,2490 @@
+{
+  "purpose": "探索性幅度拟合与整组留出，不是正式C111模型更新或独立V验收",
+  "current_diagnostic_data_used_for_exploratory_fitting": true,
+  "formal_C_training_model_rewritten": false,
+  "independent_validation": false,
+  "V_points_used": false,
+  "source_reference": "user acknowledged source settings",
+  "physical_configurations": 9,
+  "batches": 10,
+  "rows": 320,
+  "repeat_grouping": "D117与D117R合并同一物理配置，整组配置等权；留出时两批同时移出",
+  "production_parameters_changed": false,
+  "flash_written": false,
+  "manifest": [
+    {
+      "names": [
+        "D116"
+      ],
+      "sources": [
+        {
+          "csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D116_FROZEN_C111_PHASE_C082_20261206_200657_988_CAL.csv",
+          "sha256": "5dd4aa79e518cef06baab55e007d8dee06ea91fe0faf80f9ba59c2dc6e7cc6c0"
+        }
+      ],
+      "reference_components": [
+        {
+          "order": 1,
+          "frequency_hz": 30000,
+          "amplitude_mVpp": 20,
+          "amplitude_peak_mv": 10.0,
+          "sine_phase_deg": 0,
+          "relative_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "frequency_hz": 60000,
+          "amplitude_mVpp": 40,
+          "amplitude_peak_mv": 20.0,
+          "sine_phase_deg": 45,
+          "relative_phase_deg": 45
+        },
+        {
+          "order": 5,
+          "frequency_hz": 150000,
+          "amplitude_mVpp": 30,
+          "amplitude_peak_mv": 15.0,
+          "sine_phase_deg": 135,
+          "relative_phase_deg": 135
+        },
+        {
+          "order": 9,
+          "frequency_hz": 270000,
+          "amplitude_mVpp": 30,
+          "amplitude_peak_mv": 15.0,
+          "sine_phase_deg": 225,
+          "relative_phase_deg": 225
+        },
+        {
+          "order": 16,
+          "frequency_hz": 480000,
+          "amplitude_mVpp": 30,
+          "amplitude_peak_mv": 15.0,
+          "sine_phase_deg": 315,
+          "relative_phase_deg": 315
+        }
+      ]
+    },
+    {
+      "names": [
+        "D117",
+        "D117R"
+      ],
+      "sources": [
+        {
+          "csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D117_PHASE_HIGHAMP_F250K_H1_H2_20261206_201217_004_CAL.csv",
+          "sha256": "851134c4aeec5e1d8842c8303d39c96f284d7ae97649c35605af33e37c210e6b"
+        },
+        {
+          "csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D117R_SAME_SETTINGS_REPEAT_HIGHAMP_20261206_201830_168_CAL.csv",
+          "sha256": "e8e9f9d5ce3daef0e21f2bc6017c8b4145b66385cc89489b78c3987525beeae7"
+        }
+      ],
+      "reference_components": [
+        {
+          "order": 1,
+          "frequency_hz": 250000,
+          "amplitude_mVpp": 249,
+          "amplitude_peak_mv": 124.5,
+          "sine_phase_deg": 0,
+          "relative_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "frequency_hz": 500000,
+          "amplitude_mVpp": 50.0,
+          "amplitude_peak_mv": 25.0,
+          "sine_phase_deg": 90,
+          "relative_phase_deg": 90
+        }
+      ]
+    },
+    {
+      "names": [
+        "D118"
+      ],
+      "sources": [
+        {
+          "csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D118_PHASE_F250K_TOTAL200_20261206_202037_736_CAL.csv",
+          "sha256": "67e90ab0ec8087703e34c4fbca574cea74fc68acf8db30a376cfc1660f8e197f"
+        }
+      ],
+      "reference_components": [
+        {
+          "order": 1,
+          "frequency_hz": 250000,
+          "amplitude_mVpp": 200,
+          "amplitude_peak_mv": 100.0,
+          "sine_phase_deg": 0,
+          "relative_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "frequency_hz": 500000,
+          "amplitude_mVpp": 40.0,
+          "amplitude_peak_mv": 20.0,
+          "sine_phase_deg": 90,
+          "relative_phase_deg": 90
+        }
+      ]
+    },
+    {
+      "names": [
+        "D119"
+      ],
+      "sources": [
+        {
+          "csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D119_PHASE_F250K_TOTAL51_20261206_202249_307_CAL.csv",
+          "sha256": "f938d5827ac68622cf4ee61f550c9a1f1e1ccb54398bd8c5eb30a4e6ccf02919"
+        }
+      ],
+      "reference_components": [
+        {
+          "order": 1,
+          "frequency_hz": 250000,
+          "amplitude_mVpp": 51,
+          "amplitude_peak_mv": 25.5,
+          "sine_phase_deg": 0,
+          "relative_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "frequency_hz": 500000,
+          "amplitude_mVpp": 10.0,
+          "amplitude_peak_mv": 5.0,
+          "sine_phase_deg": 90,
+          "relative_phase_deg": 90
+        }
+      ]
+    },
+    {
+      "names": [
+        "D120"
+      ],
+      "sources": [
+        {
+          "csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D120_PHASE_F10K_TOTAL249_20261206_202432_816_CAL.csv",
+          "sha256": "406db765e68cd66843a3a8b43ace15a3b974380b47009eb5f5d266a25b791371"
+        }
+      ],
+      "reference_components": [
+        {
+          "order": 1,
+          "frequency_hz": 10000,
+          "amplitude_mVpp": 249,
+          "amplitude_peak_mv": 124.5,
+          "sine_phase_deg": 0,
+          "relative_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "frequency_hz": 20000,
+          "amplitude_mVpp": 50.0,
+          "amplitude_peak_mv": 25.0,
+          "sine_phase_deg": 90,
+          "relative_phase_deg": 90
+        }
+      ]
+    },
+    {
+      "names": [
+        "D121"
+      ],
+      "sources": [
+        {
+          "csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D121_PHASE_F100K_TOTAL249_20261206_202631_786_CAL.csv",
+          "sha256": "f1ed080af7e803da5d6e1fc7817fc870e3aed5af3cc0f51ed50d10bc970df6f0"
+        }
+      ],
+      "reference_components": [
+        {
+          "order": 1,
+          "frequency_hz": 100000,
+          "amplitude_mVpp": 249,
+          "amplitude_peak_mv": 124.5,
+          "sine_phase_deg": 0,
+          "relative_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "frequency_hz": 200000,
+          "amplitude_mVpp": 50.0,
+          "amplitude_peak_mv": 25.0,
+          "sine_phase_deg": 90,
+          "relative_phase_deg": 90
+        }
+      ]
+    },
+    {
+      "names": [
+        "D122"
+      ],
+      "sources": [
+        {
+          "csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D122_PHASE_F40K_H1_H3_H7_STRONG_H1_20261206_203119_571_CAL.csv",
+          "sha256": "379395bbb5e21da5cadcf25f9e3abab9e8c016f3c611e0af1f194f99c15df0e4"
+        }
+      ],
+      "reference_components": [
+        {
+          "order": 1,
+          "frequency_hz": 40000,
+          "amplitude_mVpp": 180,
+          "amplitude_peak_mv": 90.0,
+          "sine_phase_deg": 0,
+          "relative_phase_deg": 0
+        },
+        {
+          "order": 3,
+          "frequency_hz": 120000,
+          "amplitude_mVpp": 40,
+          "amplitude_peak_mv": 20.0,
+          "sine_phase_deg": 135,
+          "relative_phase_deg": 135
+        },
+        {
+          "order": 7,
+          "frequency_hz": 280000,
+          "amplitude_mVpp": 30,
+          "amplitude_peak_mv": 15.0,
+          "sine_phase_deg": 315,
+          "relative_phase_deg": 315
+        }
+      ]
+    },
+    {
+      "names": [
+        "D123"
+      ],
+      "sources": [
+        {
+          "csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D123_PHASE_F10K_TOTAL50_20261206_203758_621_CAL.csv",
+          "sha256": "8cd9a0dcea66af7599b4ee21d940508ad529418cca6b2d56850f36dfea9c9eb3"
+        }
+      ],
+      "reference_components": [
+        {
+          "order": 1,
+          "frequency_hz": 10000,
+          "amplitude_mVpp": 50,
+          "amplitude_peak_mv": 25,
+          "sine_phase_deg": 0,
+          "relative_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "frequency_hz": 20000,
+          "amplitude_mVpp": 10,
+          "amplitude_peak_mv": 5,
+          "sine_phase_deg": 90,
+          "relative_phase_deg": 90
+        }
+      ]
+    },
+    {
+      "names": [
+        "D124"
+      ],
+      "sources": [
+        {
+          "csv": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\D124_PHASE_F100K_TOTAL51_20261206_204520_483_CAL.csv",
+          "sha256": "d7aba5be66352c5d89daeb483a644b34656e39859093606da805eabea1706721"
+        }
+      ],
+      "reference_components": [
+        {
+          "order": 1,
+          "frequency_hz": 100000,
+          "amplitude_mVpp": 51,
+          "amplitude_peak_mv": 25.5,
+          "sine_phase_deg": 0,
+          "relative_phase_deg": 0
+        },
+        {
+          "order": 2,
+          "frequency_hz": 200000,
+          "amplitude_mVpp": 10.0,
+          "amplitude_peak_mv": 5.0,
+          "sine_phase_deg": 90,
+          "relative_phase_deg": 90
+        }
+      ]
+    }
+  ],
+  "models": {
+    "frequency_cubic": {
+      "coefficients_delta_gain": [
+        0.005554392138396248,
+        0.0962361061457586,
+        -0.10738092682654234,
+        0.07569909516877839
+      ],
+      "training": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.19523678711594883,
+          "vpp_max_error_mv": 0.530220310414208,
+          "rms_max_error_mv": 0.09353091291835369,
+          "gain_range": [
+            1.0109583381751226,
+            1.0659525065382274
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.7517552107447756,
+          "vpp_max_error_mv": 0.6799469999999985,
+          "rms_max_error_mv": 0.23278723519996447,
+          "gain_range": [
+            1.0362896004007374,
+            1.0701086666263908
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6273012263716495,
+          "vpp_max_error_mv": 0.39543199999999956,
+          "rms_max_error_mv": 0.18932089072021085,
+          "gain_range": [
+            1.0362896004007374,
+            1.0701086666263908
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6956298357282993,
+          "vpp_max_error_mv": 0.8006286999999972,
+          "rms_max_error_mv": 0.28633867498703935,
+          "gain_range": [
+            1.0362896004007374,
+            1.0701086666263908
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.4220574925790217,
+          "vpp_max_error_mv": 0.574828999999994,
+          "rms_max_error_mv": 0.22696006480002495,
+          "gain_range": [
+            1.0074367674833422,
+            1.0092368716433948
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.2199944016381039,
+          "vpp_max_error_mv": 0.4431150000000059,
+          "rms_max_error_mv": 0.14395226480003487,
+          "gain_range": [
+            1.0211119690558366,
+            1.0317126283952547
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.518575410147136,
+          "vpp_max_error_mv": 1.1419934724913219,
+          "rms_max_error_mv": 0.36002266811452444,
+          "gain_range": [
+            1.0126048006350934,
+            1.0390659252243777
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.4464272236032336,
+          "vpp_max_error_mv": 0.9320373999999987,
+          "rms_max_error_mv": 0.3361104226800542,
+          "gain_range": [
+            1.0074367674833422,
+            1.0092368716433948
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.4559004194225764,
+          "vpp_max_error_mv": 0.9126510999999979,
+          "rms_max_error_mv": 0.32692697498703893,
+          "gain_range": [
+            1.0211119690558366,
+            1.0317126283952547
+          ],
+          "all_voltage_criteria_pass": true
+        }
+      ],
+      "leave_one_configuration_out": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.19540410375802786,
+          "vpp_max_error_mv": 0.5378802104142011,
+          "rms_max_error_mv": 0.09483171291835646,
+          "gain_range": [
+            1.0109637320817015,
+            1.0661998779994026
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.7218602727365813,
+          "vpp_max_error_mv": 0.9996950000000027,
+          "rms_max_error_mv": 0.34984503519996224,
+          "gain_range": [
+            1.0349552821159727,
+            1.0681796203018348
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6430677037499457,
+          "vpp_max_error_mv": 0.46566799999999375,
+          "rms_max_error_mv": 0.21584829072021705,
+          "gain_range": [
+            1.036652657712091,
+            1.0709266041694327
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6973055961522645,
+          "vpp_max_error_mv": 0.811554000000001,
+          "rms_max_error_mv": 0.2903402749870416,
+          "gain_range": [
+            1.0365079000688886,
+            1.0704235125353763
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.7253042252498574,
+          "vpp_max_error_mv": 1.4642330000000072,
+          "rms_max_error_mv": 0.5454338648000316,
+          "gain_range": [
+            1.0110271914850237,
+            1.012163202952135
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5839320685932279,
+          "vpp_max_error_mv": 1.1709749999999985,
+          "rms_max_error_mv": 0.40180296480002653,
+          "gain_range": [
+            1.0240916124522386,
+            1.033353586601292
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.606138767773885,
+          "vpp_max_error_mv": 1.3200024724913249,
+          "rms_max_error_mv": 0.4216071681145195,
+          "gain_range": [
+            1.0116139013875793,
+            1.0393719507454462
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.4571522372193222,
+          "vpp_max_error_mv": 0.9534874000000002,
+          "rms_max_error_mv": 0.34378942268005375,
+          "gain_range": [
+            1.0078613761309005,
+            1.0095832772496074
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.46702758172570213,
+          "vpp_max_error_mv": 0.934905999999998,
+          "rms_max_error_mv": 0.33481197498704063,
+          "gain_range": [
+            1.0215497145559251,
+            1.0319559466094255
+          ],
+          "all_voltage_criteria_pass": true
+        }
+      ],
+      "training_all_pass": false,
+      "held_out_all_pass": false,
+      "training_max_vpp_error_mv": 1.1419934724913219,
+      "held_out_max_vpp_error_mv": 1.4642330000000072
+    },
+    "existing_six": {
+      "coefficients_delta_gain": [
+        0.005460369018146571,
+        0.10065892399309942,
+        -0.12491526375758584,
+        0.09633145583419679,
+        -0.031285428911300095,
+        0.01874438404073867
+      ],
+      "training": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.195660456300498,
+          "vpp_max_error_mv": 0.8960338895857944,
+          "rms_max_error_mv": 0.12360738708164476,
+          "gain_range": [
+            1.0096136844614574,
+            1.0630706633421907
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.7739351452427385,
+          "vpp_max_error_mv": 0.6049800000000118,
+          "rms_max_error_mv": 0.20470343519997414,
+          "gain_range": [
+            1.0366024470545745,
+            1.0710303490490931
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6219149753083215,
+          "vpp_max_error_mv": 0.45588699999998994,
+          "rms_max_error_mv": 0.2093861907202097,
+          "gain_range": [
+            1.0366024470545745,
+            1.0698292372487792
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6755149262096394,
+          "vpp_max_error_mv": 0.5423621999999995,
+          "rms_max_error_mv": 0.1940973749870416,
+          "gain_range": [
+            1.0310534387173957,
+            1.066329428925707
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.43594754765333477,
+          "vpp_max_error_mv": 0.5717160000000092,
+          "rms_max_error_mv": 0.22395406480002578,
+          "gain_range": [
+            1.0074243520441521,
+            1.0086823493392532
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.25104589105363573,
+          "vpp_max_error_mv": 0.505156999999997,
+          "rms_max_error_mv": 0.14968196480002405,
+          "gain_range": [
+            1.0213661949131365,
+            1.0270245464659338
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.504600404316605,
+          "vpp_max_error_mv": 1.3994704724913163,
+          "rms_max_error_mv": 0.37406846811452965,
+          "gain_range": [
+            1.012762946954933,
+            1.0313159832271541
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.4383868186177189,
+          "vpp_max_error_mv": 0.9158096000000029,
+          "rms_max_error_mv": 0.32976082268005413,
+          "gain_range": [
+            1.007114334016664,
+            1.008200671585606
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.39354063024887864,
+          "vpp_max_error_mv": 0.7879065999999995,
+          "rms_max_error_mv": 0.27805887498703896,
+          "gain_range": [
+            1.0186267321519216,
+            1.0233462005737421
+          ],
+          "all_voltage_criteria_pass": true
+        }
+      ],
+      "leave_one_configuration_out": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.20775846573308243,
+          "vpp_max_error_mv": 0.9445034895857987,
+          "rms_max_error_mv": 0.1333081870816457,
+          "gain_range": [
+            1.0094346218671753,
+            1.0628926629204403
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.7278927407630604,
+          "vpp_max_error_mv": 0.8562469999999962,
+          "rms_max_error_mv": 0.3009406351999644,
+          "gain_range": [
+            1.0355539986824678,
+            1.0679142062512363
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6331493124507226,
+          "vpp_max_error_mv": 0.56866500000001,
+          "rms_max_error_mv": 0.25002799072021276,
+          "gain_range": [
+            1.0371856327723628,
+            1.070412055204844
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.7115702743291532,
+          "vpp_max_error_mv": 0.6446608999999981,
+          "rms_max_error_mv": 0.2344816749870411,
+          "gain_range": [
+            1.0331070019957458,
+            1.073309629619986
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.7004731818813354,
+          "vpp_max_error_mv": 1.4145200000000102,
+          "rms_max_error_mv": 0.5252922648000293,
+          "gain_range": [
+            1.0108267139521974,
+            1.0113259732851483
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 1.0224162520079574,
+          "vpp_max_error_mv": 2.0477909999999895,
+          "rms_max_error_mv": 0.6829232648000243,
+          "gain_range": [
+            1.0264368002632829,
+            1.0276815857365909
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5889800137768191,
+          "vpp_max_error_mv": 1.6329294724913268,
+          "rms_max_error_mv": 0.4386817681145203,
+          "gain_range": [
+            1.0118080761758104,
+            1.0303253588820762
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.4501860069737802,
+          "vpp_max_error_mv": 0.9394379000000015,
+          "rms_max_error_mv": 0.3383306226800542,
+          "gain_range": [
+            1.0075822517223425,
+            1.0087405925916229
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.4632385476840746,
+          "vpp_max_error_mv": 0.9273071000000002,
+          "rms_max_error_mv": 0.3291662749870383,
+          "gain_range": [
+            1.021398886626243,
+            1.0274409300764227
+          ],
+          "all_voltage_criteria_pass": true
+        }
+      ],
+      "training_all_pass": false,
+      "held_out_all_pass": false,
+      "training_max_vpp_error_mv": 1.3994704724913163,
+      "held_out_max_vpp_error_mv": 2.0477909999999895
+    },
+    "weak_intercept_seven": {
+      "coefficients_delta_gain": [
+        0.005746667505080388,
+        0.10211016786416159,
+        -0.1452014832090031,
+        0.12847362322395364,
+        -0.011141070334250483,
+        0.03201745602330443,
+        -0.05658096048279385
+      ],
+      "training": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.2287981808691555,
+          "vpp_max_error_mv": 0.9792629895857914,
+          "rms_max_error_mv": 0.16172198708164487,
+          "gain_range": [
+            1.0037892563926263,
+            1.0603333011141542
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.8119184934834713,
+          "vpp_max_error_mv": 0.6149900000000059,
+          "rms_max_error_mv": 0.20476443519996224,
+          "gain_range": [
+            1.0365605835379046,
+            1.0726087389416368
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6095767709129873,
+          "vpp_max_error_mv": 0.4477229999999963,
+          "rms_max_error_mv": 0.20461779072022068,
+          "gain_range": [
+            1.0365605835379046,
+            1.0691891525712367
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6546016930847163,
+          "vpp_max_error_mv": 0.5809402000000006,
+          "rms_max_error_mv": 0.20228747498703825,
+          "gain_range": [
+            1.0318619274166794,
+            1.0592251368672332
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5373473460053759,
+          "vpp_max_error_mv": 0.6475369999999998,
+          "rms_max_error_mv": 0.23619166480003173,
+          "gain_range": [
+            1.0045027580792059,
+            1.0077318180580659
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.25376180439644713,
+          "vpp_max_error_mv": 0.5105900000000076,
+          "rms_max_error_mv": 0.1541603648000347,
+          "gain_range": [
+            1.0213884307353442,
+            1.0277936386116748
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.47906014602686753,
+          "vpp_max_error_mv": 1.3441724724913229,
+          "rms_max_error_mv": 0.35603256811452866,
+          "gain_range": [
+            1.0130519699367664,
+            1.0321848402766989
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.32235193678326723,
+          "vpp_max_error_mv": 0.6829910000000012,
+          "rms_max_error_mv": 0.2437718226800527,
+          "gain_range": [
+            1.0005870880396488,
+            1.0025245648868797
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.3754422593609057,
+          "vpp_max_error_mv": 0.7517166000000017,
+          "rms_max_error_mv": 0.2665594749870408,
+          "gain_range": [
+            1.0179060632077335,
+            1.0249379482388417
+          ],
+          "all_voltage_criteria_pass": true
+        }
+      ],
+      "leave_one_configuration_out": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.23696349283890683,
+          "vpp_max_error_mv": 1.054206589585803,
+          "rms_max_error_mv": 0.1785256870816454,
+          "gain_range": [
+            1.002950439163994,
+            1.0594972019271451
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.8260360184282725,
+          "vpp_max_error_mv": 0.8705439999999953,
+          "rms_max_error_mv": 0.2916251351999648,
+          "gain_range": [
+            1.0354939761834188,
+            1.0731953896639317
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6097789636599664,
+          "vpp_max_error_mv": 0.5565799999999967,
+          "rms_max_error_mv": 0.24235279072021854,
+          "gain_range": [
+            1.0371236889043083,
+            1.0691996419808059
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6611882062238212,
+          "vpp_max_error_mv": 0.6916656000000003,
+          "rms_max_error_mv": 0.24385627498703855,
+          "gain_range": [
+            1.0340952914463275,
+            1.0636376902307199
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 1.2999507587670678,
+          "vpp_max_error_mv": 2.612503000000004,
+          "rms_max_error_mv": 0.9074715648000335,
+          "gain_range": [
+            1.001329778989784,
+            1.0156666952536348
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 1.0537986354995041,
+          "vpp_max_error_mv": 2.1105650000000082,
+          "rms_max_error_mv": 0.7082833648000246,
+          "gain_range": [
+            1.027523169100183,
+            1.0279385207016256
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5674257021726561,
+          "vpp_max_error_mv": 1.5850784724913183,
+          "rms_max_error_mv": 0.42334666811453303,
+          "gain_range": [
+            1.012051992714967,
+            1.031026737384664
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.45424578720499653,
+          "vpp_max_error_mv": 0.9475821999999994,
+          "rms_max_error_mv": 0.3413384226800531,
+          "gain_range": [
+            1.007745198484549,
+            1.0089998021579418
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.4434152860405547,
+          "vpp_max_error_mv": 0.8876648000000031,
+          "rms_max_error_mv": 0.31618097498704145,
+          "gain_range": [
+            1.0206097507469245,
+            1.0285990299685108
+          ],
+          "all_voltage_criteria_pass": true
+        }
+      ],
+      "training_all_pass": false,
+      "held_out_all_pass": false,
+      "training_max_vpp_error_mv": 1.3441724724913229,
+      "held_out_max_vpp_error_mv": 2.612503000000004
+    },
+    "amplitude_linear_seven": {
+      "coefficients_delta_gain": [
+        0.0036706525164925245,
+        0.1271882679713378,
+        -0.2393393160061975,
+        0.17007774728271766,
+        0.0017775994872930977,
+        -0.022112454887148227,
+        0.07279752743841743
+      ],
+      "training": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.19280699657660882,
+          "vpp_max_error_mv": 0.833511089585798,
+          "rms_max_error_mv": 0.09724208708164639,
+          "gain_range": [
+            1.0105325824154938,
+            1.0610929792941723
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.7899851760839951,
+          "vpp_max_error_mv": 0.5434270000000083,
+          "rms_max_error_mv": 0.24269186480003668,
+          "gain_range": [
+            1.0372400932799024,
+            1.0716973046395875
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6191823042344708,
+          "vpp_max_error_mv": 0.4499360000000081,
+          "rms_max_error_mv": 0.15123240927978543,
+          "gain_range": [
+            1.0355656736956291,
+            1.0696874710057271
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6622181742469317,
+          "vpp_max_error_mv": 0.5097274999999968,
+          "rms_max_error_mv": 0.18122847498704076,
+          "gain_range": [
+            1.0304508017262297,
+            1.0638312031063222
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.43798572776282896,
+          "vpp_max_error_mv": 0.5835270000000037,
+          "rms_max_error_mv": 0.22772306480003124,
+          "gain_range": [
+            1.0074676947373549,
+            1.0085880525564905
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.2254040059031155,
+          "vpp_max_error_mv": 0.4538880000000063,
+          "rms_max_error_mv": 0.13535396480003214,
+          "gain_range": [
+            1.0211556132525863,
+            1.0280294629027096
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5069400579907182,
+          "vpp_max_error_mv": 1.3078564724913235,
+          "rms_max_error_mv": 0.36697306811453245,
+          "gain_range": [
+            1.0127364705711128,
+            1.0311290815337424
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.4201328299731415,
+          "vpp_max_error_mv": 0.8794594000000018,
+          "rms_max_error_mv": 0.3173078226800534,
+          "gain_range": [
+            1.0063921309487929,
+            1.0084287990653524
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.45177446499884155,
+          "vpp_max_error_mv": 0.9043807999999984,
+          "rms_max_error_mv": 0.32113437498703945,
+          "gain_range": [
+            1.0209490326058934,
+            1.0273212120843631
+          ],
+          "all_voltage_criteria_pass": true
+        }
+      ],
+      "leave_one_configuration_out": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.20358004046554434,
+          "vpp_max_error_mv": 0.8715359895857944,
+          "rms_max_error_mv": 0.10094808708164393,
+          "gain_range": [
+            1.0105867382018543,
+            1.0601896849537908
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.7772205553228382,
+          "vpp_max_error_mv": 0.5233460000000036,
+          "rms_max_error_mv": 0.23398676480003644,
+          "gain_range": [
+            1.0371576110967258,
+            1.0711668735605824
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6281626423865951,
+          "vpp_max_error_mv": 0.4642639999999858,
+          "rms_max_error_mv": 0.15498610927978973,
+          "gain_range": [
+            1.035491378719918,
+            1.070153355397503
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6734203088797015,
+          "vpp_max_error_mv": 0.5919266000000007,
+          "rms_max_error_mv": 0.21117007498704155,
+          "gain_range": [
+            1.0320992504802315,
+            1.0659358871712952
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 2.8964564938981425,
+          "vpp_max_error_mv": 5.804748999999987,
+          "rms_max_error_mv": 2.010140364800037,
+          "gain_range": [
+            1.000128109085215,
+            1.0285563481841313
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 2.1771872772017815,
+          "vpp_max_error_mv": 4.357208000000014,
+          "rms_max_error_mv": 1.4849480648000366,
+          "gain_range": [
+            1.0266995883946748,
+            1.03713596809927
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.7047485008373684,
+          "vpp_max_error_mv": 1.7938484724913337,
+          "rms_max_error_mv": 0.5138465681145306,
+          "gain_range": [
+            1.0104979972818153,
+            1.0325024283497253
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.677453167129368,
+          "vpp_max_error_mv": 1.3944702000000007,
+          "rms_max_error_mv": 0.5029157226800542,
+          "gain_range": [
+            1.0165832000141484,
+            1.0185085074174447
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6172223838692084,
+          "vpp_max_error_mv": 1.2352752999999979,
+          "rms_max_error_mv": 0.4391153749870398,
+          "gain_range": [
+            1.0274584176901052,
+            1.0320549843479363
+          ],
+          "all_voltage_criteria_pass": false
+        }
+      ],
+      "training_all_pass": false,
+      "held_out_all_pass": false,
+      "training_max_vpp_error_mv": 1.3078564724913235,
+      "held_out_max_vpp_error_mv": 5.804748999999987
+    },
+    "gain_cubic_offset_constant": {
+      "coefficients_delta_gain": [
+        0.006447413824712967,
+        0.09824105295129199,
+        -0.1164315257193763,
+        0.08648643561494514,
+        -0.08787556797113295
+      ],
+      "training": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.2373181623124445,
+          "vpp_max_error_mv": 0.8452145895857939,
+          "rms_max_error_mv": 0.13385748708164513,
+          "gain_range": [
+            1.0029140041978868,
+            1.0637972249113996
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.7754121649170216,
+          "vpp_max_error_mv": 0.6205750000000023,
+          "rms_max_error_mv": 0.20956333519997372,
+          "gain_range": [
+            1.036537410175329,
+            1.0710917262849862
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6287638379521994,
+          "vpp_max_error_mv": 0.40942400000000134,
+          "rms_max_error_mv": 0.19424179072021275,
+          "gain_range": [
+            1.036358802160604,
+            1.0701845443823357
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6751952867763622,
+          "vpp_max_error_mv": 0.6718521000000024,
+          "rms_max_error_mv": 0.2329786749870415,
+          "gain_range": [
+            1.0337098851835826,
+            1.0582331030788725
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.48656808923258055,
+          "vpp_max_error_mv": 0.6291500000000099,
+          "rms_max_error_mv": 0.23691646480003214,
+          "gain_range": [
+            1.0065878918626492,
+            1.0076568762424372
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.25649363783104207,
+          "vpp_max_error_mv": 0.516083000000009,
+          "rms_max_error_mv": 0.1602257648000318,
+          "gain_range": [
+            1.0214090124550088,
+            1.0290434575479133
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5179935643833886,
+          "vpp_max_error_mv": 1.360300472491332,
+          "rms_max_error_mv": 0.3782035681145288,
+          "gain_range": [
+            1.0126113850163356,
+            1.0340922424911314
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.38203169984400986,
+          "vpp_max_error_mv": 0.8005142000000021,
+          "rms_max_error_mv": 0.2796510226800528,
+          "gain_range": [
+            0.9914116268677513,
+            1.0048873165240257
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.39390891316148213,
+          "vpp_max_error_mv": 0.7886123999999981,
+          "rms_max_error_mv": 0.27267057498703906,
+          "gain_range": [
+            1.0143001132468719,
+            1.0186732068476245
+          ],
+          "all_voltage_criteria_pass": true
+        }
+      ],
+      "leave_one_configuration_out": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.24809576969865432,
+          "vpp_max_error_mv": 0.8995739895857895,
+          "rms_max_error_mv": 0.14726618708164452,
+          "gain_range": [
+            1.001806827547138,
+            1.06360018356331
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.7487242493925486,
+          "vpp_max_error_mv": 0.8771360000000072,
+          "rms_max_error_mv": 0.3020545351999715,
+          "gain_range": [
+            1.0354666725737862,
+            1.0699827156772348
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6438541609559074,
+          "vpp_max_error_mv": 0.48811299999999846,
+          "rms_max_error_mv": 0.2236073907202183,
+          "gain_range": [
+            1.0367656557612033,
+            1.0709674042073434
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6613307941076432,
+          "vpp_max_error_mv": 0.7056770000000014,
+          "rms_max_error_mv": 0.24645787498704053,
+          "gain_range": [
+            1.0343878510430131,
+            1.060640099542038
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.9355946663391137,
+          "vpp_max_error_mv": 1.8845210000000066,
+          "rms_max_error_mv": 0.682297564800038,
+          "gain_range": [
+            1.0094818725967258,
+            1.012725006118943
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.8965124140046754,
+          "vpp_max_error_mv": 1.7960659999999962,
+          "rms_max_error_mv": 0.6090477648000245,
+          "gain_range": [
+            1.0266481538108216,
+            1.0305430726435567
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6072555251286218,
+          "vpp_max_error_mv": 1.5799054724913333,
+          "rms_max_error_mv": 0.4442206681145251,
+          "gain_range": [
+            1.0116012637495027,
+            1.0335459228044874
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.40349360426972325,
+          "vpp_max_error_mv": 0.8439751000000015,
+          "rms_max_error_mv": 0.29710512268005473,
+          "gain_range": [
+            0.995290263934942,
+            1.0057370040431688
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.4207525430926147,
+          "vpp_max_error_mv": 0.8423157000000003,
+          "rms_max_error_mv": 0.29461847498703975,
+          "gain_range": [
+            1.0194535262883004,
+            1.0201002310528366
+          ],
+          "all_voltage_criteria_pass": true
+        }
+      ],
+      "training_all_pass": false,
+      "held_out_all_pass": false,
+      "training_max_vpp_error_mv": 1.360300472491332,
+      "held_out_max_vpp_error_mv": 1.8845210000000066
+    },
+    "gain_quadratic_offset_linear": {
+      "coefficients_delta_gain": [
+        0.008390585863942248,
+        0.05913186771446275,
+        -0.001568076407301135,
+        -0.10124554418861384,
+        0.11108147766424223
+      ],
+      "training": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.24410649508838667,
+          "vpp_max_error_mv": 0.7459103895858021,
+          "rms_max_error_mv": 0.1282098870816455,
+          "gain_range": [
+            1.0022166431531105,
+            1.0640959111210473
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.7626008178121495,
+          "vpp_max_error_mv": 0.5218659999999886,
+          "rms_max_error_mv": 0.21798786480003685,
+          "gain_range": [
+            1.0371830256075996,
+            1.06638713453239
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5570595166618482,
+          "vpp_max_error_mv": 0.5502319999999941,
+          "rms_max_error_mv": 0.23328139072022225,
+          "gain_range": [
+            1.0370901301107445,
+            1.066486106648909
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6833546549725309,
+          "vpp_max_error_mv": 0.7726479000000026,
+          "rms_max_error_mv": 0.2748964749870382,
+          "gain_range": [
+            1.035712406613355,
+            1.0683499969945849
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.48192894460310143,
+          "vpp_max_error_mv": 0.9055940000000078,
+          "rms_max_error_mv": 0.33345116480002446,
+          "gain_range": [
+            1.0067783877030372,
+            1.0087731100457258
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.2842970817268622,
+          "vpp_max_error_mv": 0.5654600000000016,
+          "rms_max_error_mv": 0.19513613519997364,
+          "gain_range": [
+            1.0195056004718839,
+            1.0294608035664363
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5661940281053717,
+          "vpp_max_error_mv": 1.402003472491316,
+          "rms_max_error_mv": 0.40804216811451965,
+          "gain_range": [
+            1.0120659307929432,
+            1.0383268267967758
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.4013513147898564,
+          "vpp_max_error_mv": 0.8388289999999969,
+          "rms_max_error_mv": 0.29216512268005346,
+          "gain_range": [
+            0.9900604629779379,
+            1.005652189732317
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.35252632369777004,
+          "vpp_max_error_mv": 0.7058716000000018,
+          "rms_max_error_mv": 0.24754887498703937,
+          "gain_range": [
+            1.0170092756575224,
+            1.0205134678929602
+          ],
+          "all_voltage_criteria_pass": true
+        }
+      ],
+      "leave_one_configuration_out": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.26147089325950823,
+          "vpp_max_error_mv": 0.778358189585802,
+          "rms_max_error_mv": 0.14044738708164317,
+          "gain_range": [
+            1.0004328097362456,
+            1.064438397823777
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.895846266027327,
+          "vpp_max_error_mv": 0.6014710000000036,
+          "rms_max_error_mv": 0.23570933519997084,
+          "gain_range": [
+            1.0366176828642781,
+            1.0605246560278445
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5489877376754926,
+          "vpp_max_error_mv": 0.6823880000000031,
+          "rms_max_error_mv": 0.2779286907202163,
+          "gain_range": [
+            1.0377734750070213,
+            1.066045898450961
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.8042637653548272,
+          "vpp_max_error_mv": 0.8790970000000016,
+          "rms_max_error_mv": 0.32849107498703844,
+          "gain_range": [
+            1.0377740307434657,
+            1.0997104174431718
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 1.042209872356608,
+          "vpp_max_error_mv": 2.0976560000000006,
+          "rms_max_error_mv": 0.7537621648000368,
+          "gain_range": [
+            1.0087344410418888,
+            1.0135857816065839
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.40337135002067726,
+          "vpp_max_error_mv": 0.8036350000000141,
+          "rms_max_error_mv": 0.2815238351999625,
+          "gain_range": [
+            1.0185282934121034,
+            1.0283305815954433
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6567226636355628,
+          "vpp_max_error_mv": 1.6252694724913397,
+          "rms_max_error_mv": 0.4749518681145304,
+          "gain_range": [
+            1.0110414753671049,
+            1.037397402150583
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.45316656051403825,
+          "vpp_max_error_mv": 0.9441375999999977,
+          "rms_max_error_mv": 0.3357728226800525,
+          "gain_range": [
+            1.0016718652341026,
+            1.00770358119879
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.37634826283920475,
+          "vpp_max_error_mv": 0.7535323999999974,
+          "rms_max_error_mv": 0.2672975749870403,
+          "gain_range": [
+            1.0179589081592046,
+            1.0252339764864797
+          ],
+          "all_voltage_criteria_pass": true
+        }
+      ],
+      "training_all_pass": false,
+      "held_out_all_pass": false,
+      "training_max_vpp_error_mv": 1.402003472491316,
+      "held_out_max_vpp_error_mv": 2.0976560000000006
+    },
+    "gain_linear_offset_linear": {
+      "coefficients_delta_gain": [
+        0.008428484088837021,
+        0.0583385542695123,
+        -0.09840092975160744,
+        0.09796550004307537
+      ],
+      "training": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.24208831689275634,
+          "vpp_max_error_mv": 0.7537456895857986,
+          "rms_max_error_mv": 0.1290528870816452,
+          "gain_range": [
+            1.0024239692965837,
+            1.0641274899159698
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.7544015965740982,
+          "vpp_max_error_mv": 0.5224300000000142,
+          "rms_max_error_mv": 0.2194451648000353,
+          "gain_range": [
+            1.0371852925445104,
+            1.066748944170167
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5624529243809455,
+          "vpp_max_error_mv": 0.5492549999999881,
+          "rms_max_error_mv": 0.23367049072021473,
+          "gain_range": [
+            1.037084849575245,
+            1.0667444490191191
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6774086630789391,
+          "vpp_max_error_mv": 0.7666625999999965,
+          "rms_max_error_mv": 0.2720010749870383,
+          "gain_range": [
+            1.035595190295848,
+            1.0666852287748185
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.4793977165354981,
+          "vpp_max_error_mv": 0.9163670000000081,
+          "rms_max_error_mv": 0.33753286480002487,
+          "gain_range": [
+            1.0068823267815663,
+            1.0088166178168487
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.2911473790119459,
+          "vpp_max_error_mv": 0.5791629999999941,
+          "rms_max_error_mv": 0.2003241351999634,
+          "gain_range": [
+            1.0194493763691097,
+            1.0293336983075476
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5657711428807346,
+          "vpp_max_error_mv": 1.4085334724913423,
+          "rms_max_error_mv": 0.4083549681145229,
+          "gain_range": [
+            1.0120707163181015,
+            1.0381026057210039
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.4045059486641627,
+          "vpp_max_error_mv": 0.8452034000000026,
+          "rms_max_error_mv": 0.29468662268005374,
+          "gain_range": [
+            0.9905650658727627,
+            1.0057770832635384
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.3512723735552399,
+          "vpp_max_error_mv": 0.7033614999999998,
+          "rms_max_error_mv": 0.2463357749870383,
+          "gain_range": [
+            1.0169600455922183,
+            1.0200081125982223
+          ],
+          "all_voltage_criteria_pass": true
+        }
+      ],
+      "leave_one_configuration_out": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.25900473533773827,
+          "vpp_max_error_mv": 0.788680689585803,
+          "rms_max_error_mv": 0.14160138708164638,
+          "gain_range": [
+            1.0006861565478522,
+            1.0644562997834743
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.7943712470868824,
+          "vpp_max_error_mv": 0.5495909999999924,
+          "rms_max_error_mv": 0.20357423519996587,
+          "gain_range": [
+            1.0368339198179157,
+            1.0650542199610507
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5642892782986237,
+          "vpp_max_error_mv": 0.6810299999999927,
+          "rms_max_error_mv": 0.27954609072021697,
+          "gain_range": [
+            1.0377659702591602,
+            1.0668397158802918
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.7295597752927669,
+          "vpp_max_error_mv": 0.8149184999999974,
+          "rms_max_error_mv": 0.2959058749870387,
+          "gain_range": [
+            1.0365396782933773,
+            1.0795319491206496
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.839605423245942,
+          "vpp_max_error_mv": 1.6923979999999972,
+          "rms_max_error_mv": 0.6064080648000356,
+          "gain_range": [
+            1.0067311168784463,
+            1.0119500210992805
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.3469597415724479,
+          "vpp_max_error_mv": 0.690796000000006,
+          "rms_max_error_mv": 0.23960023519997264,
+          "gain_range": [
+            1.0189912940585066,
+            1.0291569192760903
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6563977965560355,
+          "vpp_max_error_mv": 1.6310834724913263,
+          "rms_max_error_mv": 0.47525706811453006,
+          "gain_range": [
+            1.011045151682785,
+            1.0372055007987053
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.44346911442285375,
+          "vpp_max_error_mv": 0.9244765999999984,
+          "rms_max_error_mv": 0.3278268226800556,
+          "gain_range": [
+            0.9998315624780935,
+            1.0073196544629421
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.37265211595616066,
+          "vpp_max_error_mv": 0.7461357000000035,
+          "rms_max_error_mv": 0.26382997498703986,
+          "gain_range": [
+            1.0178131941109656,
+            1.0239109637398691
+          ],
+          "all_voltage_criteria_pass": true
+        }
+      ],
+      "training_all_pass": false,
+      "held_out_all_pass": false,
+      "training_max_vpp_error_mv": 1.4085334724913423,
+      "held_out_max_vpp_error_mv": 1.6923979999999972
+    },
+    "gain_quadratic_offset_quadratic": {
+      "coefficients_delta_gain": [
+        0.007644920869296221,
+        0.06685813694859977,
+        -0.012207831523115099,
+        -0.047654785746399704,
+        -0.32151006905175494,
+        0.4568881681351772
+      ],
+      "training": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.21794522861675247,
+          "vpp_max_error_mv": 0.830001489585797,
+          "rms_max_error_mv": 0.13559888708164536,
+          "gain_range": [
+            1.0049041731728503,
+            1.065188124894456
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.7678805145079757,
+          "vpp_max_error_mv": 0.5349579999999889,
+          "rms_max_error_mv": 0.22128376480003453,
+          "gain_range": [
+            1.0372358934729526,
+            1.0661548406056225
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5644134921012345,
+          "vpp_max_error_mv": 0.5417940000000101,
+          "rms_max_error_mv": 0.23146559072021944,
+          "gain_range": [
+            1.037044455824572,
+            1.0670375389291242
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.7417662847960154,
+          "vpp_max_error_mv": 0.7010344999999987,
+          "rms_max_error_mv": 0.2581155749870412,
+          "gain_range": [
+            1.0342052638789128,
+            1.083660936924313
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.4559582677579854,
+          "vpp_max_error_mv": 0.8484339999999975,
+          "rms_max_error_mv": 0.3171929648000287,
+          "gain_range": [
+            1.00784481401784,
+            1.0085420118975235
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.25338142596596924,
+          "vpp_max_error_mv": 0.5036619999999914,
+          "rms_max_error_mv": 0.17799293519996695,
+          "gain_range": [
+            1.0197593420154247,
+            1.0282013104324037
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5615763211005884,
+          "vpp_max_error_mv": 1.4782664724913275,
+          "rms_max_error_mv": 0.41180336811451923,
+          "gain_range": [
+            1.0121181864683797,
+            1.035449180015965
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.4314341494162903,
+          "vpp_max_error_mv": 0.9000777999999983,
+          "rms_max_error_mv": 0.3179391226800554,
+          "gain_range": [
+            0.9975199832542022,
+            1.006843184185349
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.34738106464389773,
+          "vpp_max_error_mv": 0.695545199999998,
+          "rms_max_error_mv": 0.23817807498704013,
+          "gain_range": [
+            1.0108941694887281,
+            1.0168427890139913
+          ],
+          "all_voltage_criteria_pass": true
+        }
+      ],
+      "leave_one_configuration_out": [
+        {
+          "configuration": [
+            "D116"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.23321174810685186,
+          "vpp_max_error_mv": 0.8754421895857973,
+          "rms_max_error_mv": 0.1494977870816463,
+          "gain_range": [
+            1.0033358534788832,
+            1.0654898026774153
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D117",
+            "D117R"
+          ],
+          "rows": 64,
+          "component_peak_max_error_mv": 0.9073628650390617,
+          "vpp_max_error_mv": 0.5757289999999955,
+          "rms_max_error_mv": 0.2284613351999667,
+          "gain_range": [
+            1.036725149220835,
+            1.0600179534345766
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D118"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5597173369742166,
+          "vpp_max_error_mv": 0.6719359999999881,
+          "rms_max_error_mv": 0.27589159072022085,
+          "gain_range": [
+            1.0377176606024694,
+            1.0667302967333738
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D119"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 1.0405310370423626,
+          "vpp_max_error_mv": 0.7918433999999976,
+          "rms_max_error_mv": 0.3311174749870389,
+          "gain_range": [
+            1.0357632875314315,
+            1.161278377505582
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D120"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 1.130857936362787,
+          "vpp_max_error_mv": 2.2748569999999972,
+          "rms_max_error_mv": 0.8124474648000302,
+          "gain_range": [
+            1.0078893367176442,
+            1.0143014964035033
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D121"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.3662890482818142,
+          "vpp_max_error_mv": 0.7294770000000028,
+          "rms_max_error_mv": 0.2587805351999748,
+          "gain_range": [
+            1.0188326479615923,
+            1.0274576967664848
+          ],
+          "all_voltage_criteria_pass": true
+        },
+        {
+          "configuration": [
+            "D122"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.6513482105979875,
+          "vpp_max_error_mv": 1.7279914724913397,
+          "rms_max_error_mv": 0.48049086811452923,
+          "gain_range": [
+            1.01110229465973,
+            1.0337043633160194
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D123"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.5573325216694087,
+          "vpp_max_error_mv": 1.1565857000000008,
+          "rms_max_error_mv": 0.42508442268005453,
+          "gain_range": [
+            1.011827563644971,
+            1.027288766060057
+          ],
+          "all_voltage_criteria_pass": false
+        },
+        {
+          "configuration": [
+            "D124"
+          ],
+          "rows": 32,
+          "component_peak_max_error_mv": 0.3657125368487435,
+          "vpp_max_error_mv": 0.7322235000000035,
+          "rms_max_error_mv": 0.25332247498704064,
+          "gain_range": [
+            1.0146644954190003,
+            1.017563953965941
+          ],
+          "all_voltage_criteria_pass": true
+        }
+      ],
+      "training_all_pass": false,
+      "held_out_all_pass": false,
+      "training_max_vpp_error_mv": 1.4782664724913275,
+      "held_out_max_vpp_error_mv": 2.2748569999999972
+    }
+  },
+  "ready_for_application": false,
+  "limitations": "仅9个配置覆盖，不能据训练或留出均通过宣称全范围达标；还需目标构建、其他训练配置回归和独立实板验收。"
+}

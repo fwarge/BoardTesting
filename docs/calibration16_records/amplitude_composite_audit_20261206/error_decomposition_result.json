@@ -1,0 +1,244 @@
+{
+  "purpose": "离线替换已知量做敏感性分解，并非固件实测或新校准",
+  "reference_phase_is_oracle_not_operational_estimator": true,
+  "reference_amplitude_is_oracle_not_operational_estimator": true,
+  "all32_rows_used": true,
+  "production_changed": false,
+  "formal_coverage_increment": 0,
+  "results": {
+    "historical_C078": {
+      "current_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 3.5856065275086735,
+        "mean_vpp_signed_error_mv": -0.12810634749133154
+      },
+      "frozen_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 4.068715527508658,
+        "mean_vpp_signed_error_mv": 0.3461863087586714
+      },
+      "current_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 3.39752652750866,
+        "mean_vpp_signed_error_mv": -0.2458222849913323
+      },
+      "exact_reference_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.40253152750867116,
+        "mean_vpp_signed_error_mv": 0.1174952150086721
+      },
+      "exact_reference_A_and_phase": {
+        "max_vpp_abs_error_mv": 4.527508679075254e-06,
+        "mean_vpp_signed_error_mv": 4.527508679075254e-06
+      },
+      "frozen_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 3.880528527508659,
+        "mean_vpp_signed_error_mv": 0.22833943375866905
+      }
+    },
+    "D116": {
+      "current_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.6510082895857892,
+        "mean_vpp_signed_error_mv": -0.10588113646079611
+      },
+      "frozen_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.49868801041419886,
+        "mean_vpp_signed_error_mv": 0.0823345822892021
+      },
+      "current_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 0.37954678958580246,
+        "mean_vpp_signed_error_mv": 0.004943438539205314
+      },
+      "exact_reference_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.3634411895857994,
+        "mean_vpp_signed_error_mv": -0.11106365521079509
+      },
+      "exact_reference_A_and_phase": {
+        "max_vpp_abs_error_mv": 1.5610414209277224e-05,
+        "mean_vpp_signed_error_mv": 1.5610414209277224e-05
+      },
+      "frozen_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 0.49699431041420894,
+        "mean_vpp_signed_error_mv": 0.1933930572892053
+      }
+    },
+    "D117": {
+      "current_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 2.004897999999997,
+        "mean_vpp_signed_error_mv": -1.7461305312500022
+      },
+      "frozen_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 1.0229799999999898,
+        "mean_vpp_signed_error_mv": -0.7631646249999999
+      },
+      "current_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 2.0076899999999966,
+        "mean_vpp_signed_error_mv": -1.7497659062500004
+      },
+      "exact_reference_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.027404999999987467,
+        "mean_vpp_signed_error_mv": 0.0036730625000007677
+      },
+      "exact_reference_A_and_phase": {
+        "max_vpp_abs_error_mv": 0.0,
+        "mean_vpp_signed_error_mv": 0.0
+      },
+      "frozen_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 1.0258179999999868,
+        "mean_vpp_signed_error_mv": -0.766870968750001
+      }
+    },
+    "D117R": {
+      "current_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 1.644408999999996,
+        "mean_vpp_signed_error_mv": -1.3709416250000004
+      },
+      "frozen_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.6610719999999901,
+        "mean_vpp_signed_error_mv": -0.3864703125000011
+      },
+      "current_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 1.6445919999999887,
+        "mean_vpp_signed_error_mv": -1.3753509062500004
+      },
+      "exact_reference_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.032227000000006,
+        "mean_vpp_signed_error_mv": 0.004409812499997834
+      },
+      "exact_reference_A_and_phase": {
+        "max_vpp_abs_error_mv": 0.0,
+        "mean_vpp_signed_error_mv": 0.0
+      },
+      "frozen_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 0.6612849999999924,
+        "mean_vpp_signed_error_mv": -0.39097206249999683
+      }
+    },
+    "D118": {
+      "current_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 1.375945999999999,
+        "mean_vpp_signed_error_mv": -0.9440779375000004
+      },
+      "frozen_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.5863339999999937,
+        "mean_vpp_signed_error_mv": -0.1527180000000019
+      },
+      "current_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 1.375945999999999,
+        "mean_vpp_signed_error_mv": -0.9498405000000005
+      },
+      "exact_reference_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.03845200000000659,
+        "mean_vpp_signed_error_mv": 0.00556337500000037
+      },
+      "exact_reference_A_and_phase": {
+        "max_vpp_abs_error_mv": 0.0,
+        "mean_vpp_signed_error_mv": 0.0
+      },
+      "frozen_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 0.5863490000000127,
+        "mean_vpp_signed_error_mv": -0.15855543750000134
+      }
+    },
+    "D119": {
+      "current_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.6416855000000012,
+        "mean_vpp_signed_error_mv": 0.28628659687499947
+      },
+      "frozen_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.7297134000000014,
+        "mean_vpp_signed_error_mv": 0.372984759375
+      },
+      "current_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 0.6006584000000004,
+        "mean_vpp_signed_error_mv": 0.27107214062500007
+      },
+      "exact_reference_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.07014470000000017,
+        "mean_vpp_signed_error_mv": 0.01301204999999972
+      },
+      "exact_reference_A_and_phase": {
+        "max_vpp_abs_error_mv": 0.0,
+        "mean_vpp_signed_error_mv": 0.0
+      },
+      "frozen_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 0.6886330000000029,
+        "mean_vpp_signed_error_mv": 0.35774243124999927
+      }
+    },
+    "D120": {
+      "current_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 1.1046910000000025,
+        "mean_vpp_signed_error_mv": -0.7066254687500031
+      },
+      "frozen_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.4640809999999931,
+        "mean_vpp_signed_error_mv": 0.04455518750000387
+      },
+      "current_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 1.1053919999999948,
+        "mean_vpp_signed_error_mv": -0.7081518124999997
+      },
+      "exact_reference_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.013077000000009775,
+        "mean_vpp_signed_error_mv": 0.0015354687500002129
+      },
+      "exact_reference_A_and_phase": {
+        "max_vpp_abs_error_mv": 0.0,
+        "mean_vpp_signed_error_mv": 0.0
+      },
+      "frozen_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 0.45045500000000516,
+        "mean_vpp_signed_error_mv": 0.043022187500000086
+      }
+    },
+    "D121": {
+      "current_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.9397889999999904,
+        "mean_vpp_signed_error_mv": -0.6473302812499995
+      },
+      "frozen_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.4065400000000068,
+        "mean_vpp_signed_error_mv": -0.1134615312499978
+      },
+      "current_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 0.9429320000000132,
+        "mean_vpp_signed_error_mv": -0.6500473125000017
+      },
+      "exact_reference_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.006408999999990783,
+        "mean_vpp_signed_error_mv": 0.0027122499999983063
+      },
+      "exact_reference_A_and_phase": {
+        "max_vpp_abs_error_mv": 0.0,
+        "mean_vpp_signed_error_mv": 0.0
+      },
+      "frozen_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 0.4096680000000106,
+        "mean_vpp_signed_error_mv": -0.1161708749999999
+      }
+    },
+    "D122": {
+      "current_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 1.772349472491328,
+        "mean_vpp_signed_error_mv": -1.4036620974913285
+      },
+      "frozen_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 1.30175247249133,
+        "mean_vpp_signed_error_mv": -0.9324525037413292
+      },
+      "current_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 1.742152472491341,
+        "mean_vpp_signed_error_mv": -1.5005296287413303
+      },
+      "exact_reference_A_current_single_frame_phase": {
+        "max_vpp_abs_error_mv": 0.29704752750868124,
+        "mean_vpp_signed_error_mv": 0.0973012150086685
+      },
+      "exact_reference_A_and_phase": {
+        "max_vpp_abs_error_mv": 4.527508679075254e-06,
+        "mean_vpp_signed_error_mv": 4.527508679075254e-06
+      },
+      "frozen_A_exact_reference_phase": {
+        "max_vpp_abs_error_mv": 1.2715554724913432,
+        "mean_vpp_signed_error_mv": -1.0294626912413305
+      }
+    }
+  }
+}

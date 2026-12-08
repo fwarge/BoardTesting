@@ -1,0 +1,35 @@
+{
+  "regions": [
+    {
+      "name": "ER_IROM1",
+      "bytes": 187452,
+      "limit": 524288
+    },
+    {
+      "name": "RW_CCM",
+      "bytes": 65536,
+      "limit": 65536
+    },
+    {
+      "name": "RW_IRAM1",
+      "bytes": 93144,
+      "limit": 114688
+    },
+    {
+      "name": "RW_IRAM2",
+      "bytes": 16384,
+      "limit": 16384
+    },
+    {
+      "name": "RW_BKPSRAM",
+      "bytes": 748,
+      "limit": 4096
+    }
+  ],
+  "RAM_layout_unchanged": true,
+  "static_max_stack_bytes": 856,
+  "unknown_stack_information_remains": true,
+  "staged_header_compiler_dependency_verified": true,
+  "production_header_unchanged": true,
+  "flash_written": false
+}

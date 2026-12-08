@@ -1,0 +1,73 @@
+{
+  "point_id": "C066_CONV_H1_H14_H15_H16_F10K_PHASE0",
+  "components": [
+    {
+      "order": 1,
+      "frequency_hz": 10000,
+      "amplitude_mVpp": 80,
+      "amplitude_peak_mv": 40,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 14,
+      "frequency_hz": 140000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 15,
+      "frequency_hz": 150000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    },
+    {
+      "order": 16,
+      "frequency_hz": 160000,
+      "amplitude_mVpp": 30,
+      "amplitude_peak_mv": 15,
+      "sine_phase_deg": 0,
+      "relative_phase_deg": 0
+    }
+  ],
+  "ideal_total_vpp_mv": 129.98855262942345,
+  "ideal_ac_rms_mv": 33.726843908080106,
+  "minimum_mv": -64.99427631471174,
+  "maximum_mv": 64.99427631471173,
+  "stationary_points_checked": 32,
+  "method": "Bracket all derivative sign changes across16384 intervals, bisect55 times, evaluate all extrema and endpoints.",
+  "status": "measured",
+  "source_settings_confirmed": true,
+  "measurement_mode": 1,
+  "source_load_ohm": 50,
+  "physical_termination_ohm": 51,
+  "physical_termination_location": "filter input",
+  "source_offset_v": 0,
+  "external_interference": false,
+  "expected_orders": [
+    1,
+    14,
+    15,
+    16
+  ],
+  "expected_component_count": 4,
+  "source_waveform": "H1 plus H14/H15/H16 only",
+  "base_frequency_hz": 10000,
+  "expected_fundamental_hz": 10000,
+  "coverage_family": "phase_family_frequency_repeat",
+  "planned_dataset_role": "frequency_repeat_training_candidate",
+  "planned_eligible_for_main_calibration_fit": true,
+  "confirmation": "User replied ok to the C066 settings in the current chat before capture.",
+  "csv_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C066_CONV_H1_H14_H15_H16_F10K_PHASE0_20261205_204705_970.csv",
+  "csv_sha256": "c2bbef345e4b86b612bbbd461d83bcb2906171baf766a74e009406f1cf16b58d",
+  "summary_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C066_CONV_H1_H14_H15_H16_F10K_PHASE0_20261205_204705_970_summary.json",
+  "report_path": "D:\\desktop\\STM32\\HAL\\STM32F407VET6\\BoardTesting\\docs\\calibration16_records\\C066_CONV_H1_H14_H15_H16_F10K_PHASE0_20261205_204705_970_report.md",
+  "records": 32,
+  "raw_records": 32,
+  "eligible_for_main_calibration_fit": true,
+  "used_for_fitting": false
+}
